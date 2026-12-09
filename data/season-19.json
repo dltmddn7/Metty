@@ -1,0 +1,145 @@
+{
+  "_설명": "19시즌 상징 목록. 게임 데이터(Community Dragon)에 19시즌이 올라오기 전까지 손으로 적어 둔 파일이에요. 어플용 폴더에서 npm run export:html-items 를 실행하면 조합표에 반영돼요.",
+  "_출처": "조합법·이름: littlebuddybot.com 19.1 상징 조합 페이지(2026-12-03 기준), tftguide.org 19.1c와 대조. 아이콘: image/상징.jpeg에서 잘라낸 그림.",
+  "setNumber": 19,
+  "gameVersion": "19.1",
+  "emblems": [
+    {
+      "slug": "pentakill",
+      "name": "펜타킬 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_BFSword"],
+      "desc": "장착 시 펜타킬 특성 획득"
+    },
+    {
+      "slug": "classical",
+      "name": "클래식 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_RecurveBow"],
+      "desc": "장착 시 클래식 특성 획득\n스킬에 맞은 적은 3초 동안 매혹돼요"
+    },
+    {
+      "slug": "heartsteel",
+      "name": "HEARTSTEEL 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_ChainVest"],
+      "desc": "장착 시 HEARTSTEEL 특성 획득\nHEARTSTEEL 보너스를 125% 받아요"
+    },
+    {
+      "slug": "ionic-spark",
+      "name": "Ionic Spark 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_NegatronCloak"],
+      "desc": "장착 시 Ionic Spark 특성 획득"
+    },
+    {
+      "slug": "kda",
+      "name": "K/DA 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_NeedlesslyLargeRod"],
+      "desc": "장착 시 K/DA 특성 획득"
+    },
+    {
+      "slug": "beach-pop",
+      "name": "비치 팝 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_TearOfTheGoddess"],
+      "desc": "장착 시 비치 팝 특성 획득"
+    },
+    {
+      "slug": "illbeats",
+      "name": "일류 비트 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_GiantsBelt"],
+      "desc": "장착 시 일류 비트 특성 획득"
+    },
+    {
+      "slug": "rock",
+      "name": "락 상징",
+      "from": ["TFT_Item_Spatula", "TFT_Item_SparringGloves"],
+      "desc": "장착 시 락 특성 획득"
+    },
+    {
+      "slug": "hitmaker",
+      "name": "스타 제조기 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_BFSword"],
+      "desc": "장착 시 스타 제조기 특성 획득\n빅샷으로 하나 더 쳐요"
+    },
+    {
+      "slug": "swiftstriker",
+      "name": "신속타격대 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_RecurveBow"],
+      "desc": "장착 시 신속타격대 특성 획득\n기본 공격이 추가 고정 피해를 입혀요 (스테이지마다 증가)"
+    },
+    {
+      "slug": "bodyguard",
+      "name": "경호대 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_ChainVest"],
+      "desc": "장착 시 경호대 특성 획득\n방어력의 20%만큼 공격력, 마법 저항력의 20%만큼 주문력을 얻어요"
+    },
+    {
+      "slug": "slayer",
+      "name": "학살자 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_NegatronCloak"],
+      "desc": "장착 시 학살자 특성 획득\n적의 잃은 체력에 비례해 최대 40% 피해를 더 입혀요"
+    },
+    {
+      "slug": "arcanist",
+      "name": "비전 마법사 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_NeedlesslyLargeRod"],
+      "desc": "장착 시 비전 마법사 특성 획득\n적을 처치하면 마나 10을 얻어요"
+    },
+    {
+      "slug": "prodigy",
+      "name": "신동 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_TearOfTheGoddess"],
+      "desc": "장착 시 신동 특성 획득\n스킬에 쓴 마나 10마다 최대 체력 1%를 얻어요"
+    },
+    {
+      "slug": "frontman",
+      "name": "프론트맨 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_GiantsBelt"],
+      "desc": "장착 시 프론트맨 특성 획득\n5초마다 다음 기본 공격이 최대 체력의 12% 마법 피해를 입혀요"
+    },
+    {
+      "slug": "renegade",
+      "name": "무법자 상징",
+      "from": ["TFT_Item_FryingPan", "TFT_Item_SparringGloves"],
+      "desc": "장착 시 무법자 특성 획득\n치명타 때 50% 확률로 치명타 피해가 40% 늘어요"
+    },
+    { "slug": "choreographer", "name": "안무가 상징", "from": null, "desc": "장착 시 안무가 특성 획득" },
+    { "slug": "juggernaut", "name": "전쟁기계 상징", "from": null, "desc": "장착 시 전쟁기계 특성 획득" },
+    { "slug": "manager", "name": "매니저 상징", "from": null, "desc": "장착 시 매니저 특성 획득" },
+    { "slug": "hyperpop", "name": "하이퍼팝 상징", "from": null, "desc": "장착 시 하이퍼팝 특성 획득" },
+    { "slug": "jazz", "name": "재즈 상징", "from": null, "desc": "장착 시 재즈 특성 획득" },
+    { "slug": "true-damage", "name": "True Damage 상징", "from": null, "desc": "장착 시 True Damage 특성 획득" }
+  ],
+  "_유물": "artifacts: image/유물 아이템.jpeg 에 있는 32개를 그림으로 하나씩 맞춰 찾은 게임 데이터 이름(apiName). 이름·그림·설명은 게임 데이터에서 가져와요.",
+  "artifacts": [
+    "TFT_Item_Artifact_AegisOfDawn",
+    "TFT_Item_Artifact_AegisOfDusk",
+    "TFT_Item_Artifact_BlightingJewel",
+    "TFT_Item_Artifact_CappaJuice",
+    "TFT_Item_Artifact_EternalPact",
+    "TFT_Item_Artifact_Fishbones",
+    "TFT_Item_Artifact_NavoriFlickerblades",
+    "TFT_Item_Artifact_ForbiddenIdol",
+    "DA_Artifact_GamblersBlade",
+    "TFT_Item_Artifact_HellfireHatchet",
+    "TFT_Item_Artifact_HorizonFocus",
+    "TFT9_Item_OrnnHullbreaker",
+    "TFT_Item_Artifact_TheIndomitable",
+    "TFT_Item_Artifact_LichBane",
+    "TFT_Item_Artifact_LightshieldCrest",
+    "TFT_Item_Artifact_LudensTempest",
+    "TFT_Item_Artifact_Mittens",
+    "DA_Artifact_MogulsMail",
+    "TFT4_Item_OrnnDeathsDefiance",
+    "TFT4_Item_OrnnMuramana",
+    "TFT4_Item_OrnnTheCollector",
+    "TFT4_Item_OrnnInfinityForce",
+    "TFT4_Item_OrnnZhonyasParadox",
+    "TFT_Item_Artifact_Dawncore",
+    "TFT_Item_Artifact_RapidFirecannon",
+    "TFT_Item_Artifact_SeekersArmguard",
+    "TFT_Item_Artifact_SilvermereDawn",
+    "TFT_Item_Artifact_StatikkShiv",
+    "TFT_Item_Artifact_TalismanOfAscension",
+    "TFT_Item_Artifact_TitanicHydra",
+    "TFT_Item_Artifact_VoidGauntlet",
+    "TFT_Item_Artifact_WitsEnd"
+  ]
+}

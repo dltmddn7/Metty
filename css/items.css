@@ -1,0 +1,214 @@
+/* =========================================
+   아이템 조합표 페이지 (items.html)
+   색은 style.css 의 변수만 써요.
+   ========================================= */
+
+.items-page { padding-top: 32px; }
+.items-page .section-title { font-size: 28px; }
+
+.items-note {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.items-sub {
+  font-size: 17px;
+  margin: 28px 0 12px;
+}
+.items-hint {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+/* ---------- 종류 탭 ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  color: var(--text);
+  font-weight: 700;
+  border-bottom-color: var(--primary);
+}
+.tab-count {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--text-soft);
+}
+.tab[aria-selected="true"] .tab-count {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ---------- 상징 · 유물 · 찬란한 목록 ---------- */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.catalog-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+.catalog-item img { width: 44px; height: 44px; }
+.catalog-item span { overflow-wrap: anywhere; }
+.catalog-item:hover { border-color: var(--primary); }
+.catalog-item.is-picked {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* 아이콘 공통 */
+.catalog-item img,
+.axis img,
+.cell img,
+.detail-top img {
+  display: block;
+  border-radius: 4px;
+}
+.icon-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+/* ---------- 1. 조합표 ---------- */
+/* 표를 감싸는 판: 아이콘이 잘 보이게 배경을 깔아요 */
+.matrix-board {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  max-width: 680px;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 3px;
+}
+.axis,
+.cell {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+  cursor: pointer;
+  overflow: hidden;
+  transition: opacity 0.15s, box-shadow 0.15s;
+}
+.axis img,
+.cell img { width: 100%; height: 100%; border-radius: 4px; }
+
+/* 재료를 고르면 관계없는 칸은 흐리게 */
+.matrix.has-selection .axis,
+.matrix.has-selection .cell { opacity: 0.25; }
+.matrix.has-selection .is-on { opacity: 1; }
+.axis[aria-pressed="true"],
+.cell.is-picked {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.cell:hover,
+.axis:hover { box-shadow: 0 0 0 2px var(--primary); }
+
+/* ---------- 2. 아이템 설명 ---------- */
+.detail {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  max-width: 680px;
+}
+.detail-empty { margin: 0; color: var(--text-soft); font-size: 15px; }
+.detail-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.detail-top img { width: 48px; height: 48px; flex: none; }
+.detail-top h3 { margin: 0; font-size: 18px; }
+.detail-from { margin: 2px 0 0; color: var(--text-soft); font-size: 14px; }
+.detail-stats {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.detail-stats li {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.detail-desc {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-line; /* 설명 속 줄바꿈 살리기 */
+}
+
+.items-error {
+  margin-top: 20px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .matrix-board { padding: 12px; }
+  .matrix { gap: 6px; }
+  .catalog { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axis, .cell { transition: none; }
+}
