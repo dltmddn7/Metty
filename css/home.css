@@ -1,0 +1,196 @@
+/* =========================================
+   홈 화면 (index.html) — 코스 고르기
+   색은 style.css 의 :root 변수만 써요.
+   홈은 시안처럼 늘 어두운 남색 화면으로 보여줘요.
+   ========================================= */
+
+.is-home {
+  --bg: var(--home-bg-bottom);
+  --surface: rgba(255, 255, 255, 0.04);
+  --text: var(--home-text);
+  --text-soft: var(--home-text-soft);
+  --line: var(--home-line);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--home-bg-top), transparent 70%),
+    var(--home-bg-bottom);
+}
+.is-home .header {
+  background: rgba(14, 17, 36, 0.85);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- 첫 화면 ---------- */
+.home-hero {
+  position: relative;
+  padding: 48px 0 56px;
+  text-align: center;
+  overflow: hidden;
+}
+/* 뒤쪽 회로 무늬 (아주 옅게) */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--home-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--home-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 40%, transparent 30%, #000 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, transparent 30%, #000 75%);
+  pointer-events: none;
+}
+.home-hero .wrap { position: relative; }
+
+.home-pill {
+  display: inline-block;
+  padding: 6px 20px;
+  border: 1px solid var(--home-gold);
+  border-radius: 999px;
+  background: var(--home-gold-soft);
+  color: var(--home-gold);
+  font-size: 14px;
+  font-weight: 700;
+}
+.home-title {
+  margin: 16px 0 8px;
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--home-text);
+}
+.home-title em { font-style: normal; color: var(--home-gold); }
+.home-sub {
+  margin: 0 0 32px;
+  font-size: 16px;
+  color: var(--home-text-soft);
+}
+
+/* ---------- 홈 상단 메뉴: 로고 · 메뉴 · 버튼을 한 줄로 ---------- */
+.wrap-home { max-width: 1200px; }
+.home-header .wrap {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 64px;
+}
+.home-header .header-row { display: contents; }
+.home-header .logo { order: 0; flex: none; }
+.home-header .nav { order: 1; flex: 1; padding: 0; gap: 4px; }
+.home-header .theme-btn { order: 2; flex: none; }
+.set-badge {
+  padding: 2px 8px;
+  border: 1px solid var(--home-gold);
+  border-radius: 4px;
+  color: var(--home-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+/* 메뉴는 알약 대신 글자 + 금색 밑줄 */
+.home-header .nav a {
+  padding: 20px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--home-text-soft);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.home-header .nav a:hover { color: var(--home-text); }
+.home-header .nav a.on {
+  background: none;
+  color: var(--home-gold);
+  box-shadow: inset 0 -2px 0 var(--home-gold);
+}
+
+/* ---------- 코스 카드 두 장 (같은 크기로 나란히) ---------- */
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.course {
+  --accent: var(--course-teal);
+  --card-bg: var(--course-teal-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 24px 28px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 30%, var(--card-bg), transparent 70%),
+    rgba(10, 14, 30, 0.7);
+  color: var(--home-text);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.course-mate {
+  --accent: var(--course-purple);
+  --card-bg: var(--course-purple-bg);
+}
+.course:hover,
+.course:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px var(--accent), 0 12px 32px -12px var(--accent);
+  outline: none;
+}
+/* 펭귄 그림: 아래쪽 글자 띠는 잘라내고 그림만 보여줘요 */
+.course-art {
+  display: block;
+  width: 240px;
+  aspect-ratio: 640 / 400;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.course-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.course-name {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--home-gold);
+}
+.course-desc {
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: var(--home-text-soft);
+}
+.course-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 28px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--home-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+.course:hover .course-btn { background: var(--accent); color: var(--home-bg-bottom); }
+/* 지난번에 고른 코스 표시 */
+.course-last {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--home-bg-bottom);
+  font-size: 12px;
+  font-weight: 700;
+}
+.course-last[hidden] { display: none; }
+
+.home-hero { padding: 56px 0 72px; }
+.home-title { font-size: 40px; }
+.home-sub { font-size: 17px; margin-bottom: 40px; }

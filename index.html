@@ -5,76 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Metty - 롤체 처음이라면, 이것만 알면 돼요</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/champion-grid.css">
+  <link rel="stylesheet" href="css/home.css">
   <script src="js/script.js"></script>
 </head>
-<body>
+<body class="is-home">
 
-  <!-- 상단 메뉴 -->
-  <header class="header">
-    <div class="wrap">
+  <!-- 상단 메뉴 (홈: 로고 · 메뉴 · 버튼이 한 줄) -->
+  <header class="header home-header">
+    <div class="wrap wrap-home">
       <div class="header-row">
-        <a href="index.html" class="logo"><img src="image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"></a>
+        <a href="index.html" class="logo"><img src="image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"><span class="set-badge">SET 19</span></a>
         <button class="theme-btn" type="button">🌙 다크모드</button>
       </div>
       <nav class="nav">
         <a href="index.html" class="on">홈</a>
-        <a href="#">챔피언</a>
+        <a href="pages/beginner/beginner.html">초보 가이드</a>
+        <a href="pages/mate/mate.html">메이트 공략</a>
+        <a href="pages/champions/champions.html">챔피언</a>
         <a href="pages/items/items.html">아이템 조합</a>
         <a href="pages/builder/builder.html">배치툴</a>
         <a href="pages/reroll/reroll.html">리롤 확률</a>
-        <a href="#">초보자 덱</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="home">
+    <section class="home-hero">
+      <div class="wrap wrap-home">
+        <span class="home-pill">초보부터 랭커까지, 당신의 롤토체스 메이트</span>
+        <h1 class="home-title"><em>METTY.GG</em>에 오신 것을 환영합니다!</h1>
+        <p class="home-sub">시즌 19 롤체 정복을 위한 당신의 코스를 선택하세요</p>
 
-    <!-- 첫 화면 -->
-    <section class="hero">
-      <span class="patch">패치 00.0 기준 · 시안용 예시</span>
-      <h1>롤체 처음이세요?<br><em>이번 시즌, 이것만</em> 알면 돼요.</h1>
-      <p>숫자와 어려운 표는 빼고, 꼭 필요한 것만 그림으로 보여드릴게요.</p>
-      <a href="#start" class="btn">처음이세요? 여기서 시작 →</a>
+        <!-- 코스 고르기: 실력에 맞는 쪽을 눌러요 -->
+        <div class="course-grid">
+          <a class="course course-beginner" href="pages/beginner/beginner.html" data-course="beginner">
+            <span class="course-last" hidden>지난번에 고른 코스</span>
+            <span class="course-art"><img src="image/공략%20아이콘/beginner-badge.png" alt="" width="640" height="656"></span>
+            <h2 class="course-name">초보자 가이드</h2>
+            <p class="course-desc">롤체 입문 · 기초 운영 · 아이템 조합식 · 단골 질문</p>
+            <span class="course-btn">바로가기 ▶</span>
+          </a>
+          <a class="course course-mate" href="pages/mate/mate.html" data-course="mate">
+            <span class="course-last" hidden>지난번에 고른 코스</span>
+            <span class="course-art"><img src="image/공략%20아이콘/mate-badge.png" alt="" width="640" height="656"></span>
+            <h2 class="course-name">메이트 공략</h2>
+            <p class="course-desc">시즌 19 1티어 덱 · 랭커 운영법 · 고수 빌드 · 듀오 매칭</p>
+            <span class="course-btn">바로가기 ▶</span>
+          </a>
+        </div>
+      </div>
     </section>
-
-    <!-- 처음 시작 3단계 -->
-    <section id="start">
-      <h2 class="section-title">이 순서대로 따라오세요</h2>
-      <p class="section-desc">하루에 하나씩만 해도 충분해요.</p>
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">1</span>
-          <div>
-            <h3>기물 얼굴 익히기</h3>
-            <p>이번 시즌 꼭 알아야 할 <span class="term">기물</span><span class="easy">(내 편으로 싸우는 캐릭터)</span> 12개만 먼저 눈에 익혀요.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num">2</span>
-          <div>
-            <h3>덱 하나 정해서 따라 하기</h3>
-            <p>쉬운 <span class="term">덱</span><span class="easy">(함께 쓰는 기물 묶음)</span> 3개 중 하나만 골라, 레벨별 순서대로 따라 해요.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num">3</span>
-          <div>
-            <h3>아이템은 표 보고 넣기</h3>
-            <p>기본 아이템 두 개를 합치면 완성 아이템이 돼요. 누구에게 줄지는 조합표가 알려줘요.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
   </main>
 
   <!-- 하단 -->
   <footer class="footer">
-    <div class="wrap">
+    <div class="wrap wrap-home">
       <p><strong>Metty</strong> · 롤체 초보자를 위한 무료 공략 사이트</p>
       <p>Metty는 라이엇 게임즈의 '지식재산 이용 정책'에 따라 라이엇 게임즈 소유의 자산을 이용하여 제작되었습니다. 라이엇 게임즈는 이 프로젝트를 지지하거나 후원하지 않습니다.</p>
     </div>
   </footer>
 
+  <script src="js/storage.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

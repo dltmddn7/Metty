@@ -1,0 +1,7 @@
+/* =========================================
+   챔피언 페이지 (champions.html)
+   목록 모양은 champion-grid.css 를 같이 써요.
+   ========================================= */
+.champions-page { padding-top: 32px; }
+.champions-page .section-title { font-size: 28px; margin: 0; }
+.champions-error { margin-top: 12px; font-size: 14px; color: var(--cost-5); }

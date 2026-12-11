@@ -31,120 +31,21 @@
   if (!Array.isArray(board) || board.length !== ROWS * COLS) board = new Array(ROWS * COLS).fill(null);
   board = board.map(function (id) { return byId[id] ? id : null; });
 
-  function iconSrc(c) { return root + "image/챔피언/champions-19/" + c.id + ".png"; }
-  function label(c) { return c.tag ? c.name + " (" + c.tag + ")" : c.name; }
+  // 챔피언 그림·자물쇠·목록은 js/champion-grid.js 를 같이 써요 (챔피언 페이지와 공용)
+  const G = window.MettyChampionGrid;
+  const label = G.label;
+  const portrait = G.portrait;
+  const lockBadge = G.lockBadge;
 
-  function portrait(c) {
-    const img = document.createElement("img");
-    img.src = iconSrc(c);
-    img.alt = "";
-    img.draggable = false;
-    img.onerror = function () {
-      const span = document.createElement("span");
-      span.className = "portrait-fallback";
-      span.textContent = c.name.slice(0, 2);
-      img.replaceWith(span);
-    };
-    return img;
-  }
-
-  // 해금 챔피언 자물쇠 표시
-  function lockBadge(className) {
-    const lock = document.createElement("span");
-    lock.className = className;
-    lock.title = "해금 챔피언";
-    lock.innerHTML =
-      '<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true">' +
-      '<path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
-    return lock;
-  }
-
-  // ---------- 1. 챔피언 목록 (코스트별 가로줄) ----------
-  data.costs.forEach(function (cost) {
-    const list = data.champions.filter(function (c) { return c.cost === cost; });
-    if (!list.length) return;
-
-    const row = document.createElement("div");
-    row.className = "pool-row cost-" + cost;
-    // 줄 제목: "● 1코스트 · 15명"
-    row.innerHTML =
-      '<h3 class="pool-title" title="' + cost + '골드로 사는 챔피언">' +
-      '<span class="coin" aria-hidden="true"></span>' + cost + "코스트" +
-      '<span class="pool-count">' + list.length + "명</span></h3>";
-
-    const grid = document.createElement("div");
-    grid.className = "pool-list";
-    list.forEach(function (c) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "champ";
-      btn.dataset.id = c.id;
-      btn.dataset.name = c.name;
-      btn.dataset.unlock = c.unlock ? "1" : "";
-      btn.title = label(c) + " · " + cost + "코스트" + (c.unlock ? " · 해금 챔피언" : "");
-      btn.setAttribute("aria-label", label(c));
-      btn.draggable = true;
-      const face = document.createElement("span");
-      face.className = "champ-face";
-      face.appendChild(portrait(c));
-      if (c.tag) {
-        const tag = document.createElement("span");
-        tag.className = "champ-tag";
-        tag.textContent = c.tag === "True Damage" ? "TD" : c.tag;
-        face.appendChild(tag);
-      }
-      // 해금 챔피언 자물쇠는 그림 오른쪽 위에 이미 들어 있어요.
-      // 이름은 그림 아래쪽 어두운 띠 위에 얹어요 (그림 속 이름 글자도 이 띠가 가려줘요)
-      const name = document.createElement("span");
-      name.className = "champ-name";
-      name.textContent = c.name;
-      face.appendChild(name);
-      btn.append(face);
-
-      btn.addEventListener("click", function () { placeInEmpty(c.id); });
-      btn.addEventListener("dragstart", function (e) {
-        e.dataTransfer.setData("text/plain", JSON.stringify({ id: c.id }));
-        e.dataTransfer.effectAllowed = "copy";
-      });
-      grid.appendChild(btn);
-    });
-
-    row.appendChild(grid);
-    poolEl.appendChild(row);
+  // ---------- 1. 챔피언 목록 (코스트별) ----------
+  // 누르면 빈칸에 들어가고, 끌어서 원하는 칸에 놓을 수도 있어요.
+  G.render(poolEl, { onPick: function (c) { placeInEmpty(c.id); }, draggable: true });
+  G.bindFilter({
+    pool: poolEl,
+    search: document.getElementById("pool-search"),
+    chips: document.querySelectorAll(".pool-filter .chip"),
+    empty: document.getElementById("pool-empty")
   });
-
-  // 이름 검색 + 종류(전체 / 기본 / 해금) 고르기
-  const search = document.getElementById("pool-search");
-  const emptyMsg = document.getElementById("pool-empty");
-  const chips = document.querySelectorAll(".pool-filter .chip");
-  let kind = "all";
-
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      kind = chip.dataset.filter;
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-      filterPool();
-    });
-  });
-  search.addEventListener("input", filterPool);
-
-  function filterPool() {
-    const q = search.value.replace(/\s/g, "");
-    let shown = 0;
-    poolEl.querySelectorAll(".pool-row").forEach(function (row) {
-      let rowShown = 0;
-      row.querySelectorAll(".champ").forEach(function (btn) {
-        const isUnlock = btn.dataset.unlock === "1";
-        const kindHit = kind === "all" || (kind === "unlock") === isUnlock;
-        const hit = kindHit && (!q || btn.dataset.name.replace(/\s/g, "").indexOf(q) !== -1);
-        btn.hidden = !hit;
-        if (hit) rowShown++;
-      });
-      row.hidden = rowShown === 0;
-      shown += rowShown;
-    });
-    emptyMsg.hidden = shown !== 0;
-  }
 
   // 목록 쪽으로 끌어 놓으면 보드에서 빠져요
   poolEl.addEventListener("dragover", function (e) {
@@ -260,6 +161,85 @@
     const n = board.filter(Boolean).length;
     countEl.textContent = n;
     store.set(SAVE_KEY, board);
+    renderTraits();
+  }
+
+  // ---------- 4. 시너지 패널 ----------
+  // 같은 챔피언을 여러 칸에 놓아도 시너지는 한 번만 세요 (게임과 같아요).
+  // 활성 단계 숫자: data/traits.js, 아이콘: 아이템 데이터의 "○○ 상징" 그림
+  const traitListEl = document.getElementById("trait-list");
+  const traitsEmptyEl = document.getElementById("traits-empty");
+  const breakpoints = (window.METTY_TRAITS && window.METTY_TRAITS.breakpoints) || {};
+  const traitIcon = {};
+  ((window.METTY_ITEMS && window.METTY_ITEMS.items) || []).forEach(function (item) {
+    if (/ 상징$/.test(item.name) && item.icon) traitIcon[item.name.replace(/ 상징$/, "")] = item.icon;
+  });
+
+  function renderTraits() {
+    if (!traitListEl) return;
+    const unique = [];
+    board.forEach(function (id) { if (id && unique.indexOf(id) === -1) unique.push(id); });
+
+    const members = {}; // 시너지 이름 → 그 시너지를 가진 챔피언 이름들
+    unique.forEach(function (id) {
+      byId[id].traits.forEach(function (t) {
+        (members[t] = members[t] || []).push(byId[id].name);
+      });
+    });
+
+    const rows = Object.keys(members).map(function (t) {
+      const count = members[t].length;
+      const bp = breakpoints[t] || [];
+      let tier = 0; // 몇 번째 단계까지 켜졌는지 (0 = 안 켜짐)
+      bp.forEach(function (n, i) { if (count >= n) tier = i + 1; });
+      return { name: t, count: count, bp: bp, tier: tier, members: members[t] };
+    });
+    // 켜진 시너지 먼저 → 인원 많은 순 → 이름순
+    rows.sort(function (a, b) {
+      return (b.tier > 0) - (a.tier > 0) || b.count - a.count || a.name.localeCompare(b.name, "ko");
+    });
+
+    traitListEl.replaceChildren();
+    traitsEmptyEl.hidden = rows.length > 0;
+    rows.forEach(function (r) {
+      const li = document.createElement("li");
+      li.className = "trait" + (r.tier > 0 ? " is-on" : "") + (r.bp.length && !r.tier ? " is-off" : "");
+      li.title = r.name + ": " + r.members.join(", ");
+
+      const icon = document.createElement("span");
+      icon.className = "trait-icon";
+      if (traitIcon[r.name]) {
+        const img = document.createElement("img");
+        img.src = /^(https?:|data:|\/)/.test(traitIcon[r.name]) ? traitIcon[r.name] : root + traitIcon[r.name];
+        img.alt = "";
+        icon.appendChild(img);
+      } else {
+        icon.textContent = r.name.charAt(0);
+      }
+
+      const count = document.createElement("span");
+      count.className = "trait-count";
+      count.textContent = r.count;
+
+      const body = document.createElement("span");
+      body.className = "trait-body";
+      const name = document.createElement("span");
+      name.className = "trait-name";
+      name.textContent = r.name;
+      const steps = document.createElement("span");
+      steps.className = "trait-steps";
+      if (r.bp.length) {
+        steps.innerHTML = r.bp.map(function (n, i) {
+          return '<b class="' + (i < r.tier ? "on" : "") + '">' + n + "</b>";
+        }).join(" / ");
+      } else {
+        steps.textContent = r.members.join(", ");
+      }
+      body.append(name, steps);
+
+      li.append(icon, count, body);
+      traitListEl.appendChild(li);
+    });
   }
 
   document.getElementById("board-reset").addEventListener("click", function () {

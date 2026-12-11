@@ -1,0 +1,168 @@
+/* =========================================
+   챔피언 목록 (코스트별) — 공용
+   배치툴(builder.html)과 챔피언 페이지(champions.html)가 같이 써요.
+   색은 style.css 의 변수만 써요.
+   ========================================= */
+
+.wrap-wide { max-width: 1200px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 코스트별 색 */
+.cost-1 { --cost: var(--cost-1); }
+.cost-2 { --cost: var(--cost-2); }
+.cost-3 { --cost: var(--cost-3); }
+.cost-4 { --cost: var(--cost-4); }
+.cost-5 { --cost: var(--cost-5); }
+.cost-7 { --cost: var(--cost-7); }
+
+/* ---------- 챔피언 목록 ---------- */
+.pool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+.pool-head h2 { margin: 0; font-size: 19px; letter-spacing: -0.3px; }
+.pool-search {
+  width: 180px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.pool-search:focus { outline: none; border-color: var(--primary); }
+.pool-hint { margin: 0 0 8px; font-size: 14px; color: var(--text-soft); }
+
+/* 전체 / 기본 / 해금 고르기 */
+.pool-filter {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0;
+}
+.chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pool {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 4px 16px 16px;
+}
+/* 코스트 묶음: 위에 제목, 아래에 챔피언을 가로로 넓게 */
+.pool-row { padding-top: 12px; }
+.pool-row[hidden] { display: none; }
+.pool-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cost);
+}
+.pool-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.coin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cost-5);
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 72px);
+  gap: 12px;
+}
+.champ {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.champ[hidden] { display: none; }
+/* 챔피언 칸: 그림 전체가 보이고, 이름은 아래쪽 어두운 띠 위에 */
+.champ-face {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  border: 2px solid var(--cost);
+  overflow: hidden;
+  background: var(--bg);
+}
+.champ-face img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.champ:hover .champ-face { box-shadow: 0 0 0 2px var(--cost); }
+.champ-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 9px;
+  line-height: 1.4;
+  font-weight: 700;
+  padding: 0 3px;
+  border-bottom-right-radius: 4px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+/* 이름 띠: 그림 속에 찍힌 이름 글자도 이 띠가 가려줘요 */
+.champ-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  padding: 0 4px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 23px;
+  text-align: center;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.portrait-fallback { font-size: 13px; font-weight: 700; color: var(--text-soft); }
+
+.pool-empty { margin: 12px 0 0; font-size: 14px; color: var(--text-soft); }

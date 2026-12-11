@@ -22,6 +22,18 @@
   --cost-4: #A855F7;
   --cost-5: #F59E0B;
   --cost-7: #EF4444;
+  /* 홈 화면 (코스 고르기) */
+  --home-bg-top: #1B2044;
+  --home-bg-bottom: #0E1124;
+  --home-line: rgba(120, 140, 220, 0.10);
+  --home-gold: #E8C26B;
+  --home-gold-soft: rgba(232, 194, 107, 0.14);
+  --home-text: #F3F4F6;
+  --home-text-soft: #B9BED3;
+  --course-teal: #2DD4BF;
+  --course-teal-bg: rgba(20, 90, 100, 0.55);
+  --course-purple: #A78BFA;
+  --course-purple-bg: rgba(70, 45, 130, 0.55);
 }
 
 /* 다크 모드 색 */
@@ -227,3 +239,6 @@ section { padding: 56px 0; }
 @media (min-width: 640px) {
   .hero h1 { font-size: 44px; }
 }
+
+/* 준비 중 페이지의 바로가기 버튼 */
+.home-links { display: flex; flex-wrap: wrap; gap: 12px; }

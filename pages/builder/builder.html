@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>배치툴 - Metty</title>
   <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/champion-grid.css">
   <link rel="stylesheet" href="../../css/builder.css">
   <script src="../../js/script.js"></script>
 </head>
@@ -19,7 +20,7 @@
       </div>
       <nav class="nav">
         <a href="../../index.html">홈</a>
-        <a href="#">챔피언</a>
+        <a href="../champions/champions.html">챔피언</a>
         <a href="../items/items.html">아이템 조합</a>
         <a href="builder.html" class="on">배치툴</a>
         <a href="../reroll/reroll.html">리롤 확률</a>
@@ -36,11 +37,20 @@
 
       <!-- 보드 -->
       <div class="board-panel">
-        <div class="board" id="board" aria-label="배치 보드"></div>
-        <div class="board-bar">
-          <span>보드 <b id="board-count">0</b>명</span>
-          <span class="board-msg" id="board-msg" aria-live="polite"></span>
-          <button type="button" class="btn-line" id="board-reset">배치 초기화</button>
+        <!-- 시너지 (보드에 놓인 챔피언 기준) -->
+        <aside class="traits" aria-label="시너지">
+          <h2 class="traits-title">시너지</h2>
+          <ul class="trait-list" id="trait-list"></ul>
+          <p class="traits-empty" id="traits-empty">챔피언을 보드에 놓으면<br>시너지가 여기에 나와요.</p>
+        </aside>
+
+        <div class="board-area">
+          <div class="board" id="board" aria-label="배치 보드"></div>
+          <div class="board-bar">
+            <span>보드 <b id="board-count">0</b>명</span>
+            <span class="board-msg" id="board-msg" aria-live="polite"></span>
+            <button type="button" class="btn-line" id="board-reset">배치 초기화</button>
+          </div>
         </div>
       </div>
 
@@ -67,13 +77,16 @@
   <footer class="footer">
     <div class="wrap wrap-wide">
       <p><strong>Metty</strong> · 롤체 초보자를 위한 무료 공략 사이트</p>
-      <p>챔피언 이름·코스트·그림: 19시즌 캡처 자료를 직접 정리</p>
+      <p>챔피언 이름·코스트·시너지·그림: 19시즌 캡처 자료를 직접 정리 · 시너지 아이콘: 상징 아이콘</p>
       <p>Metty는 라이엇 게임즈의 '지식재산 이용 정책'에 따라 라이엇 게임즈 소유의 자산을 이용하여 제작되었습니다. 라이엇 게임즈는 이 프로젝트를 지지하거나 후원하지 않습니다.</p>
     </div>
   </footer>
 
   <script src="../../js/storage.js"></script>
   <script src="../../data/champions.js"></script>
+  <script src="../../data/traits.js"></script>
+  <script src="../../data/items.js"></script>
+  <script src="../../js/champion-grid.js"></script>
   <script src="../../js/builder.js"></script>
 </body>
 </html>
