@@ -15,6 +15,13 @@
   --mint-soft: #e3f5f0;
   --shadow: 0 2px 10px rgba(31, 35, 48, 0.06);
   --radius: 18px;
+  /* 기물 코스트별 색 (1~5코스트) */
+  --cost-1: #6B7280;
+  --cost-2: #10B981;
+  --cost-3: #3B82F6;
+  --cost-4: #A855F7;
+  --cost-5: #F59E0B;
+  --cost-7: #EF4444;
 }
 
 /* 다크 모드 색 */

@@ -1,0 +1,156 @@
+/* =========================================
+   리롤 확률 페이지 (reroll.html)
+   색은 style.css 의 변수만 써요.
+   ========================================= */
+
+.reroll-page { padding-top: 32px; }
+.reroll-page .section-title { font-size: 28px; }
+
+.reroll-sub {
+  font-size: 19px;
+  margin: 40px 0 4px;
+  letter-spacing: -0.3px;
+}
+.reroll-hint {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+.reroll-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* 코스트별 색 */
+.cost-1 { --cost: var(--cost-1); }
+.cost-2 { --cost: var(--cost-2); }
+.cost-3 { --cost: var(--cost-3); }
+.cost-4 { --cost: var(--cost-4); }
+.cost-5 { --cost: var(--cost-5); }
+
+/* ---------- 덱 카드 ---------- */
+.plans {
+  display: grid;
+  gap: 8px;
+}
+.plan {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cost);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.plan:hover { border-color: var(--text-soft); border-left-color: var(--cost); }
+.plan[aria-pressed="true"] {
+  border-color: var(--cost);
+  background: var(--primary-soft);
+}
+.plan-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cost);
+}
+.plan-level { font-size: 20px; letter-spacing: -0.3px; }
+.plan-level b { font-weight: 800; }
+.plan-how { font-size: 15px; font-weight: 600; }
+.plan-odds {
+  font-size: 14px;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.plan-odds b { color: var(--cost); }
+.plan-why {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+/* ---------- 확률 표 ---------- */
+.odds-wrap {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.odds {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.odds th,
+.odds td {
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.15s;
+}
+.odds tbody tr:last-child > * { border-bottom: 0; }
+.odds .lv {
+  width: 52px;
+  color: var(--text-soft);
+  font-weight: 600;
+  background: var(--bg);
+}
+.odds thead th {
+  font-size: 13px;
+  line-height: 1.35;
+  background: var(--bg);
+}
+.cost-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--cost);
+}
+.cost-pool {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+.odds td { color: var(--cost); font-weight: 600; }
+.odds td.cost-1 { color: var(--text); }
+.odds td.zero { color: var(--text-soft); font-weight: 400; opacity: 0.5; }
+
+/* 덱 카드에서 다루는 칸 */
+.odds td.is-key { box-shadow: inset 0 0 0 1px var(--cost); }
+
+/* 덱을 고르면: 해당 레벨 줄과 코스트 칸만 밝게 */
+.odds.has-focus tbody td { opacity: 0.3; }
+.odds.has-focus tbody tr.in-row td,
+.odds.has-focus tbody td.in-col { opacity: 1; }
+.odds.has-focus tbody tr.in-row > * { background: var(--primary-soft); }
+.odds.has-focus tbody tr.in-row .lv { color: var(--text); }
+.odds td.is-target {
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--cost);
+}
+
+/* ---------- 이자 설명 ---------- */
+.interest {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 15px;
+}
+.interest p { margin: 0 0 8px; }
+.interest p:last-child { margin: 0; }
+.interest b { font-variant-numeric: tabular-nums; }
+
+@media (min-width: 640px) {
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plan { align-content: start; }
+}
