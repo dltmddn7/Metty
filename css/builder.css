@@ -3,6 +3,9 @@
    색은 style.css 의 변수만 써요.
    ========================================= */
 
+/* 배치툴은 가로로 넓게 써요 */
+.wrap-wide { max-width: 1200px; }
+
 .builder-page { padding-top: 32px; }
 .builder-page .section-title { font-size: 28px; }
 
@@ -32,7 +35,7 @@
 }
 .board {
   /* 육각형 한 칸의 가로 길이. 화면이 좁으면 작아져요. */
-  --hex: min(84px, calc((100vw - 80px) / 7.5));
+  --hex: min(92px, calc((100vw - 80px) / 7.5));
   --hex-h: calc(var(--hex) * 1.1547);
   --hex-gap: 4px;
   width: max-content;
@@ -79,21 +82,37 @@
   object-fit: cover;
   display: block;
 }
+/* 이름 띠: 육각형 아래쪽을 덮어요 (그림 속 이름 글자도 가려줘요) */
 .hex-name {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 22%;
+  top: 64%;
+  bottom: 0;
+  padding: 4px 4px 0;
   font-size: 11px;
-  line-height: 1.3;
+  line-height: 1.2;
   font-weight: 700;
   text-align: center;
   color: #fff;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.88);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 0 6px;
+  pointer-events: none;
+}
+/* 해금 챔피언 자물쇠 (육각형 안쪽 오른쪽 위) */
+.hex-lock {
+  position: absolute;
+  top: 17%;
+  right: 17%;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
   pointer-events: none;
 }
 .hex .portrait-fallback { position: relative; font-size: 13px; font-weight: 700; }
@@ -172,54 +191,41 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
-  overflow: hidden;
+  padding: 4px 16px 16px;
 }
-.pool-row {
-  display: flex;
-  border-top: 1px solid var(--line);
-}
-.pool-row:first-child { border-top: 0; }
+/* 코스트 묶음: 위에 제목, 아래에 챔피언을 가로로 넓게 */
+.pool-row { padding-top: 12px; }
 .pool-row[hidden] { display: none; }
-
-/* 왼쪽 코스트 표시 (골드 동전 + 숫자) */
-.pool-label {
-  flex: none;
-  width: 44px;
+.pool-title {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2px;
-  background: var(--bg);
-  border-right: 1px solid var(--line);
-  border-left: 3px solid var(--cost);
-}
-.pool-label b {
-  font-size: 16px;
-  line-height: 1;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--cost);
+}
+.pool-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-soft);
   font-variant-numeric: tabular-nums;
 }
 .coin {
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--cost-5);
   box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.25);
 }
 
 .pool-list {
-  flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
-  gap: 8px 4px;
-  padding: 12px 8px;
+  grid-template-columns: repeat(auto-fill, 72px);
+  gap: 12px;
 }
 .champ {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  display: block;
   min-width: 0;
   padding: 0;
   border: 0;
@@ -229,39 +235,50 @@
   cursor: pointer;
 }
 .champ[hidden] { display: none; }
+/* 챔피언 칸: 그림 전체가 보이고, 이름은 아래쪽 어두운 띠 위에 */
 .champ-face {
   position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 4px;
-  border: 1.5px solid var(--cost);
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  border: 2px solid var(--cost);
   overflow: hidden;
   background: var(--bg);
-  display: grid;
-  place-items: center;
 }
 .champ-face img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .champ:hover .champ-face { box-shadow: 0 0 0 2px var(--cost); }
 .champ-tag {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  left: 0;
+  top: 0;
   font-size: 9px;
   line-height: 1.4;
   font-weight: 700;
   padding: 0 3px;
-  border-top-left-radius: 4px;
+  border-bottom-right-radius: 4px;
   background: rgba(0, 0, 0, 0.75);
   color: #fff;
 }
+/* 이름 띠: 그림 속에 찍힌 이름 글자도 이 띠가 가려줘요 */
 .champ-name {
-  max-width: 100%;
-  font-size: 11px;
-  line-height: 1.3;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  padding: 0 4px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 23px;
+  text-align: center;
+  letter-spacing: -0.3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--text-soft);
+  pointer-events: none;
 }
 .portrait-fallback { font-size: 13px; font-weight: 700; color: var(--text-soft); }
 

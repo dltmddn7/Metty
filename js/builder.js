@@ -31,7 +31,7 @@
   if (!Array.isArray(board) || board.length !== ROWS * COLS) board = new Array(ROWS * COLS).fill(null);
   board = board.map(function (id) { return byId[id] ? id : null; });
 
-  function iconSrc(c) { return root + "image/champions-19/" + c.id + ".png"; }
+  function iconSrc(c) { return root + "image/챔피언/champions-19/" + c.id + ".png"; }
   function label(c) { return c.tag ? c.name + " (" + c.tag + ")" : c.name; }
 
   function portrait(c) {
@@ -48,6 +48,17 @@
     return img;
   }
 
+  // 해금 챔피언 자물쇠 표시
+  function lockBadge(className) {
+    const lock = document.createElement("span");
+    lock.className = className;
+    lock.title = "해금 챔피언";
+    lock.innerHTML =
+      '<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true">' +
+      '<path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>';
+    return lock;
+  }
+
   // ---------- 1. 챔피언 목록 (코스트별 가로줄) ----------
   data.costs.forEach(function (cost) {
     const list = data.champions.filter(function (c) { return c.cost === cost; });
@@ -55,10 +66,11 @@
 
     const row = document.createElement("div");
     row.className = "pool-row cost-" + cost;
+    // 줄 제목: "● 1코스트 · 15명"
     row.innerHTML =
-      '<div class="pool-label" title="' + cost + '골드로 사는 챔피언">' +
-      '<span class="coin" aria-hidden="true"></span><b>' + cost + "</b>" +
-      '<span class="sr-only">코스트</span></div>';
+      '<h3 class="pool-title" title="' + cost + '골드로 사는 챔피언">' +
+      '<span class="coin" aria-hidden="true"></span>' + cost + "코스트" +
+      '<span class="pool-count">' + list.length + "명</span></h3>";
 
     const grid = document.createElement("div");
     grid.className = "pool-list";
@@ -70,6 +82,7 @@
       btn.dataset.name = c.name;
       btn.dataset.unlock = c.unlock ? "1" : "";
       btn.title = label(c) + " · " + cost + "코스트" + (c.unlock ? " · 해금 챔피언" : "");
+      btn.setAttribute("aria-label", label(c));
       btn.draggable = true;
       const face = document.createElement("span");
       face.className = "champ-face";
@@ -80,10 +93,13 @@
         tag.textContent = c.tag === "True Damage" ? "TD" : c.tag;
         face.appendChild(tag);
       }
+      // 해금 챔피언 자물쇠는 그림 오른쪽 위에 이미 들어 있어요.
+      // 이름은 그림 아래쪽 어두운 띠 위에 얹어요 (그림 속 이름 글자도 이 띠가 가려줘요)
       const name = document.createElement("span");
       name.className = "champ-name";
       name.textContent = c.name;
-      btn.append(face, name);
+      face.appendChild(name);
+      btn.append(face);
 
       btn.addEventListener("click", function () { placeInEmpty(c.id); });
       btn.addEventListener("dragstart", function (e) {
@@ -231,10 +247,14 @@
         const inner = document.createElement("span");
         inner.className = "hex-in";
         inner.appendChild(portrait(c));
+        cell.append(inner);
+        // 육각형 모양 때문에 그림 오른쪽 위 자물쇠가 잘리므로, 해금 챔피언은 자물쇠를 따로 보여줘요
+        if (c.unlock) cell.append(lockBadge("hex-lock"));
+        // 보드에서도 모든 챔피언 이름을 아래쪽에 작게
         const name = document.createElement("span");
         name.className = "hex-name";
         name.textContent = c.name;
-        cell.append(inner, name);
+        cell.append(name);
       }
     });
     const n = board.filter(Boolean).length;

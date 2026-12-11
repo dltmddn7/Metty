@@ -1,6 +1,6 @@
 {
   "_설명": "19시즌 상징 목록. 게임 데이터(Community Dragon)에 19시즌이 올라오기 전까지 손으로 적어 둔 파일이에요. 어플용 폴더에서 npm run export:html-items 를 실행하면 조합표에 반영돼요.",
-  "_출처": "조합법·이름: littlebuddybot.com 19.1 상징 조합 페이지(2026-12-03 기준), tftguide.org 19.1c와 대조. 아이콘: image/상징.jpeg에서 잘라낸 그림.",
+  "_출처": "조합법·이름: littlebuddybot.com 19.1 상징 조합 페이지(2026-12-03 기준), tftguide.org 19.1c와 대조. 아이콘: image/아이템/상징.jpeg에서 잘라낸 그림.",
   "setNumber": 19,
   "gameVersion": "19.1",
   "emblems": [
@@ -107,7 +107,7 @@
     { "slug": "jazz", "name": "재즈 상징", "from": null, "desc": "장착 시 재즈 특성 획득" },
     { "slug": "true-damage", "name": "True Damage 상징", "from": null, "desc": "장착 시 True Damage 특성 획득" }
   ],
-  "_유물": "artifacts: image/유물 아이템.jpeg 에 있는 32개를 그림으로 하나씩 맞춰 찾은 게임 데이터 이름(apiName). 이름·그림·설명은 게임 데이터에서 가져와요.",
+  "_유물": "artifacts: image/아이템/유물 아이템.jpeg 에 있는 32개를 그림으로 하나씩 맞춰 찾은 게임 데이터 이름(apiName). 이름·그림·설명은 게임 데이터에서 가져와요.",
   "artifacts": [
     "TFT_Item_Artifact_AegisOfDawn",
     "TFT_Item_Artifact_AegisOfDusk",

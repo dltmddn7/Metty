@@ -649,7 +649,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_pentakill",
    "name": "펜타킬 상징",
-   "icon": "image/items/emblems-19/pentakill.png",
+   "icon": "image/아이템/emblems-19/pentakill.png",
    "desc": "장착 시 펜타킬 특성 획득",
    "stats": [],
    "from": [
@@ -660,7 +660,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_classical",
    "name": "클래식 상징",
-   "icon": "image/items/emblems-19/classical.png",
+   "icon": "image/아이템/emblems-19/classical.png",
    "desc": "장착 시 클래식 특성 획득\n스킬에 맞은 적은 3초 동안 매혹돼요",
    "stats": [],
    "from": [
@@ -671,7 +671,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_heartsteel",
    "name": "HEARTSTEEL 상징",
-   "icon": "image/items/emblems-19/heartsteel.png",
+   "icon": "image/아이템/emblems-19/heartsteel.png",
    "desc": "장착 시 HEARTSTEEL 특성 획득\nHEARTSTEEL 보너스를 125% 받아요",
    "stats": [],
    "from": [
@@ -682,7 +682,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_ionic-spark",
    "name": "Ionic Spark 상징",
-   "icon": "image/items/emblems-19/ionic-spark.png",
+   "icon": "image/아이템/emblems-19/ionic-spark.png",
    "desc": "장착 시 Ionic Spark 특성 획득",
    "stats": [],
    "from": [
@@ -693,7 +693,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_kda",
    "name": "K/DA 상징",
-   "icon": "image/items/emblems-19/kda.png",
+   "icon": "image/아이템/emblems-19/kda.png",
    "desc": "장착 시 K/DA 특성 획득",
    "stats": [],
    "from": [
@@ -704,7 +704,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_beach-pop",
    "name": "비치 팝 상징",
-   "icon": "image/items/emblems-19/beach-pop.png",
+   "icon": "image/아이템/emblems-19/beach-pop.png",
    "desc": "장착 시 비치 팝 특성 획득",
    "stats": [],
    "from": [
@@ -715,7 +715,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_illbeats",
    "name": "일류 비트 상징",
-   "icon": "image/items/emblems-19/illbeats.png",
+   "icon": "image/아이템/emblems-19/illbeats.png",
    "desc": "장착 시 일류 비트 특성 획득",
    "stats": [],
    "from": [
@@ -726,7 +726,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_rock",
    "name": "락 상징",
-   "icon": "image/items/emblems-19/rock.png",
+   "icon": "image/아이템/emblems-19/rock.png",
    "desc": "장착 시 락 특성 획득",
    "stats": [],
    "from": [
@@ -737,7 +737,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_hitmaker",
    "name": "스타 제조기 상징",
-   "icon": "image/items/emblems-19/hitmaker.png",
+   "icon": "image/아이템/emblems-19/hitmaker.png",
    "desc": "장착 시 스타 제조기 특성 획득\n빅샷으로 하나 더 쳐요",
    "stats": [],
    "from": [
@@ -748,7 +748,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_swiftstriker",
    "name": "신속타격대 상징",
-   "icon": "image/items/emblems-19/swiftstriker.png",
+   "icon": "image/아이템/emblems-19/swiftstriker.png",
    "desc": "장착 시 신속타격대 특성 획득\n기본 공격이 추가 고정 피해를 입혀요 (스테이지마다 증가)",
    "stats": [],
    "from": [
@@ -759,7 +759,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_bodyguard",
    "name": "경호대 상징",
-   "icon": "image/items/emblems-19/bodyguard.png",
+   "icon": "image/아이템/emblems-19/bodyguard.png",
    "desc": "장착 시 경호대 특성 획득\n방어력의 20%만큼 공격력, 마법 저항력의 20%만큼 주문력을 얻어요",
    "stats": [],
    "from": [
@@ -770,7 +770,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_slayer",
    "name": "학살자 상징",
-   "icon": "image/items/emblems-19/slayer.png",
+   "icon": "image/아이템/emblems-19/slayer.png",
    "desc": "장착 시 학살자 특성 획득\n적의 잃은 체력에 비례해 최대 40% 피해를 더 입혀요",
    "stats": [],
    "from": [
@@ -781,7 +781,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_arcanist",
    "name": "비전 마법사 상징",
-   "icon": "image/items/emblems-19/arcanist.png",
+   "icon": "image/아이템/emblems-19/arcanist.png",
    "desc": "장착 시 비전 마법사 특성 획득\n적을 처치하면 마나 10을 얻어요",
    "stats": [],
    "from": [
@@ -792,7 +792,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_prodigy",
    "name": "신동 상징",
-   "icon": "image/items/emblems-19/prodigy.png",
+   "icon": "image/아이템/emblems-19/prodigy.png",
    "desc": "장착 시 신동 특성 획득\n스킬에 쓴 마나 10마다 최대 체력 1%를 얻어요",
    "stats": [],
    "from": [
@@ -803,7 +803,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_frontman",
    "name": "프론트맨 상징",
-   "icon": "image/items/emblems-19/frontman.png",
+   "icon": "image/아이템/emblems-19/frontman.png",
    "desc": "장착 시 프론트맨 특성 획득\n5초마다 다음 기본 공격이 최대 체력의 12% 마법 피해를 입혀요",
    "stats": [],
    "from": [
@@ -814,7 +814,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_renegade",
    "name": "무법자 상징",
-   "icon": "image/items/emblems-19/renegade.png",
+   "icon": "image/아이템/emblems-19/renegade.png",
    "desc": "장착 시 무법자 특성 획득\n치명타 때 50% 확률로 치명타 피해가 40% 늘어요",
    "stats": [],
    "from": [
@@ -825,7 +825,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_choreographer",
    "name": "안무가 상징",
-   "icon": "image/items/emblems-19/choreographer.png",
+   "icon": "image/아이템/emblems-19/choreographer.png",
    "desc": "장착 시 안무가 특성 획득",
    "stats": [],
    "from": null
@@ -833,7 +833,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_juggernaut",
    "name": "전쟁기계 상징",
-   "icon": "image/items/emblems-19/juggernaut.png",
+   "icon": "image/아이템/emblems-19/juggernaut.png",
    "desc": "장착 시 전쟁기계 특성 획득",
    "stats": [],
    "from": null
@@ -841,7 +841,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_manager",
    "name": "매니저 상징",
-   "icon": "image/items/emblems-19/manager.png",
+   "icon": "image/아이템/emblems-19/manager.png",
    "desc": "장착 시 매니저 특성 획득",
    "stats": [],
    "from": null
@@ -849,7 +849,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_hyperpop",
    "name": "하이퍼팝 상징",
-   "icon": "image/items/emblems-19/hyperpop.png",
+   "icon": "image/아이템/emblems-19/hyperpop.png",
    "desc": "장착 시 하이퍼팝 특성 획득",
    "stats": [],
    "from": null
@@ -857,7 +857,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_jazz",
    "name": "재즈 상징",
-   "icon": "image/items/emblems-19/jazz.png",
+   "icon": "image/아이템/emblems-19/jazz.png",
    "desc": "장착 시 재즈 특성 획득",
    "stats": [],
    "from": null
@@ -865,7 +865,7 @@ window.METTY_ITEMS = {
   {
    "id": "S19_Emblem_true-damage",
    "name": "True Damage 상징",
-   "icon": "image/items/emblems-19/true-damage.png",
+   "icon": "image/아이템/emblems-19/true-damage.png",
    "desc": "장착 시 True Damage 특성 획득",
    "stats": [],
    "from": null
@@ -933,7 +933,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_bodyguard",
     "name": "경호대 상징",
-    "icon": "image/items/emblems-19/bodyguard.png",
+    "icon": "image/아이템/emblems-19/bodyguard.png",
     "desc": "장착 시 경호대 특성 획득\n방어력의 20%만큼 공격력, 마법 저항력의 20%만큼 주문력을 얻어요",
     "stats": [],
     "from": [
@@ -944,7 +944,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_rock",
     "name": "락 상징",
-    "icon": "image/items/emblems-19/rock.png",
+    "icon": "image/아이템/emblems-19/rock.png",
     "desc": "장착 시 락 특성 획득",
     "stats": [],
     "from": [
@@ -955,7 +955,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_manager",
     "name": "매니저 상징",
-    "icon": "image/items/emblems-19/manager.png",
+    "icon": "image/아이템/emblems-19/manager.png",
     "desc": "장착 시 매니저 특성 획득",
     "stats": [],
     "from": null
@@ -963,7 +963,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_renegade",
     "name": "무법자 상징",
-    "icon": "image/items/emblems-19/renegade.png",
+    "icon": "image/아이템/emblems-19/renegade.png",
     "desc": "장착 시 무법자 특성 획득\n치명타 때 50% 확률로 치명타 피해가 40% 늘어요",
     "stats": [],
     "from": [
@@ -974,7 +974,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_arcanist",
     "name": "비전 마법사 상징",
-    "icon": "image/items/emblems-19/arcanist.png",
+    "icon": "image/아이템/emblems-19/arcanist.png",
     "desc": "장착 시 비전 마법사 특성 획득\n적을 처치하면 마나 10을 얻어요",
     "stats": [],
     "from": [
@@ -985,7 +985,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_beach-pop",
     "name": "비치 팝 상징",
-    "icon": "image/items/emblems-19/beach-pop.png",
+    "icon": "image/아이템/emblems-19/beach-pop.png",
     "desc": "장착 시 비치 팝 특성 획득",
     "stats": [],
     "from": [
@@ -996,7 +996,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_hitmaker",
     "name": "스타 제조기 상징",
-    "icon": "image/items/emblems-19/hitmaker.png",
+    "icon": "image/아이템/emblems-19/hitmaker.png",
     "desc": "장착 시 스타 제조기 특성 획득\n빅샷으로 하나 더 쳐요",
     "stats": [],
     "from": [
@@ -1007,7 +1007,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_prodigy",
     "name": "신동 상징",
-    "icon": "image/items/emblems-19/prodigy.png",
+    "icon": "image/아이템/emblems-19/prodigy.png",
     "desc": "장착 시 신동 특성 획득\n스킬에 쓴 마나 10마다 최대 체력 1%를 얻어요",
     "stats": [],
     "from": [
@@ -1018,7 +1018,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_swiftstriker",
     "name": "신속타격대 상징",
-    "icon": "image/items/emblems-19/swiftstriker.png",
+    "icon": "image/아이템/emblems-19/swiftstriker.png",
     "desc": "장착 시 신속타격대 특성 획득\n기본 공격이 추가 고정 피해를 입혀요 (스테이지마다 증가)",
     "stats": [],
     "from": [
@@ -1029,7 +1029,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_choreographer",
     "name": "안무가 상징",
-    "icon": "image/items/emblems-19/choreographer.png",
+    "icon": "image/아이템/emblems-19/choreographer.png",
     "desc": "장착 시 안무가 특성 획득",
     "stats": [],
     "from": null
@@ -1037,7 +1037,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_illbeats",
     "name": "일류 비트 상징",
-    "icon": "image/items/emblems-19/illbeats.png",
+    "icon": "image/아이템/emblems-19/illbeats.png",
     "desc": "장착 시 일류 비트 특성 획득",
     "stats": [],
     "from": [
@@ -1048,7 +1048,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_jazz",
     "name": "재즈 상징",
-    "icon": "image/items/emblems-19/jazz.png",
+    "icon": "image/아이템/emblems-19/jazz.png",
     "desc": "장착 시 재즈 특성 획득",
     "stats": [],
     "from": null
@@ -1056,7 +1056,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_juggernaut",
     "name": "전쟁기계 상징",
-    "icon": "image/items/emblems-19/juggernaut.png",
+    "icon": "image/아이템/emblems-19/juggernaut.png",
     "desc": "장착 시 전쟁기계 특성 획득",
     "stats": [],
     "from": null
@@ -1064,7 +1064,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_classical",
     "name": "클래식 상징",
-    "icon": "image/items/emblems-19/classical.png",
+    "icon": "image/아이템/emblems-19/classical.png",
     "desc": "장착 시 클래식 특성 획득\n스킬에 맞은 적은 3초 동안 매혹돼요",
     "stats": [],
     "from": [
@@ -1075,7 +1075,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_pentakill",
     "name": "펜타킬 상징",
-    "icon": "image/items/emblems-19/pentakill.png",
+    "icon": "image/아이템/emblems-19/pentakill.png",
     "desc": "장착 시 펜타킬 특성 획득",
     "stats": [],
     "from": [
@@ -1086,7 +1086,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_frontman",
     "name": "프론트맨 상징",
-    "icon": "image/items/emblems-19/frontman.png",
+    "icon": "image/아이템/emblems-19/frontman.png",
     "desc": "장착 시 프론트맨 특성 획득\n5초마다 다음 기본 공격이 최대 체력의 12% 마법 피해를 입혀요",
     "stats": [],
     "from": [
@@ -1097,7 +1097,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_hyperpop",
     "name": "하이퍼팝 상징",
-    "icon": "image/items/emblems-19/hyperpop.png",
+    "icon": "image/아이템/emblems-19/hyperpop.png",
     "desc": "장착 시 하이퍼팝 특성 획득",
     "stats": [],
     "from": null
@@ -1105,7 +1105,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_slayer",
     "name": "학살자 상징",
-    "icon": "image/items/emblems-19/slayer.png",
+    "icon": "image/아이템/emblems-19/slayer.png",
     "desc": "장착 시 학살자 특성 획득\n적의 잃은 체력에 비례해 최대 40% 피해를 더 입혀요",
     "stats": [],
     "from": [
@@ -1116,7 +1116,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_heartsteel",
     "name": "HEARTSTEEL 상징",
-    "icon": "image/items/emblems-19/heartsteel.png",
+    "icon": "image/아이템/emblems-19/heartsteel.png",
     "desc": "장착 시 HEARTSTEEL 특성 획득\nHEARTSTEEL 보너스를 125% 받아요",
     "stats": [],
     "from": [
@@ -1127,7 +1127,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_ionic-spark",
     "name": "Ionic Spark 상징",
-    "icon": "image/items/emblems-19/ionic-spark.png",
+    "icon": "image/아이템/emblems-19/ionic-spark.png",
     "desc": "장착 시 Ionic Spark 특성 획득",
     "stats": [],
     "from": [
@@ -1138,7 +1138,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_kda",
     "name": "K/DA 상징",
-    "icon": "image/items/emblems-19/kda.png",
+    "icon": "image/아이템/emblems-19/kda.png",
     "desc": "장착 시 K/DA 특성 획득",
     "stats": [],
     "from": [
@@ -1149,7 +1149,7 @@ window.METTY_ITEMS = {
    {
     "id": "S19_Emblem_true-damage",
     "name": "True Damage 상징",
-    "icon": "image/items/emblems-19/true-damage.png",
+    "icon": "image/아이템/emblems-19/true-damage.png",
     "desc": "장착 시 True Damage 특성 획득",
     "stats": [],
     "from": null

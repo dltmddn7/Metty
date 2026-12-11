@@ -113,7 +113,7 @@ if (override && override.setNumber > out.setNumber) {
   const emblems: OutItem[] = override.emblems.map((e) => ({
     id: `S${override.setNumber}_Emblem_${e.slug}`,
     name: e.name,
-    icon: `image/items/emblems-${override.setNumber}/${e.slug}.png`,
+    icon: `image/아이템/emblems-${override.setNumber}/${e.slug}.png`,
     desc: e.desc,
     stats: [],
     from: e.from,
