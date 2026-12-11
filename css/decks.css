@@ -1,0 +1,235 @@
+/* =========================================
+   추천 덱 (pages/decks/decks.html)
+   보드·시너지 패널 모양은 builder.css 를 같이 써요.
+   색은 style.css 의 :root 변수만 써요.
+   ========================================= */
+
+.decks-page { padding-top: 24px; padding-bottom: 48px; }
+.decks-page .section-title { font-size: 28px; margin-top: 8px; }
+
+/* ---------- 초보자 / 메이트 탭 ---------- */
+.course-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  margin-bottom: 16px;
+}
+.course-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.course-tab:hover { color: var(--text); }
+.course-tab.on[data-course="beginner"] { background: var(--course-teal); color: var(--home-bg-bottom); }
+.course-tab.on[data-course="mate"] { background: var(--course-purple); color: var(--home-bg-bottom); }
+
+.decks-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.decks-head .section-desc { margin-bottom: 0; }
+
+/* ---------- 티어 색 ---------- */
+.tier-s { --tier: var(--tier-s); }
+.tier-a { --tier: var(--tier-a); }
+.tier-b { --tier: var(--tier-b); }
+.tier-c { --tier: var(--tier-c); }
+
+/* S·A·B·C 버튼 */
+.tier-chips { display: flex; gap: 8px; }
+.tier-chip { min-width: 44px; font-weight: 800; }
+.tier-chip[aria-pressed="true"] {
+  background: var(--tier);
+  border-color: var(--tier);
+  color: #fff;
+}
+
+.decks-example {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.decks-example[hidden], .decks-empty[hidden] { display: none; }
+.decks-empty { color: var(--text-soft); text-align: center; padding: 24px 0; }
+
+/* ---------- 티어 줄 ---------- */
+.tier-rows { display: grid; gap: 16px; }
+.tier-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--tier);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tier) 12%, var(--surface));
+}
+.tier-row[hidden] { display: none; }
+/* 왼쪽 위 티어 글자 (육각형) */
+.tier-mark {
+  flex: none;
+  width: 52px;
+  height: 60px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--tier);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+}
+.tier-decks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+/* 덱 하나: 대표 챔피언 육각형 + 덱 이름 */
+.deck-tile {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 104px;
+  padding: 4px 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.deck-tile:hover { background: color-mix(in srgb, var(--tier) 16%, transparent); }
+.deck-tile.is-on { border-color: var(--tier); background: color-mix(in srgb, var(--tier) 22%, transparent); }
+.deck-hex {
+  position: relative;
+  width: 72px;
+  height: 83px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--cost);
+}
+/* 그림 아래쪽에 찍힌 이름 글자는 안 보이게, 얼굴 쪽만 크게 */
+.deck-hex .hex-in img { transform: scale(1.45); transform-origin: 50% 0; }
+.deck-tile-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 난이도 표시 */
+.diff {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+}
+.diff-easy { background: color-mix(in srgb, var(--tier-a) 20%, transparent); color: var(--tier-a); }
+.diff-normal { background: color-mix(in srgb, var(--tier-b) 20%, transparent); color: var(--tier-b); }
+.diff-hard { background: color-mix(in srgb, var(--cost-7) 20%, transparent); color: var(--cost-7); }
+
+/* ---------- 덱 상세 ---------- */
+.deck-detail {
+  margin-top: 24px;
+  padding: 0;
+  scroll-margin-top: 120px;
+}
+.deck-detail[hidden] { display: none; }
+.deck-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.deck-detail-head .tier-mark { width: 44px; height: 50px; font-size: 22px; }
+.deck-detail-name { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.deck-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.deck-tag {
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-soft);
+}
+.deck-tag.is-example { border-style: dashed; }
+.deck-to-builder { margin-left: auto; display: inline-flex; align-items: center; }
+
+/* 보드: 칸마다 육각형 + 별 + 아이템 */
+.deck-board .board-row { gap: var(--hex-gap); }
+.deck-cell {
+  position: relative;
+  flex: none;
+  width: var(--hex);
+  height: var(--hex-h);
+}
+.deck-cell .hex { width: 100%; height: 100%; cursor: default; }
+.deck-stars {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--cost-5);
+  text-shadow: 0 0 2px #000, 0 0 2px #000;
+  pointer-events: none;
+}
+.deck-stars.star-3 { color: var(--tier-s); }
+.deck-items {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  z-index: 2;
+  display: flex;
+  gap: 2px;
+  transform: translateX(-50%);
+}
+.deck-items img {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  display: block;
+}
+
+/* 설명 · 진행 순서 */
+.deck-guide {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.deck-guide-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.deck-summary { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-soft); }
+.deck-steps { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--text-soft); }
+
+@media (min-width: 900px) {
+  .deck-guide { grid-template-columns: 1fr 1fr; }
+}

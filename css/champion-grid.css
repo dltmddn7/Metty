@@ -4,7 +4,6 @@
    색은 style.css 의 변수만 써요.
    ========================================= */
 
-.wrap-wide { max-width: 1200px; }
 
 .sr-only {
   position: absolute;

@@ -5,3 +5,8 @@
 .champions-page { padding-top: 32px; }
 .champions-page .section-title { font-size: 28px; margin: 0; }
 .champions-error { margin-top: 12px; font-size: 14px; color: var(--cost-5); }
+
+/* 챔피언 페이지는 한눈에 다 보이게 그림을 조금 작게 (배치툴은 그대로) */
+.champions-page .pool-list { grid-template-columns: repeat(auto-fill, 60px); gap: 8px; }
+.champions-page .champ-face { width: 60px; height: 60px; }
+.champions-page .champ-name { font-size: 11px; line-height: 20px; }
