@@ -112,6 +112,9 @@
   color: var(--text-soft);
 }
 .page-champions .pool-empty[hidden] { display: none; }
+/* 필터(기본/해금)나 검색에 안 맞는 카드·코스트 줄은 숨겨요 (카드의 display: flex 보다 우선) */
+.page-champions .champ[hidden],
+.page-champions .pool-row[hidden] { display: none; }
 
 /* ---------- "코스트" (?) 툴팁 ---------- */
 .page-champions .tip { position: relative; display: inline-block; vertical-align: middle; margin: 0 2px; }

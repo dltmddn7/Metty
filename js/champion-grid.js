@@ -123,6 +123,9 @@ window.MettyChampionGrid = (function () {
           if (hit) rowShown++;
         });
         row.hidden = rowShown === 0;
+        // 코스트 옆 인원수도 지금 보이는 챔피언 수로
+        const countEl = row.querySelector(".pool-count");
+        if (countEl) countEl.textContent = rowShown + "명";
         shown += rowShown;
       });
       if (els.empty) els.empty.hidden = shown !== 0;

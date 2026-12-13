@@ -38,7 +38,7 @@ window.METTY_CHAMPIONS = {
     { id: "lucian", name: "루시안", cost: 2, traits: ["앙코르", "스타 제조기", "재즈"], cleanIcon: true },
     { id: "lulu", name: "룰루", cost: 2, traits: ["안무가", "하이퍼팝"], unlock: true, cleanIcon: true },
     { id: "samira", name: "사미라", cost: 2, traits: ["클래식", "무법자", "재주꾼"], unlock: true, cleanIcon: true },
-    { id: "seraphine", name: "세라핀", cost: 2, traits: ["인디"], unlock: true },
+    { id: "seraphine", name: "세라핀", cost: 2, traits: ["인디"], unlock: true, cleanIcon: true },
     { id: "annie", name: "애니", cost: 2, traits: ["비전 마법사", "Ionic Spark", "전쟁기계"], cleanIcon: true },
     { id: "ashe", name: "애쉬", cost: 2, traits: ["비치 팝", "신속타격대"], unlock: true, cleanIcon: true },
     { id: "ezreal", name: "이즈리얼", cost: 2, traits: ["앙코르", "HEARTSTEEL"], cleanIcon: true },
