@@ -104,6 +104,44 @@ window.METTY_DECKS = {
       ]
     },
     {
+      id: "bodyguard-8",
+      name: "경호대 8레벨",
+      tier: "A",
+      course: ["beginner"],
+      difficulty: "보통",
+      style: "8레벨 · 6경호대",
+      carry: "seraphine",
+      summary: "5레벨에 나서스·릴리아·케넨·잭스·세라핀을 2성으로 모으고, 8레벨에 레오나·크산테·바이를 더해 경호대 6을 켜는 덱이에요.",
+      steps: [
+        "5레벨: 나서스·릴리아·케넨을 앞줄, 잭스를 그 뒤, 세라핀을 맨 뒷줄에 두고 모두 2성을 노려요.",
+        "잭스와 세라핀에게 아이템을 몰아줘요.",
+        "8레벨: 레오나·크산테·바이를 앞줄에 넣어 경호대 6을 켜고, 나서스·케넨·잭스·세라핀을 3성까지 올려요."
+      ],
+      buildup: {
+        image: "초보자덱/5렙 경호대덱.png",
+        title: "5레벨 경호대",
+        note: "나서스 · 릴리아 · 케넨 · 잭스 · 세라핀 2성",
+        units: [
+          { id: "nasus", cell: 1, star: 2 },
+          { id: "lillia", cell: 2, star: 2 },
+          { id: "kennen", cell: 3, star: 2 },
+          { id: "jax", cell: 7, star: 2 },
+          { id: "seraphine", cell: 21, star: 2 }
+        ]
+      },
+      final: { image: "초보자덱/8렙 경호대 덱.png", title: "8레벨 경호대 완성", note: "8렙 6경호대" },
+      units: [
+        { id: "nasus", cell: 1, star: 3, items: ["TFT_Item_WarmogsArmor", "TFT_Item_Redemption", "TFT_Item_Crownguard"] },
+        { id: "leona", cell: 2, star: 2, items: [] },
+        { id: "ksante", cell: 3, star: 2, items: [] },
+        { id: "vi", cell: 4, star: 2, items: [] }, // 이미지에 아이템 1개가 보이지만 너무 작아서 무엇인지 확인 못 함
+        { id: "lillia", cell: 5, star: 2, items: [] },
+        { id: "kennen", cell: 6, star: 3, items: [] },
+        { id: "jax", cell: 7, star: 3, items: ["TFT_Item_Bloodthirster", "TFT_Item_TitansResolve", "TFT_Item_SpearOfShojin"] },
+        { id: "seraphine", cell: 21, star: 3, items: ["TFT_Item_Morellonomicon", "TFT_Item_StatikkShiv", "TFT_Item_SpearOfShojin"] }
+      ]
+    },
+    {
       id: "ionic-spark",
       name: "이온충격기",
       tier: "A",

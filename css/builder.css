@@ -150,21 +150,12 @@
   background: var(--bg);
   overflow: hidden;
 }
-/* 그림 아래쪽에 찍힌 이름 글자는 잘라내고 얼굴 쪽만 보여줘요 */
+/* 새 챔피언 그림은 이름 글자가 없어서 확대·가림 없이 그대로 보여줘요 */
 .hex-in img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: scale(1.22);
-  transform-origin: 50% 0;
-}
-/* 그림 파일 맨 아래에 찍힌 이름 글자는 아래 끝을 어둡게 해서 가려요 */
-.hex-in::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 68%, rgba(0, 0, 0, 0.92) 84%);
 }
 /* 이름: 그림 한가운데에 글자만 (그림을 가리는 띠 없이) */
 .hex-name {
