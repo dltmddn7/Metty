@@ -15,8 +15,10 @@
   background: var(--surface);
   padding: 16px 12px 12px;
 }
-/* 좁은 화면: 보드가 위, 시너지가 아래 */
+/* 좁은 화면: 보드 → 아이템 → 시너지 */
 .board-area { order: -1; min-width: 0; }
+.board-panel .item-panel { order: 0; }
+.board-panel .traits { order: 1; }
 
 /* ---------- 시너지 패널 ---------- */
 .traits {
@@ -100,12 +102,6 @@
 .trait-steps b { font-weight: 500; }
 .trait-steps b.on { color: var(--cost-5); font-weight: 800; }
 
-/* 넓은 화면: 왼쪽 시너지, 오른쪽 보드 */
-@media (min-width: 900px) {
-  .board-panel { grid-template-columns: 220px 1fr; align-items: start; }
-  .board-area { order: 0; }
-  .board-panel .board { --hex: min(92px, calc((100vw - 340px) / 7.5)); }
-}
 .board {
   /* 육각형 한 칸의 가로 길이. 화면이 좁으면 작아져요. */
   --hex: min(92px, calc((100vw - 80px) / 7.5));
@@ -215,3 +211,77 @@
 .btn-line:hover { color: var(--text); border-color: var(--text-soft); }
 
 .builder-error { margin-top: 12px; font-size: 14px; color: var(--cost-5); }
+
+/* 아이템을 골라 둔 상태: 넣을 수 있는 챔피언을 강조 */
+.hex.is-target { background: var(--cta-gold); }
+
+/* 챔피언 칸 아래쪽에 넣은 아이템 (누르면 빠져요) */
+.hex-items {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64%;
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  z-index: 1;
+}
+.hex-item {
+  width: calc(var(--hex) * 0.22);
+  height: calc(var(--hex) * 0.22);
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 3px;
+  background: #000;
+  cursor: pointer;
+  overflow: hidden;
+}
+.hex-item img { width: 100%; height: 100%; display: block; }
+.hex-item:hover { outline: 1px solid #fff; }
+
+/* ---------- 아이템 패널 (보드 오른쪽, 작게) ---------- */
+.item-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 12px;
+  min-width: 0;
+}
+.item-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.item-tabs .chip { min-height: 30px; padding: 0 8px; font-size: 12px; }
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  gap: 4px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.item-btn {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #384050;
+  border-radius: 4px;
+  background: var(--surface);
+  cursor: grab;
+  overflow: hidden;
+}
+.item-btn img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.item-btn:hover { border-color: var(--text-soft); }
+.item-btn.is-armed { border-color: var(--cta-gold); box-shadow: 0 0 0 2px var(--cta-gold); }
+.item-btn:focus-visible { outline: 2px solid var(--cta-gold); outline-offset: 1px; }
+.item-hint { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-soft); }
+
+/* 중간 화면: 왼쪽 시너지, 오른쪽 보드, 아이템은 아래 한 줄 */
+@media (min-width: 900px) {
+  .board-panel { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+  .board-area, .board-panel .traits { order: 0; }
+  .board-panel .item-panel { order: 1; grid-column: 1 / -1; }
+  .board-panel .board { --hex: min(92px, calc((100vw - 340px) / 7.5)); }
+}
+/* 넓은 화면: 시너지 | 보드 | 아이템 */
+@media (min-width: 1180px) {
+  .board-panel { grid-template-columns: 200px minmax(0, 1fr) 232px; }
+  .board-panel .item-panel { order: 0; grid-column: auto; }
+  .board-panel .board { --hex: min(84px, calc((min(100vw, 1200px) - 640px) / 7.5)); --hex-gap: 10px; }
+}

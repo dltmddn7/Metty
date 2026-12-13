@@ -33,9 +33,9 @@
     <section class="builder-page">
       <span class="patch">19시즌 · 19.1 기준</span>
       <h1 class="section-title">배치툴</h1>
-      <p class="section-desc">아래 챔피언을 누르거나 끌어서 보드에 놓아 보세요. 놓은 배치는 이 브라우저에 저장돼요.</p>
+      <p class="section-desc">챔피언을 보드에 놓고 아이템을 넣어 보세요. 놓은 배치는 이 브라우저에 저장돼요.</p>
 
-      <!-- 보드 -->
+      <!-- 보드: 시너지 | 보드 | 아이템 -->
       <div class="board-panel">
         <!-- 시너지 (보드에 놓인 챔피언 기준) -->
         <aside class="traits" aria-label="시너지">
@@ -52,6 +52,20 @@
             <button type="button" class="btn-line" id="board-reset">배치 초기화</button>
           </div>
         </div>
+
+        <!-- 아이템 (끌어서 챔피언에 놓거나, 누른 뒤 챔피언을 누르면 들어가요) · 종류는 아이템 조합 페이지와 같아요 -->
+        <aside class="item-panel" aria-label="아이템">
+          <h2 class="traits-title">아이템</h2>
+          <div class="item-tabs" role="group" aria-label="아이템 종류">
+            <button type="button" class="chip" data-kind="items" aria-pressed="true">완성</button>
+            <button type="button" class="chip" data-kind="components" aria-pressed="false">재료</button>
+            <button type="button" class="chip" data-kind="emblem" aria-pressed="false">상징</button>
+            <button type="button" class="chip" data-kind="artifact" aria-pressed="false">유물</button>
+            <button type="button" class="chip" data-kind="radiant" aria-pressed="false">찬란한</button>
+          </div>
+          <div class="item-grid" id="item-grid"></div>
+          <p class="item-hint">아이템을 끌어서 보드의 챔피언에 놓거나, 아이템을 누른 다음 챔피언을 누르세요. 한 명에 3개까지 넣을 수 있어요. 챔피언 밑의 작은 아이템을 누르면 빠져요.</p>
+        </aside>
       </div>
 
       <!-- 챔피언 목록 (코스트별) -->

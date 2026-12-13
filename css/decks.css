@@ -522,3 +522,13 @@
 }
 .build-pair.has-images .pair-card { width: 100%; max-width: 788px; }
 .unit-item-stats { font-size: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+
+/* 코스에 덱이 아직 없을 때 안내 */
+.decks-empty {
+  margin: 0;
+  padding: 32px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--text-soft);
+}

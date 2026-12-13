@@ -64,6 +64,14 @@
 
   // ---------- 티어별 덱 줄 ----------
 
+  // 이 코스에 덱이 하나도 없으면 안내 문구
+  if (!decks.length) {
+    const empty = document.createElement("p");
+    empty.className = "decks-empty";
+    empty.textContent = "추천 덱을 새로 준비하고 있어요. 조금만 기다려 주세요.";
+    rowsEl.appendChild(empty);
+  }
+
   TIERS.forEach(function (tier) {
     const list = decks.filter(function (d) { return d.tier === tier; });
     if (!list.length) return;
