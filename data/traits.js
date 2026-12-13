@@ -12,7 +12,10 @@ window.METTY_TRAITS = {
     "비트의 대가": "image/시너지/beat-master.png",
     "프리스타일": "image/시너지/freestyle.png",
     "신스웨이브": "image/시너지/synthwave.png",
-    "앙코르": "image/시너지/encore.png"
+    "앙코르": "image/시너지/encore.png",
+    "재주꾼": "image/시너지/trickshot.png",
+    "디스코": "image/시너지/disco.png",
+    "8비트": "image/시너지/8bit.png"
   },
   breakpoints: {
     "프론트맨": [],
