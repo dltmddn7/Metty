@@ -185,6 +185,48 @@ window.METTY_DECKS = {
         { id: "tristana", cell: 27, star: 1, items: [] }
       ]
     },
+    {
+      id: "amumu-bard-reroll",
+      name: "아무무 바드 리롤",
+      tier: "B",
+      course: ["beginner"],
+      difficulty: "보통",
+      style: "3코스트 리롤 · 7레벨 → 8레벨",
+      carry: "bard",
+      summary: "아무무·크산테·바드를 3성으로 만드는 3코스트 리롤 덱이에요. 7레벨 배치로 버티다가 8레벨이 되면 바이를 넣어 더 강해져요.",
+      steps: [
+        "7레벨에서 3코스트를 리롤해 아무무·크산테·바드를 3성으로 만들어요.",
+        "아무무는 맨 앞줄, 크산테·갈리오·스웨인·잭스는 셋째 줄에 나란히 두세요.",
+        "바드는 뒷줄 오른쪽 끝, 멜은 그 옆에 두세요.",
+        "8레벨이 되면 바이를 잭스 옆에 넣어요."
+      ],
+      tip: "7레벨에서는 위 배치로 버티고, 8레벨이 되면 아래 배치로 바꾸면 덱이 훨씬 더 강해져요!",
+      buildup: {
+        image: "초보자덱/7레벨 아무무 바드 리롤.png",
+        title: "7레벨 배치",
+        note: "아무무 · 크산테 · 바드 3성",
+        units: [
+          { id: "amumu", cell: 4, star: 3 },
+          { id: "ksante", cell: 15, star: 3 },
+          { id: "galio", cell: 16, star: 2 },
+          { id: "swain", cell: 17, star: 2 },
+          { id: "jax", cell: 18, star: 2 },
+          { id: "mel", cell: 26, star: 2 },
+          { id: "bard", cell: 27, star: 3 }
+        ]
+      },
+      final: { image: "초보자덱/8레벨 최종 아무무 바드 리롤.png", title: "8레벨 배치", note: "바이 추가" },
+      units: [
+        { id: "amumu", cell: 4, star: 3, items: ["TFT_Item_Redemption", "TFT_Item_GargoyleStoneplate", "TFT_Item_Crownguard"] },
+        { id: "ksante", cell: 15, star: 3, items: [] },
+        { id: "galio", cell: 16, star: 2, items: [] },
+        { id: "swain", cell: 17, star: 2, items: [] },
+        { id: "jax", cell: 18, star: 2, items: [] },
+        { id: "vi", cell: 19, star: 2, items: [] },
+        { id: "mel", cell: 26, star: 2, items: ["TFT_Item_SpearOfShojin", "TFT_Item_StatikkShiv", "TFT_Item_Morellonomicon"] },
+        { id: "bard", cell: 27, star: 3, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_JeweledGauntlet", "TFT_Item_PowerGauntlet"] }
+      ]
+    },
 
     // ===== 메이트 추천 덱 (비어 있음 · 2026-12-14) =====
     // 예전 예시 덱 4개는 git 기록 v1.20 에 남아 있어요.
