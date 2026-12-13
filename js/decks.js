@@ -210,6 +210,7 @@
     const tags = document.getElementById("detail-tags");
     tags.replaceChildren();
     [["diff diff-" + diffKey(d.difficulty), d.difficulty], ["deck-tag", d.style]]
+      .concat(d.must ? [["deck-tag is-must", "필수 조건 있음"]] : [])
       .concat(d.example ? [["deck-tag is-example", "예시"]] : [])
       .forEach(function (t) { tags.appendChild(el("span", t[0], t[1])); });
 
@@ -303,14 +304,29 @@
       units: d.units,
       cls: "is-final"
     });
+    // 꼭 해야 하는 일(must)이 있으면 배치 맨 위에 빨간 "필수" 상자로 보여줘요
+    if (d.must) {
+      const must = el("p", "pair-must");
+      must.appendChild(el("strong", "pair-must-label", "필수"));
+      must.appendChild(document.createTextNode(" " + d.must));
+      box.appendChild(must);
+    }
     box.classList.toggle("is-single", stages.length === 1);
     box.classList.toggle("has-images", stages.some(function (s) { return s.image; }));
 
     stages.forEach(function (s, i) {
       if (i > 0) {
-        const arrow = el("span", "pair-arrow", "→");
-        arrow.setAttribute("aria-hidden", "true");
-        box.appendChild(arrow);
+        // 빌드업 → 완성 사이에 팁이 있으면 화살표 대신 팁 상자를 보여줘요
+        if (d.tip) {
+          const tip = el("p", "pair-tip");
+          tip.appendChild(el("strong", "pair-tip-label", "TIP"));
+          tip.appendChild(document.createTextNode(" " + d.tip));
+          box.appendChild(tip);
+        } else {
+          const arrow = el("span", "pair-arrow", "→");
+          arrow.setAttribute("aria-hidden", "true");
+          box.appendChild(arrow);
+        }
       }
       const card = el("section", "pair-card " + s.cls + (s.image ? " has-image" : ""));
 
