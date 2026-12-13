@@ -14,8 +14,8 @@
   });
   const root = document.body.dataset.root || "";
 
-  function render(listEl, emptyEl, ids) {
-    if (!listEl) return;
+  // 챔피언 id 배열 → 시너지 목록 (켜진 것 먼저). 추천 덱 머리줄의 시너지 칩도 이걸 써요.
+  function compute(ids) {
     const unique = [];
     ids.forEach(function (id) { if (id && byId[id] && unique.indexOf(id) === -1) unique.push(id); });
 
@@ -37,7 +37,27 @@
     rows.sort(function (a, b) {
       return (b.tier > 0) - (a.tier > 0) || b.count - a.count || a.name.localeCompare(b.name, "ko");
     });
+    return rows;
+  }
 
+  // 시너지 아이콘 그림 (없으면 이름 첫 글자)
+  function iconEl(traitName) {
+    const icon = document.createElement("span");
+    icon.className = "trait-icon";
+    if (traitIcon[traitName]) {
+      const img = document.createElement("img");
+      img.src = /^(https?:|data:|\/)/.test(traitIcon[traitName]) ? traitIcon[traitName] : root + traitIcon[traitName];
+      img.alt = "";
+      icon.appendChild(img);
+    } else {
+      icon.textContent = traitName.charAt(0);
+    }
+    return icon;
+  }
+
+  function render(listEl, emptyEl, ids) {
+    if (!listEl) return;
+    const rows = compute(ids);
     listEl.replaceChildren();
     if (emptyEl) emptyEl.hidden = rows.length > 0;
     rows.forEach(function (r) {
@@ -45,16 +65,7 @@
       li.className = "trait" + (r.tier > 0 ? " is-on" : "") + (r.bp.length && !r.tier ? " is-off" : "");
       li.title = r.name + ": " + r.members.join(", ");
 
-      const icon = document.createElement("span");
-      icon.className = "trait-icon";
-      if (traitIcon[r.name]) {
-        const img = document.createElement("img");
-        img.src = /^(https?:|data:|\/)/.test(traitIcon[r.name]) ? traitIcon[r.name] : root + traitIcon[r.name];
-        img.alt = "";
-        icon.appendChild(img);
-      } else {
-        icon.textContent = r.name.charAt(0);
-      }
+      const icon = iconEl(r.name);
 
       const count = document.createElement("span");
       count.className = "trait-count";
@@ -81,5 +92,5 @@
     });
   }
 
-  window.MettyTraitPanel = { render: render };
+  window.MettyTraitPanel = { render: render, compute: compute, iconEl: iconEl };
 })();

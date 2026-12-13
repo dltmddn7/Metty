@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="../../css/champion-grid.css">
   <link rel="stylesheet" href="../../css/builder.css">
   <link rel="stylesheet" href="../../css/decks.css">
-  <script src="../../js/script.js"></script>
 </head>
 <body data-root="../../">
 
@@ -17,7 +16,6 @@
     <div class="wrap">
       <div class="header-row">
         <a href="../../index.html" class="logo"><img src="../../image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"><span class="set-badge">SET 19</span></a>
-        <button class="theme-btn" type="button">🌙 다크모드</button>
       </div>
       <nav class="nav">
         <a href="../../index.html">홈</a>
@@ -26,7 +24,6 @@
         <a href="../decks/decks.html" class="on">추천 덱</a>
         <a href="../champions/champions.html">챔피언</a>
         <a href="../items/items.html">아이템 조합</a>
-        <a href="../builder/builder.html">배치툴</a>
         <a href="../reroll/reroll.html">리롤 확률</a>
       </nav>
     </div>
@@ -62,32 +59,76 @@
 
     <!-- 덱을 누르면 나오는 상세 -->
     <section class="deck-detail" id="deck-detail" hidden>
-      <div class="deck-detail-head">
-        <span class="tier-mark" id="detail-tier">S</span>
-        <div>
-          <h2 class="deck-detail-name" id="detail-name"></h2>
-          <p class="deck-tags" id="detail-tags"></p>
+      <!-- 덱 머리줄: 티어 · 이름 · 태그 | 시너지 칩 · 완성 챔피언 + 아이템 -->
+      <div class="deck-card">
+        <div class="deck-detail-head">
+          <span class="tier-mark" id="detail-tier">S</span>
+          <div>
+            <h2 class="deck-detail-name" id="detail-name"></h2>
+            <p class="deck-tags" id="detail-tags"></p>
+          </div>
         </div>
-        <a class="btn-line deck-to-builder" id="detail-builder" href="../builder/builder.html">배치툴로 옮기기</a>
-      </div>
-      <div class="board-panel">
-        <aside class="traits" aria-label="시너지">
-          <h3 class="traits-title">시너지</h3>
-          <ul class="trait-list" id="trait-list"></ul>
-          <p class="traits-empty" id="traits-empty" hidden>챔피언이 없어요.</p>
-        </aside>
-        <div class="board-area">
-          <div class="board deck-board" id="deck-board"></div>
+        <div class="deck-card-comp">
+          <ul class="trait-chips" id="detail-trait-chips" aria-label="켜지는 시너지"></ul>
+          <div class="deck-card-units" id="detail-units"></div>
         </div>
       </div>
-      <div class="deck-guide">
-        <div>
-          <h3 class="deck-guide-title">이 덱은요</h3>
-          <p class="deck-summary" id="detail-summary"></p>
+
+      <!-- 탭 -->
+      <div class="deck-tabs" role="tablist" aria-label="덱 정보">
+        <button type="button" class="deck-tab" role="tab" data-tab="start" aria-selected="true">빠른 시작</button>
+        <button type="button" class="deck-tab" role="tab" data-tab="units" aria-selected="false">유닛 &amp; 아이템</button>
+        <button type="button" class="deck-tab" role="tab" data-tab="traits" aria-selected="false">시너지 &amp; 설명</button>
+      </div>
+
+      <!-- 탭 1: 빌드업 → 완성 배치 | 레벨별 챔피언 · 레벨업 타이밍 · 아이템 우선순위 -->
+      <div class="deck-panel" data-panel="start" role="tabpanel">
+        <!-- 빌드업(초반)과 완성 배치를 나란히. 위쪽이 앞줄, 아래쪽이 뒷줄이에요. -->
+        <div class="build-pair" id="build-pair"></div>
+        <div class="start-grid">
+          <div class="levels">
+            <h3 class="panel-title">레벨별 챔피언</h3>
+            <p class="panel-desc">레벨이 오를 때마다 보드에 이 챔피언들을 두면 돼요. 노란 점은 그 레벨에 새로 넣는 챔피언이에요.</p>
+            <div class="level-rows" id="detail-levels"></div>
+          </div>
+          <div class="start-side">
+            <section>
+              <h3 class="panel-title">레벨업 타이밍</h3>
+              <p class="panel-desc">"2-5"는 2단계 5라운드예요. 이 라운드에 레벨을 올려요.</p>
+              <ol class="levelup" id="detail-levelup"></ol>
+            </section>
+            <section>
+              <h3 class="panel-title">아이템 우선순위</h3>
+              <p class="panel-desc">왼쪽부터 먼저 만들어요. 아래 작은 그림이 필요한 재료예요.</p>
+              <ol class="item-priority" id="detail-items"></ol>
+            </section>
+          </div>
         </div>
-        <div>
-          <h3 class="deck-guide-title">이렇게 진행해요</h3>
-          <ol class="deck-steps" id="detail-steps"></ol>
+      </div>
+
+      <!-- 탭 2: 챔피언마다 아이템 -->
+      <div class="deck-panel" data-panel="units" role="tabpanel" hidden>
+        <ul class="unit-rows" id="detail-unit-rows"></ul>
+      </div>
+
+      <!-- 탭 3: 시너지 · 덱 설명 -->
+      <div class="deck-panel" data-panel="traits" role="tabpanel" hidden>
+        <div class="traits-grid">
+          <aside class="traits" aria-label="시너지">
+            <h3 class="traits-title">시너지</h3>
+            <ul class="trait-list" id="trait-list"></ul>
+            <p class="traits-empty" id="traits-empty" hidden>챔피언이 없어요.</p>
+          </aside>
+          <div class="deck-guide">
+            <div>
+              <h3 class="deck-guide-title">이 덱은요</h3>
+              <p class="deck-summary" id="detail-summary"></p>
+            </div>
+            <div>
+              <h3 class="deck-guide-title">이렇게 진행해요</h3>
+              <ol class="deck-steps" id="detail-steps"></ol>
+            </div>
+          </div>
         </div>
       </div>
     </section>

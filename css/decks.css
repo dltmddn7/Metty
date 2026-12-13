@@ -1,6 +1,6 @@
 /* =========================================
    추천 덱 (pages/decks/decks.html)
-   보드·시너지 패널 모양은 builder.css 를 같이 써요.
+   시너지 패널 모양은 builder.css, 네모 챔피언 얼굴은 champion-grid.css 를 같이 써요.
    색은 style.css 의 :root 변수만 써요.
    ========================================= */
 
@@ -117,15 +117,6 @@
 }
 .deck-tile:hover { background: color-mix(in srgb, var(--tier) 16%, transparent); }
 .deck-tile.is-on { border-color: var(--tier); background: color-mix(in srgb, var(--tier) 22%, transparent); }
-.deck-hex {
-  position: relative;
-  width: 72px;
-  height: 83px;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: var(--cost);
-}
-/* 그림 아래쪽에 찍힌 이름 글자는 안 보이게, 얼굴 쪽만 크게 */
-.deck-hex .hex-in img { transform: scale(1.45); transform-origin: 50% 0; }
 .deck-tile-name {
   font-size: 13px;
   font-weight: 700;
@@ -151,18 +142,28 @@
 .deck-detail {
   margin-top: 24px;
   padding: 0;
-  scroll-margin-top: 120px;
+  scroll-margin-top: 80px;
 }
 .deck-detail[hidden] { display: none; }
+
+/* 머리줄 카드: 왼쪽 티어·이름 | 오른쪽 시너지 칩 + 완성 챔피언 */
+.deck-card {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--tier, var(--line));
+  border-radius: 8px;
+  background: var(--surface);
+}
 .deck-detail-head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 12px;
+  gap: 12px;
 }
 .deck-detail-head .tier-mark { width: 44px; height: 50px; font-size: 22px; }
-.deck-detail-name { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-.deck-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.deck-detail-name { margin: 0 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.deck-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
 .deck-tag {
   padding: 0 8px;
   border: 1px solid var(--line);
@@ -172,55 +173,272 @@
   color: var(--text-soft);
 }
 .deck-tag.is-example { border-style: dashed; }
-.deck-to-builder { margin-left: auto; display: inline-flex; align-items: center; }
+.deck-card-comp { display: grid; gap: 8px; min-width: 0; }
 
-/* 보드: 칸마다 육각형 + 별 + 아이템 */
-.deck-board .board-row { gap: var(--hex-gap); }
-.deck-cell {
-  position: relative;
-  flex: none;
-  width: var(--hex);
-  height: var(--hex-h);
+/* 시너지 칩 */
+.trait-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.trait-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 2px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
-.deck-cell .hex { width: 100%; height: 100%; cursor: default; }
-.deck-stars {
-  position: absolute;
-  top: -4px;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  text-align: center;
-  font-size: 14px;
+.trait-chip .trait-icon { width: 20px; height: 20px; font-size: 11px; }
+.trait-chip b { color: var(--cost-5); }
+
+/* 완성 챔피언: 별 → 얼굴 → 아이템 */
+.deck-card-units { display: flex; flex-wrap: wrap; gap: 8px; }
+.unit {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 64px;
+}
+.unit .champ-face { width: 60px; height: 60px; }
+.unit .champ-name { font-size: 11px; line-height: 20px; }
+.unit-stars {
+  font-size: 12px;
   line-height: 1;
   letter-spacing: -1px;
   color: var(--cost-5);
-  text-shadow: 0 0 2px #000, 0 0 2px #000;
-  pointer-events: none;
 }
-.deck-stars.star-3 { color: var(--tier-s); }
-.deck-items {
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  z-index: 2;
-  display: flex;
-  gap: 2px;
-  transform: translateX(-50%);
-}
-.deck-items img {
-  width: 22px;
-  height: 22px;
+.unit-stars.star-3 { color: var(--tier-s); }
+.unit-items { display: flex; gap: 2px; min-height: 20px; }
+.unit-items img {
+  width: 20px;
+  height: 20px;
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--bg);
   display: block;
 }
 
-/* 설명 · 진행 순서 */
+@media (min-width: 900px) {
+  .deck-card { grid-template-columns: 240px 1fr; align-items: center; }
+}
+
+/* ---------- 탭 ---------- */
+.deck-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.deck-tab {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.deck-tab:hover { color: var(--text); }
+.deck-tab[aria-selected="true"] { color: var(--home-gold); border-bottom-color: var(--home-gold); }
+.deck-panel { padding-top: 16px; }
+.deck-panel[hidden] { display: none; }
+
+.panel-title { margin: 0 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.panel-desc { margin: 0 0 12px; font-size: 12px; line-height: 1.5; color: var(--text-soft); }
+.panel-empty { margin: 0; font-size: 14px; color: var(--text-soft); }
+
+/* ---------- 탭 1: 빠른 시작 ---------- */
+.start-grid { display: grid; gap: 16px; }
+.levels, .start-side > section {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  min-width: 0;
+}
+.start-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.start-side > section[hidden] { display: none; }
+
+@media (min-width: 900px) {
+  .start-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+}
+
+/* 레벨별 챔피언 */
+.level-rows { display: grid; gap: 8px; }
+.level-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.level-label {
+  flex: none;
+  width: 56px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.level-faces { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.level-unit { position: relative; }
+.level-unit .champ-face { width: 52px; height: 52px; }
+.level-unit .champ-name { font-size: 10px; line-height: 18px; }
+/* 이번 레벨에 새로 넣는 챔피언: 위쪽에 작은 점 */
+.level-unit.is-new::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--home-gold);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* 작은 육각형 보드 (builder.css 의 .board / .hex 를 작게 써요) */
+.deck-board { --hex: min(60px, calc((100vw - 120px) / 7.5)); --hex-gap: 6px; }
+.deck-board .hex { cursor: default; }
+.deck-board .hex-in { inset: 3px; }
+.deck-board .hex-name { font-size: 10px; left: 2px; right: 2px; }
+.deck-board .hex-lock { width: 12px; height: 12px; top: 14%; right: 14%; }
+
+/* 레벨업 타이밍 */
+.levelup { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.levelup-step {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 60px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+.levelup-level { font-size: 12px; color: var(--text-soft); }
+.levelup-round { font-size: 16px; color: var(--text); }
+
+/* 아이템 우선순위 */
+.item-priority {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  counter-reset: prio;
+}
+.priority-item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  counter-increment: prio;
+}
+/* 순서 번호 */
+.priority-item::before {
+  content: counter(prio);
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--home-gold);
+  color: var(--home-bg-bottom);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+.priority-main { position: relative; display: block; }
+.priority-img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.priority-count {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 10px;
+  font-weight: 700;
+}
+.recipe { display: flex; gap: 2px; }
+.recipe-img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+/* ---------- 탭 2: 유닛 & 아이템 ---------- */
+.unit-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.unit-row {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.unit-row .champ-face { width: 60px; height: 60px; }
+.unit-row .champ-name { font-size: 11px; line-height: 20px; }
+.unit-info { min-width: 0; }
+.unit-name { margin: 0; font-size: 15px; font-weight: 600; }
+.unit-meta { margin: 2px 0 0; font-size: 12px; color: var(--text-soft); }
+.unit-item-list {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.unit-item { display: flex; align-items: center; gap: 8px; }
+.unit-item-img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.unit-item-text { display: grid; gap: 2px; font-size: 13px; }
+.unit-item-none { font-size: 13px; color: var(--text-soft); }
+
+@media (min-width: 900px) {
+  .unit-row { grid-template-columns: 60px 240px minmax(0, 1fr); }
+  .unit-item-list { grid-column: auto; }
+}
+
+/* ---------- 탭 3: 시너지 & 설명 ---------- */
+.traits-grid { display: grid; gap: 16px; }
+@media (min-width: 900px) {
+  .traits-grid { grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
+}
 .deck-guide {
   display: grid;
   gap: 16px;
-  margin-top: 16px;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -230,6 +448,77 @@
 .deck-summary { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-soft); }
 .deck-steps { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--text-soft); }
 
-@media (min-width: 900px) {
-  .deck-guide { grid-template-columns: 1fr 1fr; }
+/* ---------- 탭 1: 빌드업 → 완성 (짝으로 나란히) ---------- */
+.build-pair { display: grid; gap: 12px; margin-bottom: 16px; }
+.pair-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
 }
+.pair-card.is-final { border-color: var(--cta-gold); }
+.pair-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.pair-label {
+  flex: none;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  background: var(--btn-slate);
+  color: var(--text-soft);
+}
+.is-final .pair-label { background: var(--cta-gold-soft); color: var(--cta-gold); }
+.pair-title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 22px; }
+.pair-note { margin: 2px 0 0; font-size: 12px; color: var(--text-soft); }
+.pair-card .trait-chips { margin-bottom: 12px; min-height: 26px; }
+.trait-chip-name { color: var(--text-soft); }
+.pair-arrow {
+  justify-self: center;
+  font-size: 20px;
+  color: var(--cta-gold);
+  transform: rotate(90deg); /* 좁은 화면: 위 → 아래 */
+}
+@media (min-width: 900px) {
+  .build-pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+  .build-pair.is-single { grid-template-columns: minmax(0, 1fr); }
+  .pair-arrow { align-self: center; transform: none; }
+}
+
+/* 보드 칸 위 별 (2성 이상) */
+.deck-board .hex-stars {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--cost-5);
+  text-shadow: 0 0 2px #000, 0 0 2px #000;
+  pointer-events: none;
+}
+.deck-board .hex-stars.star-3 { color: var(--tier-s); }
+
+/* 레벨별 챔피언이 없는 덱: 오른쪽 칸들만 한 줄로 */
+.start-grid[hidden], .levels[hidden] { display: none; }
+@media (min-width: 900px) {
+  .start-grid.no-levels { grid-template-columns: minmax(0, 1fr); }
+  .start-grid.no-levels .start-side { grid-template-columns: 1fr 1fr; }
+}
+
+/* 빌드업/완성 이미지를 그대로 보여줄 때 */
+.pair-card.has-image { position: relative; padding: 8px; }
+.pair-card.has-image .pair-label { display: inline-block; margin: 0 0 8px 4px; }
+.pair-image-link { display: block; border-radius: 6px; overflow: hidden; }
+.pair-image { display: block; width: 100%; height: auto; }
+.pair-image-link:hover .pair-image { filter: brightness(1.06); }
+/* 이미지일 때는 나란히 두면 글씨가 작아져서, 위(빌드업) → 아래(완성)로 원래 크기로 보여줘요 */
+@media (min-width: 900px) {
+  .build-pair.has-images { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .build-pair.has-images .pair-arrow { transform: rotate(90deg); }
+}
+.build-pair.has-images .pair-card { width: 100%; max-width: 788px; }
+.unit-item-stats { font-size: 12px; color: var(--text-soft); font-variant-numeric: tabular-nums; }

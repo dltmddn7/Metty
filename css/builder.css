@@ -110,7 +110,7 @@
   /* 육각형 한 칸의 가로 길이. 화면이 좁으면 작아져요. */
   --hex: min(92px, calc((100vw - 80px) / 7.5));
   --hex-h: calc(var(--hex) * 1.1547);
-  --hex-gap: 4px;
+  --hex-gap: 12px; /* 칸 사이를 띄워서 하나하나가 또렷하게 보이게 */
   width: max-content;
   margin: 0 auto;
 }
@@ -127,7 +127,7 @@
   width: var(--hex);
   height: var(--hex-h);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: var(--line);
+  background: var(--hex-empty-line); /* 빈칸 테두리 */
   display: grid;
   place-items: center;
 }
@@ -137,38 +137,48 @@
   position: absolute;
   inset: 2px;
   clip-path: inherit;
-  background: var(--bg);
+  background: var(--hex-empty);
 }
 .hex.is-over { background: var(--primary); }
 .hex.is-filled { background: var(--cost); cursor: pointer; }
 .hex.is-filled::before { display: none; }
+/* 그림은 코스트 색 테두리 안쪽에 쏙 들어가게 */
 .hex-in {
   position: absolute;
-  inset: 2px;
+  inset: 4px;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   background: var(--bg);
   overflow: hidden;
 }
+/* 그림 아래쪽에 찍힌 이름 글자는 잘라내고 얼굴 쪽만 보여줘요 */
 .hex-in img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transform: scale(1.22);
+  transform-origin: 50% 0;
 }
-/* 이름 띠: 육각형 아래쪽을 덮어요 (그림 속 이름 글자도 가려줘요) */
+/* 그림 파일 맨 아래에 찍힌 이름 글자는 아래 끝을 어둡게 해서 가려요 */
+.hex-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 68%, rgba(0, 0, 0, 0.92) 84%);
+}
+/* 이름: 그림 한가운데에 글자만 (그림을 가리는 띠 없이) */
 .hex-name {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 64%;
-  bottom: 0;
-  padding: 4px 4px 0;
-  font-size: 11px;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
   line-height: 1.2;
   font-weight: 700;
   text-align: center;
   color: #fff;
-  background: rgba(0, 0, 0, 0.88);
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

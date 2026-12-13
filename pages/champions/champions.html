@@ -4,28 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>챔피언 - Metty</title>
+  <meta name="description" content="롤체 19시즌 챔피언을 코스트별로 한눈에. 해금 챔피언 조건까지 초보자용으로 정리했어요.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="챔피언 - Metty">
+  <meta property="og:description" content="롤체 19시즌 챔피언을 코스트별로 한눈에. 해금 챔피언 조건까지 초보자용으로 정리했어요.">
+  <!-- og:image 는 배포 후 전체 주소(https://...)로 바꿔 주세요. SNS는 상대 경로 그림을 못 읽어요. -->
+  <meta property="og:image" content="../../image/METTY%20로고/metty-header-logo.png">
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/champion-grid.css">
-  <script src="../../js/script.js"></script>
   <link rel="stylesheet" href="../../css/champions.css">
 </head>
-<body data-root="../../">
+<body data-root="../../" class="page-champions">
 
-  <!-- 상단 메뉴 -->
+  <!-- 상단 메뉴 (768px 이하에서는 ☰ 버튼으로 펼쳐요 · 챔피언 페이지만) -->
   <header class="header">
     <div class="wrap">
       <div class="header-row">
         <a href="../../index.html" class="logo"><img src="../../image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"><span class="set-badge">SET 19</span></a>
-        <button class="theme-btn" type="button">🌙 다크모드</button>
       </div>
-      <nav class="nav">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="사이트 메뉴">
         <a href="../../index.html">홈</a>
         <a href="../beginner/beginner.html">초보 가이드</a>
         <a href="../mate/mate.html">메이트 공략</a>
         <a href="../decks/decks.html">추천 덱</a>
-        <a href="../champions/champions.html" class="on">챔피언</a>
+        <a href="../champions/champions.html" class="on" aria-current="page">챔피언</a>
         <a href="../items/items.html">아이템 조합</a>
-        <a href="../builder/builder.html">배치툴</a>
         <a href="../reroll/reroll.html">리롤 확률</a>
       </nav>
     </div>
@@ -38,7 +44,7 @@
         <h1 class="section-title">챔피언</h1>
         <input type="search" class="pool-search" id="pool-search" placeholder="챔피언 이름 검색" aria-label="챔피언 이름 검색">
       </div>
-      <p class="pool-hint">이번 시즌 챔피언을 <b>코스트</b>별로 모았어요. "1코스트", "2코스트"의 숫자는 그 챔피언을 상점에서 살 때 드는 골드예요. 코스트가 높을수록 강하지만 상점에 잘 안 나와요.</p>
+      <p class="pool-hint">이번 시즌 챔피언을 <b>코스트</b><span class="tip"><button type="button" class="tip-btn" aria-label="코스트 설명 보기" aria-describedby="tip-cost">?</button><span class="tip-bubble" role="tooltip" id="tip-cost">"1코스트", "2코스트"의 숫자는 그 챔피언을 상점에서 살 때 드는 골드예요. 코스트가 높을수록 강하지만 상점에 잘 안 나와요.</span></span>별로 모았어요.</p>
       <p class="pool-hint">그림 오른쪽 위에 자물쇠가 있는 챔피언은 <span class="term">해금 챔피언</span><span class="easy">(게임 중 조건을 채워야 상점에 나오는 챔피언)</span>이에요.</p>
       <div class="pool-filter" role="group" aria-label="챔피언 종류">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
@@ -46,13 +52,27 @@
         <button type="button" class="chip" data-filter="unlock" aria-pressed="false">해금 챔피언</button>
       </div>
 
-      <!-- 챔피언 목록 (코스트별) -->
+      <!-- 챔피언 목록 (코스트별) · 카드를 누르면 상세 팝업 -->
       <div class="pool" id="pool"></div>
-      <p class="pool-empty" id="pool-empty" hidden>찾는 챔피언이 없어요. 이름을 다시 확인해 주세요.</p>
+      <p class="pool-empty" id="pool-empty" role="status" hidden>검색 결과가 없어요</p>
 
       <p class="champions-error" id="champions-error" hidden>챔피언 데이터를 불러오지 못했어요. data/champions.js 파일이 있는지 확인해 주세요.</p>
     </section>
   </main>
+
+  <!-- 챔피언 상세 팝업 (ESC · 바깥 클릭 · 닫기 버튼으로 닫혀요) -->
+  <dialog class="champ-modal" id="champ-modal" aria-labelledby="champ-modal-name">
+    <div class="champ-modal-body">
+      <button type="button" class="champ-modal-close" id="champ-modal-close" aria-label="닫기">×</button>
+      <div class="champ-modal-face" id="champ-modal-face"></div>
+      <div class="champ-modal-info">
+        <h2 class="champ-modal-name" id="champ-modal-name"></h2>
+        <p class="champ-modal-cost" id="champ-modal-cost"></p>
+        <p class="champ-modal-unlock" id="champ-modal-unlock"></p>
+        <ul class="champ-modal-traits" id="champ-modal-traits" aria-label="시너지"></ul>
+      </div>
+    </div>
+  </dialog>
 
   <!-- 하단 -->
   <footer class="footer">

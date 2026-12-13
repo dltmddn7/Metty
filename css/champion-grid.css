@@ -165,3 +165,20 @@
 .portrait-fallback { font-size: 13px; font-weight: 700; color: var(--text-soft); }
 
 .pool-empty { margin: 12px 0 0; font-size: 14px; color: var(--text-soft); }
+
+/* 해금 자물쇠: 새로 바꾼 깨끗한 그림(cleanIcon)에 따로 그려 넣는 것 (오른쪽 위) */
+.champ-lock {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  pointer-events: none;
+}
+.champ-modal-face .champ-lock { width: 22px; height: 22px; }

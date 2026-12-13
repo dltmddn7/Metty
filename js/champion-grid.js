@@ -39,6 +39,11 @@ window.MettyChampionGrid = (function () {
     return lock;
   }
 
+  // 새로 바꾼 깨끗한 그림(cleanIcon)에는 자물쇠가 없어서, 해금 챔피언이면 자물쇠를 따로 그려 넣어요
+  function addLock(face, c) {
+    if (c.unlock && c.cleanIcon && !face.querySelector(".champ-lock")) face.appendChild(lockBadge("champ-lock"));
+  }
+
   // 챔피언 칸 하나: 그림 전체 + 아래쪽 이름 띠 (해금 챔피언 자물쇠는 그림에 들어 있어요)
   function tile(c, opts) {
     const el = document.createElement(opts.onPick ? "button" : "div");
@@ -53,6 +58,7 @@ window.MettyChampionGrid = (function () {
     const face = document.createElement("span");
     face.className = "champ-face";
     face.appendChild(portrait(c));
+    addLock(face, c);
     if (c.tag) {
       const tag = document.createElement("span");
       tag.className = "champ-tag";
@@ -132,5 +138,5 @@ window.MettyChampionGrid = (function () {
     if (els.search) els.search.addEventListener("input", apply);
   }
 
-  return { data: data, iconSrc: iconSrc, label: label, portrait: portrait, lockBadge: lockBadge, render: render, bindFilter: bindFilter };
+  return { data: data, iconSrc: iconSrc, label: label, portrait: portrait, lockBadge: lockBadge, addLock: addLock, render: render, bindFilter: bindFilter };
 })();

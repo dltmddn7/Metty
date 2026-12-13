@@ -4,17 +4,6 @@
    홈은 시안처럼 늘 어두운 남색 화면으로 보여줘요.
    ========================================= */
 
-.is-home {
-  --bg: var(--home-bg-bottom);
-  --surface: rgba(255, 255, 255, 0.04);
-  --text: var(--home-text);
-  --text-soft: var(--home-text-soft);
-  --line: var(--home-line);
-  background:
-    radial-gradient(1200px 600px at 50% -10%, var(--home-bg-top), transparent 70%),
-    var(--home-bg-bottom);
-}
-
 /* ---------- 첫 화면 ---------- */
 .home-hero {
   position: relative;

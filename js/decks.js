@@ -4,12 +4,11 @@
 // - 주소 뒤 ?course=beginner 는 초보자 추천 덱, ?course=mate 는 메이트 추천 덱을 보여줘요.
 //   (홈의 초보자 가이드 · 메이트 공략에서 각자 다른 주소로 들어와요)
 // - S·A·B·C 버튼을 누르면 그 티어 덱만 보여요.
-// - 덱을 누르면 아래에 보드 배치 · 시너지 · 아이템 · 진행 순서가 나와요.
+// - 덱을 누르면 아래에 머리줄(시너지·완성 챔피언) + 탭 3개(빠른 시작 / 유닛 & 아이템 / 시너지 & 설명)가 나와요.
 (function () {
   const deckData = window.METTY_DECKS;
   const champData = window.METTY_CHAMPIONS;
   const G = window.MettyChampionGrid;
-  const store = window.MettyStorage;
   const rowsEl = document.getElementById("tier-rows");
   if (!deckData || !champData || !rowsEl) return;
 
@@ -17,11 +16,11 @@
   const COURSES = {
     beginner: {
       title: "초보자 추천 덱",
-      desc: "롤체가 처음이거나 19시즌이 낯선 분께 추천하는 덱이에요. 덱을 누르면 배치와 아이템, 진행 순서가 나와요."
+      desc: "롤체가 처음이거나 19시즌이 낯선 분께 추천하는 덱이에요. 덱을 누르면 빌드업과 완성 배치가 나와요."
     },
     mate: {
       title: "메이트 추천 덱",
-      desc: "게임은 알고, 이번 시즌 강한 덱이 궁금한 분을 위한 덱 목록이에요. 덱을 누르면 배치와 아이템, 진행 순서가 나와요."
+      desc: "게임은 알고, 이번 시즌 강한 덱이 궁금한 분을 위한 덱 목록이에요. 덱을 누르면 빌드업과 완성 배치가 나와요."
     }
   };
 
@@ -49,20 +48,22 @@
     tab.setAttribute("aria-current", on ? "page" : "false");
   });
 
-  // ---------- 육각형 챔피언 그림 ----------
-  function hexFace(c, className) {
-    const hex = document.createElement("span");
-    hex.className = className + " cost-" + c.cost;
-    const inner = document.createElement("span");
-    inner.className = "hex-in";
-    inner.appendChild(G.portrait(c));
-    hex.appendChild(inner);
-    if (c.unlock) hex.appendChild(G.lockBadge("hex-lock"));
-    return hex;
+  // ---------- 네모 챔피언 얼굴 (챔피언 페이지와 같은 모양) ----------
+  // 그림 아래쪽 이름 글자는 이름 띠가 가려요. 해금 챔피언 자물쇠는 그림에 들어 있어요.
+  function squareFace(c) {
+    const face = document.createElement("span");
+    face.className = "champ-face cost-" + c.cost;
+    face.appendChild(G.portrait(c));
+    G.addLock(face, c);
+    const name = document.createElement("span");
+    name.className = "champ-name";
+    name.textContent = c.name;
+    face.appendChild(name);
+    return face;
   }
 
   // ---------- 티어별 덱 줄 ----------
-  let selectedId = null;
+
   TIERS.forEach(function (tier) {
     const list = decks.filter(function (d) { return d.tier === tier; });
     if (!list.length) return;
@@ -84,7 +85,7 @@
       btn.className = "deck-tile";
       btn.dataset.id = d.id;
       btn.title = d.name + " · " + d.difficulty + " · " + d.style;
-      btn.appendChild(hexFace(c, "deck-hex"));
+      btn.appendChild(squareFace(c));
       const name = document.createElement("span");
       name.className = "deck-tile-name";
       name.textContent = d.name;
@@ -123,118 +124,342 @@
   });
 
   // ---------- 덱 상세 ----------
-  const ROWS = 4;
-  const COLS = 7;
+  const ROWS = 4; // 보드 줄 수
+  const COLS = 7; // 보드 한 줄 칸 수 (data/decks.js 의 cell 번호 기준)
   const detailEl = document.getElementById("deck-detail");
-  const boardEl = document.getElementById("deck-board");
+  const TP = window.MettyTraitPanel;
+  const root = document.body.dataset.root || ""; // 페이지에서 Metty 폴더까지 (예: "../../")
+
+  function el(tag, className, text) {
+    const e = document.createElement(tag);
+    if (className) e.className = className;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // 아이템 그림 하나
+  function itemImg(it, className) {
+    const img = el("img", className);
+    img.src = it.icon;
+    img.alt = it.name;
+    img.title = it.name;
+    return img;
+  }
+
+  // 아이템 재료 그림들 (완성 아이템의 from)
+  function recipeEl(it) {
+    const box = el("span", "recipe");
+    (it.from || []).forEach(function (id) {
+      const part = itemById[id];
+      if (part) box.appendChild(itemImg(part, "recipe-img"));
+    });
+    return box;
+  }
 
   function select(id, scroll) {
     const d = decks.find(function (x) { return x.id === id; });
     if (!d) return;
-    selectedId = id;
     rowsEl.querySelectorAll(".deck-tile").forEach(function (b) {
       b.classList.toggle("is-on", b.dataset.id === id);
       b.setAttribute("aria-pressed", String(b.dataset.id === id));
     });
     history.replaceState(null, "", "?course=" + course + "#" + id);
-
     detailEl.hidden = false;
+
+    drawHead(d);
+    drawLevels(d);
+    drawPair(d);
+    drawLevelUp(d);
+    drawItemPriority(d);
+    // 레벨별 챔피언 · 레벨업 · 아이템 순서가 하나도 없으면 아래 칸을 통째로 숨겨요
+    const hasLevels = !!(d.levels && d.levels.length);
+    const startGrid = detailEl.querySelector(".start-grid");
+    startGrid.classList.toggle("no-levels", !hasLevels);
+    startGrid.hidden = !hasLevels && !(d.levelUp || []).length && !(d.itemPriority || []).length;
+    drawUnitRows(d);
+
+    TP.render(
+      document.getElementById("trait-list"),
+      document.getElementById("traits-empty"),
+      d.units.map(function (u) { return u.id; })
+    );
+    document.getElementById("detail-summary").textContent = d.summary;
+    const stepsEl = document.getElementById("detail-steps");
+    stepsEl.replaceChildren();
+    d.steps.forEach(function (s) { stepsEl.appendChild(el("li", "", s)); });
+
+    if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- 머리줄: 티어 · 이름 · 태그 · 시너지 칩 · 완성 챔피언 ----------
+  function drawHead(d) {
     const tierEl = document.getElementById("detail-tier");
     tierEl.textContent = d.tier;
     tierEl.className = "tier-mark tier-" + d.tier.toLowerCase();
+    detailEl.querySelector(".deck-card").className = "deck-card tier-" + d.tier.toLowerCase();
     document.getElementById("detail-name").textContent = d.name;
 
     const tags = document.getElementById("detail-tags");
     tags.replaceChildren();
     [["diff diff-" + diffKey(d.difficulty), d.difficulty], ["deck-tag", d.style]]
       .concat(d.example ? [["deck-tag is-example", "예시"]] : [])
-      .forEach(function (t) {
-        const s = document.createElement("span");
-        s.className = t[0];
-        s.textContent = t[1];
-        tags.appendChild(s);
+      .forEach(function (t) { tags.appendChild(el("span", t[0], t[1])); });
+
+    // 켜지는 시너지만 칩으로
+    // (data/traits.js 에 단계 숫자가 아직 없으면 2명 이상인 시너지를 보여줘요)
+    const chips = document.getElementById("detail-trait-chips");
+    chips.replaceChildren();
+    TP.compute(d.units.map(function (u) { return u.id; }))
+      .filter(function (r) { return r.bp.length ? r.tier > 0 : r.count >= 2; })
+      .forEach(function (r) {
+        const li = el("li", "trait-chip");
+        li.title = r.name + " " + r.count + " · " + r.members.join(", ");
+        li.append(TP.iconEl(r.name), el("b", "", r.count));
+        chips.appendChild(li);
       });
 
-    document.getElementById("detail-summary").textContent = d.summary;
-    const stepsEl = document.getElementById("detail-steps");
-    stepsEl.replaceChildren();
-    d.steps.forEach(function (s) {
-      const li = document.createElement("li");
-      li.textContent = s;
-      stepsEl.appendChild(li);
-    });
-
-    drawBoard(d);
-    window.MettyTraitPanel.render(
-      document.getElementById("trait-list"),
-      document.getElementById("traits-empty"),
-      d.units.map(function (u) { return u.id; })
-    );
-
-    if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    const unitsEl = document.getElementById("detail-units");
+    unitsEl.replaceChildren();
+    sortedUnits(d).forEach(function (u) { unitsEl.appendChild(unitCard(u)); });
   }
 
-  function drawBoard(d) {
+  // 왼쪽(앞줄)부터, 같은 줄이면 왼쪽 칸부터
+  function sortedUnits(d) {
+    return d.units.filter(function (u) { return byId[u.id]; })
+      .slice()
+      .sort(function (a, b) { return a.cell - b.cell; });
+  }
+
+  // 별 → 얼굴 → 아이템
+  function unitCard(u) {
+    const c = byId[u.id];
+    const card = el("div", "unit");
+    card.title = G.label(c) + " · " + u.star + "성 목표";
+    const stars = el("span", "unit-stars star-" + u.star, "★".repeat(u.star));
+    stars.setAttribute("aria-label", u.star + "성 목표");
+    card.appendChild(stars);
+    card.appendChild(squareFace(c));
+    const items = el("span", "unit-items");
+    (u.items || []).forEach(function (itemId) {
+      if (itemById[itemId]) items.appendChild(itemImg(itemById[itemId]));
+    });
+    card.appendChild(items);
+    return card;
+  }
+
+  // ---------- 탭 1: 레벨별 챔피언 ----------
+  function drawLevels(d) {
+    const box = document.getElementById("detail-levels");
+    box.replaceChildren();
+    const levels = d.levels || [];
+    if (!levels.length) {
+      // 레벨별 챔피언을 아직 안 적은 덱은 이 칸을 숨겨요 (빌드업 → 완성 배치가 대신 보여요)
+      box.closest(".levels").hidden = true;
+      return;
+    }
+    box.closest(".levels").hidden = false;
+    let before = null; // 첫 레벨은 "새로" 표시를 하지 않아요
+    levels.forEach(function (lv) {
+      const row = el("div", "level-row");
+      row.appendChild(el("span", "level-label", "레벨 " + lv.level));
+      const faces = el("div", "level-faces");
+      lv.units.forEach(function (id) {
+        const c = byId[id];
+        if (!c) return;
+        const isNew = before !== null && before.indexOf(id) === -1;
+        const wrap = el("span", "level-unit" + (isNew ? " is-new" : ""));
+        wrap.title = G.label(c) + (isNew ? " · 이번 레벨에 새로 넣어요" : "");
+        wrap.appendChild(squareFace(c));
+        faces.appendChild(wrap);
+      });
+      row.appendChild(faces);
+      box.appendChild(row);
+      before = lv.units;
+    });
+  }
+
+  // ---------- 탭 1: 빌드업 → 완성 배치 (짝으로 나란히) ----------
+  // 빌드업이 없는 덱은 완성 배치만 보여줘요.
+  function drawPair(d) {
+    const box = document.getElementById("build-pair");
+    box.replaceChildren();
+    const stages = [];
+    if (d.buildup && d.buildup.units && d.buildup.units.length) {
+      stages.push({ label: "빌드업", title: d.buildup.title, note: d.buildup.note, image: d.buildup.image, units: d.buildup.units, cls: "is-buildup" });
+    }
+    stages.push({
+      label: "완성",
+      title: (d.final && d.final.title) || d.name + " 완성",
+      note: (d.final && d.final.note) || "",
+      image: d.final && d.final.image,
+      units: d.units,
+      cls: "is-final"
+    });
+    box.classList.toggle("is-single", stages.length === 1);
+    box.classList.toggle("has-images", stages.some(function (s) { return s.image; }));
+
+    stages.forEach(function (s, i) {
+      if (i > 0) {
+        const arrow = el("span", "pair-arrow", "→");
+        arrow.setAttribute("aria-hidden", "true");
+        box.appendChild(arrow);
+      }
+      const card = el("section", "pair-card " + s.cls + (s.image ? " has-image" : ""));
+
+      // 이미지가 있으면 그 이미지를 그대로 보여줘요 (제목·설명은 이미지 안에 들어 있어요)
+      // 누르면 새 탭에서 원본 크기로 열려요.
+      if (s.image) {
+        card.appendChild(el("span", "pair-label", s.label));
+        const link = el("a", "pair-image-link");
+        link.href = root + encodeURI(s.image);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.title = "크게 보기";
+        const img = el("img", "pair-image");
+        img.src = link.href;
+        img.alt = s.title + (s.note ? " — " + s.note : "");
+        img.loading = "lazy";
+        link.appendChild(img);
+        card.appendChild(link);
+        box.appendChild(card);
+        return;
+      }
+
+      const head = el("div", "pair-head");
+      head.appendChild(el("span", "pair-label", s.label));
+      const titles = el("div", "pair-titles");
+      titles.appendChild(el("h3", "pair-title", s.title));
+      if (s.note) titles.appendChild(el("p", "pair-note", s.note));
+      head.appendChild(titles);
+      card.appendChild(head);
+
+      // 이 배치에서 2명 이상 모인 시너지 (숫자를 아는 시너지는 켜진 것만)
+      const chips = el("ul", "trait-chips");
+      TP.compute(s.units.map(function (u) { return u.id; }))
+        .filter(function (r) { return r.bp.length ? r.tier > 0 : r.count >= 2; })
+        .forEach(function (r) {
+          const li = el("li", "trait-chip");
+          li.title = r.name + " " + r.count + " · " + r.members.join(", ");
+          li.append(TP.iconEl(r.name), el("span", "trait-chip-name", r.name), el("b", "", r.count));
+          chips.appendChild(li);
+        });
+      card.appendChild(chips);
+
+      const board = el("div", "board deck-board");
+      drawBoard(board, s.units);
+      card.appendChild(board);
+      box.appendChild(card);
+    });
+  }
+
+  // 작은 육각형 보드 하나 그리기 (위 두 줄이 앞줄)
+  function drawBoard(boardEl, units) {
     const at = {};
-    d.units.forEach(function (u) { if (byId[u.id]) at[u.cell] = u; });
+    units.forEach(function (u) { if (byId[u.id]) at[u.cell] = u; });
     boardEl.replaceChildren();
     for (let r = 0; r < ROWS; r++) {
-      const rowEl = document.createElement("div");
-      rowEl.className = "board-row" + (r % 2 ? " is-shifted" : "");
+      const rowEl = el("div", "board-row" + (r % 2 ? " is-shifted" : ""));
       for (let col = 0; col < COLS; col++) {
         const u = at[r * COLS + col];
-        const cell = document.createElement("div");
-        cell.className = "deck-cell";
-        if (!u) {
-          const hex = document.createElement("span");
-          hex.className = "hex";
-          cell.appendChild(hex);
-        } else {
+        const hex = el("span", "hex");
+        if (u) {
           const c = byId[u.id];
-          cell.title = G.label(c) + " · " + u.star + "성 목표";
-          const hex = hexFace(c, "hex is-filled");
-          const name = document.createElement("span");
-          name.className = "hex-name";
-          name.textContent = c.name;
-          hex.appendChild(name);
-          cell.appendChild(hex);
-
-          const stars = document.createElement("span");
-          stars.className = "deck-stars star-" + u.star;
-          stars.textContent = "★".repeat(u.star);
-          stars.setAttribute("aria-label", u.star + "성");
-          cell.appendChild(stars);
-
-          if (u.items && u.items.length) {
-            const items = document.createElement("span");
-            items.className = "deck-items";
-            u.items.forEach(function (itemId) {
-              const it = itemById[itemId];
-              if (!it) return;
-              const img = document.createElement("img");
-              img.src = it.icon;
-              img.alt = it.name;
-              img.title = it.name;
-              items.appendChild(img);
-            });
-            cell.appendChild(items);
-          }
+          hex.className = "hex is-filled cost-" + c.cost;
+          hex.title = G.label(c) + " · " + u.star + "성 목표";
+          const inner = el("span", "hex-in");
+          inner.appendChild(G.portrait(c));
+          hex.appendChild(inner);
+          if (c.unlock) hex.appendChild(G.lockBadge("hex-lock"));
+          if (u.star > 1) hex.appendChild(el("span", "hex-stars star-" + u.star, "★".repeat(u.star)));
+          hex.appendChild(el("span", "hex-name", c.name));
         }
-        rowEl.appendChild(cell);
+        rowEl.appendChild(hex);
       }
       boardEl.appendChild(rowEl);
     }
   }
 
-  // 배치툴로 옮기기: 배치툴이 쓰는 저장 자리에 이 덱 배치를 넣고 배치툴을 열어요
-  document.getElementById("detail-builder").addEventListener("click", function (e) {
-    const d = decks.find(function (x) { return x.id === selectedId; });
-    if (!d) return;
-    e.preventDefault();
-    const board = new Array(ROWS * COLS).fill(null);
-    d.units.forEach(function (u) { if (byId[u.id] && u.cell >= 0 && u.cell < board.length) board[u.cell] = u.id; });
-    store.set("metty-builder-19", board);
-    location.href = this.href;
+  // ---------- 탭 1: 레벨업 타이밍 ----------
+  function drawLevelUp(d) {
+    const list = document.getElementById("detail-levelup");
+    list.replaceChildren();
+    (d.levelUp || []).forEach(function (x) {
+      const li = el("li", "levelup-step");
+      li.append(el("span", "levelup-level", "레벨 " + x.level), el("b", "levelup-round", x.round));
+      list.appendChild(li);
+    });
+    list.closest("section").hidden = !(d.levelUp || []).length;
+  }
+
+  // ---------- 탭 1: 아이템 우선순위 (재료도 함께) ----------
+  function drawItemPriority(d) {
+    const list = document.getElementById("detail-items");
+    list.replaceChildren();
+    const count = {};
+    d.units.forEach(function (u) { (u.items || []).forEach(function (i) { count[i] = (count[i] || 0) + 1; }); });
+    (d.itemPriority || []).forEach(function (id) {
+      const it = itemById[id];
+      if (!it) return;
+      const li = el("li", "priority-item");
+      li.title = it.name;
+      const main = el("span", "priority-main");
+      main.appendChild(itemImg(it, "priority-img"));
+      if (count[id] > 1) main.appendChild(el("span", "priority-count", "x" + count[id]));
+      li.append(main, recipeEl(it));
+      list.appendChild(li);
+    });
+    list.closest("section").hidden = !(d.itemPriority || []).length;
+  }
+
+  // ---------- 탭 2: 챔피언마다 아이템 ----------
+  function drawUnitRows(d) {
+    const list = document.getElementById("detail-unit-rows");
+    list.replaceChildren();
+    // 아이템을 받는 챔피언 먼저, 그다음 코스트 높은 순
+    d.units.filter(function (u) { return byId[u.id]; }).slice().sort(function (a, b) {
+      return (b.items || []).length - (a.items || []).length || byId[b.id].cost - byId[a.id].cost;
+    }).forEach(function (u) {
+      const c = byId[u.id];
+      const li = el("li", "unit-row");
+      li.appendChild(squareFace(c));
+
+      const info = el("div", "unit-info");
+      const name = el("p", "unit-name", G.label(c));
+      name.appendChild(el("span", "unit-stars star-" + u.star, " " + "★".repeat(u.star)));
+      info.append(name, el("p", "unit-meta", c.cost + "코스트 · " + c.traits.join(", ")));
+      li.appendChild(info);
+
+      const items = el("ul", "unit-item-list");
+      if (!(u.items || []).length) {
+        items.appendChild(el("li", "unit-item-none", "아이템 없어도 돼요"));
+      }
+      (u.items || []).forEach(function (id) {
+        const it = itemById[id];
+        if (!it) return;
+        const row = el("li", "unit-item");
+        row.appendChild(itemImg(it, "unit-item-img"));
+        const text = el("span", "unit-item-text");
+        text.append(el("b", "", it.name));
+        // 능력치 한 줄 (예: 공격력 +15% · 체력 +150)
+        if (it.stats && it.stats.length) text.appendChild(el("span", "unit-item-stats", it.stats.join(" · ")));
+        text.appendChild(recipeEl(it));
+        row.appendChild(text);
+        items.appendChild(row);
+      });
+      li.appendChild(items);
+      list.appendChild(li);
+    });
+  }
+
+  // ---------- 탭 바꾸기 ----------
+  const tabs = detailEl.querySelectorAll(".deck-tab");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t === tab)); });
+      detailEl.querySelectorAll(".deck-panel").forEach(function (p) {
+        p.hidden = p.dataset.panel !== tab.dataset.tab;
+      });
+    });
   });
 
   // 주소에 #덱이름 이 있으면 그 덱을, 없으면 맨 위 덱을 먼저 보여줘요

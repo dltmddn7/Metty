@@ -15,16 +15,212 @@
 //   units      보드에 놓는 챔피언: { id, cell, star, items }
 //              cell = 칸 번호 0~27 (위 줄 왼쪽이 0, 한 줄에 7칸 → 둘째 줄은 7~13 ...). 위 두 줄이 앞줄이에요.
 //              star = 목표 별 (2 또는 3), items = 아이템 id (data/items.js 의 id)
+//   levels     레벨별로 보드에 둘 챔피언: [{ level: 4, units: ["챔피언 id", ...] }, ...]
+//   levelUp    몇 라운드에 레벨을 올릴지: [{ level: 5, round: "2-5" }, ...]  ("2-5" = 2단계 5라운드)
+//   itemPriority  먼저 만들 아이템 순서 (data/items.js 의 완성 아이템 id). 재료는 화면에서 자동으로 보여줘요.
+//   buildup    초반 빌드업 배치: { image, title, note, units: [{ id, cell, star }] }  → 완성 배치와 나란히 보여줘요
+//              image 를 넣으면 보드 대신 그 이미지를 그대로 보여줘요 (Metty 폴더 기준 경로)
+//   final      완성 배치: { image, title, note }  (완성 배치 챔피언은 units 를 써요)
 //   example    true 면 "예시" 표시
 window.METTY_DECKS = {
   setNumber: 19,
   patch: "19.1",
   decks: [
+    // ===== 초보자 추천 덱 (초보자덱 폴더 이미지 기준, 2026-12-13) =====
+    // 칸·별·챔피언·아이템은 이미지를 보고 옮겼어요. 아이템 중 "확실하지 않음" 표시는 이미지가 흐려 짐작한 것이에요.
+    // tier(티어)는 아직 정하지 않아 모두 "A"로 두었어요. 정해지면 바꿔 주세요.
+    {
+      id: "kda-reroll",
+      name: "K/DA 리롤",
+      tier: "A",
+      course: ["beginner"],
+      difficulty: "쉬움",
+      style: "1·2코스트 리롤 · K/DA",
+      carry: "neeko",
+      summary: "니코·릴리아·그라가스로 K/DA를 열고, 니코·세라핀·릴리아·그라가스를 3성으로 만드는 리롤 덱이에요.",
+      steps: [
+        "초반: 니코·릴리아·그라가스에 케넨을 더해 K/DA·경호대를 켜요.",
+        "리롤로 니코·세라핀·릴리아·그라가스를 3성까지 모아요.",
+        "남는 자리는 에코·레오나·이블린·카이사로 채워요."
+      ],
+      buildup: {
+        image: "초보자덱/KDA 빌드업.jpg",
+        title: "K/DA 빌드업",
+        note: "니코 · 릴리아 · 그라가스",
+        units: [
+          { id: "lillia", cell: 2, star: 2 },
+          { id: "gragas", cell: 3, star: 1 },
+          { id: "kennen", cell: 4, star: 1 },
+          { id: "neeko", cell: 21, star: 2 }
+        ]
+      },
+      final: { image: "초보자덱/KDA 리롤덱.jpg", title: "K/DA 리롤 완성", note: "니코 · 세라핀 · 릴리아 · 그라가스 3성" },
+      units: [
+        { id: "gragas", cell: 2, star: 3, items: ["TFT_Item_Crownguard", "TFT_Item_GargoyleStoneplate", "TFT_Item_Redemption"] },
+        { id: "ekko", cell: 3, star: 1, items: [] },
+        { id: "leona", cell: 4, star: 1, items: [] },
+        { id: "lillia", cell: 5, star: 3, items: [] },
+        { id: "evelynn", cell: 15, star: 1, items: [] },
+        { id: "neeko", cell: 21, star: 3, items: ["TFT_Item_SpearOfShojin", "TFT_Item_JeweledGauntlet", "TFT_Item_PowerGauntlet"] }, // 3번째(타격대의 철퇴)는 이미지가 흐려 확실하지 않음
+        { id: "seraphine", cell: 22, star: 3, items: ["TFT_Item_StatikkShiv", "TFT_Item_Morellonomicon"] },
+        { id: "kaisa", cell: 23, star: 1, items: [] }
+      ]
+    },
+    {
+      id: "bodyguard",
+      name: "경호대",
+      tier: "A",
+      course: ["beginner"],
+      difficulty: "쉬움",
+      style: "7레벨 · 6경호대",
+      carry: "jax",
+      summary: "나서스·잭스·레나타를 3성으로 만들고, 7레벨에서 경호대 6을 켜는 덱이에요.",
+      steps: [
+        "6레벨: 나서스·잭스·레나타에 케넨·릴리아를 두고 경호대 4를 켜요.",
+        "나서스·잭스·레나타를 3성까지 모아요.",
+        "7레벨: 크산테·레오나를 넣어 경호대 6을 켜요."
+      ],
+      buildup: {
+        image: "초보자덱/경호대 빌드업.jpg",
+        title: "경호대 빌드업",
+        note: "6렙 나서스 · 잭스 · 레나타",
+        units: [
+          { id: "nasus", cell: 2, star: 1 },
+          { id: "jax", cell: 14, star: 1 },
+          { id: "kennen", cell: 16, star: 1 },
+          { id: "lillia", cell: 17, star: 1 },
+          { id: "renata", cell: 21, star: 1 }
+        ]
+      },
+      final: { image: "초보자덱/경호대 덱.jpg", title: "경호대 완성", note: "7렙 6경호대" },
+      units: [
+        { id: "nasus", cell: 2, star: 3, items: ["TFT_Item_Crownguard", "TFT_Item_GargoyleStoneplate", "TFT_Item_WarmogsArmor"] },
+        { id: "jax", cell: 14, star: 3, items: ["TFT_Item_Bloodthirster", "TFT_Item_TitansResolve", "TFT_Item_SpearOfShojin"] },
+        { id: "kennen", cell: 16, star: 1, items: [] },
+        { id: "lillia", cell: 17, star: 1, items: [] },
+        { id: "ksante", cell: 18, star: 1, items: [] },
+        { id: "leona", cell: 19, star: 1, items: [] },
+        { id: "renata", cell: 21, star: 3, items: ["TFT_Item_BlueBuff", "TFT_Item_ArchangelsStaff", "TFT_Item_Redemption"] } // 3번째(정령의 형상)는 확실하지 않음
+      ]
+    },
+    {
+      id: "ionic-spark",
+      name: "이온충격기",
+      tier: "A",
+      course: ["beginner"],
+      difficulty: "보통",
+      style: "8레벨 · 7이온충격기",
+      carry: "jinx",
+      summary: "애니·엘리스·유나라·직스로 시작해 8레벨에서 이온충격기(Ionic Spark) 7을 켜는 덱이에요.",
+      steps: [
+        "초반: 애니·엘리스·유나라·직스로 이온충격기 3을 켜요.",
+        "유나라에게 구인수의 격노검을 주고 레벨을 올려요.",
+        "8레벨: 티버·쉬바나·그웬·오로라·징크스를 모아 이온충격기 7을 켜요."
+      ],
+      buildup: {
+        image: "초보자덱/아이오닉 빌드업.jpg",
+        title: "이온충격기 빌드업",
+        note: "유나라 구인수 · 레벨업",
+        units: [
+          { id: "annie", cell: 3, star: 1 },
+          { id: "elise", cell: 4, star: 1 },
+          { id: "yunara", cell: 21, star: 2 },
+          { id: "ziggs", cell: 22, star: 1 }
+        ]
+      },
+      final: { image: "초보자덱/아이오닉 덱.jpg", title: "이온충격기 완성", note: "8렙 7이온충격기" },
+      units: [
+        { id: "tibbers", cell: 1, star: 1, items: [] },
+        { id: "shyvana", cell: 2, star: 1, items: ["TFT_Item_Crownguard", "TFT_Item_GargoyleStoneplate", "TFT_Item_WarmogsArmor"] },
+        { id: "annie", cell: 7, star: 1, items: [] },
+        { id: "gwen", cell: 8, star: 1, items: ["TFT_Item_StatikkShiv", "TFT_Item_RabadonsDeathcap", "TFT_Item_Bloodthirster"] }, // 3번째(피바라기)는 확실하지 않음
+        { id: "leona", cell: 9, star: 1, items: [] },
+        { id: "aurora", cell: 15, star: 1, items: [] },
+        { id: "elise", cell: 16, star: 1, items: [] },
+        { id: "jinx", cell: 21, star: 1, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_LastWhisper", "TFT_Item_InfinityEdge"] },
+        { id: "missfortune", cell: 23, star: 1, items: [] }
+      ]
+    },
+    {
+      id: "hyperpop-reroll",
+      name: "하이퍼팝 리롤",
+      tier: "A",
+      course: ["beginner"],
+      difficulty: "쉬움",
+      style: "1·2코스트 리롤 · 하이퍼팝",
+      carry: "ziggs",
+      summary: "코부코·직스·트리스타나·룰루로 하이퍼팝 4를 켜고, 세라핀·직스·룰루·코부코를 3성으로 만드는 리롤 덱이에요.",
+      steps: [
+        "2-3 라운드: 코부코·직스·트리스타나·룰루로 하이퍼팝 4가 켜졌는지 확인해요.",
+        "리롤로 세라핀·직스·룰루·코부코를 3성까지 모아요.",
+        "티모를 더해 하이퍼팝 5를 켜고, 스웨인으로 마무리해요."
+      ],
+      buildup: {
+        image: "초보자덱/하이퍼팝 빌드업 (2).jpg",
+        title: "하이퍼팝 2-3 체크",
+        note: "하이퍼팝 4 · 트리스타나 · 룰루",
+        units: [
+          { id: "kobuko", cell: 3, star: 2 },
+          { id: "ziggs", cell: 21, star: 2 },
+          { id: "tristana", cell: 22, star: 1 },
+          { id: "lulu", cell: 23, star: 1 }
+        ]
+      },
+      final: { image: "초보자덱/하이퍼팝 리롤덱.jpg", title: "하이퍼팝 리롤 완성", note: "세라핀 · 직스 · 룰루 · 코부코 3성" },
+      units: [
+        { id: "kobuko", cell: 3, star: 3, items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_Crownguard", "TFT_Item_Redemption"] },
+        { id: "swain", cell: 9, star: 1, items: [] },
+        { id: "ziggs", cell: 21, star: 3, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_JeweledGauntlet", "TFT_Item_PowerGauntlet"] }, // 3번째(타격대의 철퇴)는 확실하지 않음
+        { id: "seraphine", cell: 22, star: 3, items: ["TFT_Item_Morellonomicon", "TFT_Item_SpearOfShojin", "TFT_Item_StatikkShiv"] },
+        { id: "lulu", cell: 24, star: 3, items: [] },
+        { id: "teemo", cell: 25, star: 1, items: [] },
+        { id: "tristana", cell: 27, star: 1, items: [] }
+      ]
+    },
+    {
+      id: "slayer-reroll",
+      name: "학살자 비에고·브라이어",
+      tier: "A",
+      course: ["beginner"],
+      difficulty: "보통",
+      style: "7레벨 리롤 · 학살자",
+      carry: "viego",
+      summary: "초반에는 프론트맨과 학살자로 버티고, 7레벨에서 아무무·비에고·브라이어를 3성으로 만드는 리롤 덱이에요.",
+      steps: [
+        "초반: 카타리나·세트·케인·엘리스·이즈리얼로 프론트맨 + 학살자를 켜요.",
+        "7레벨에서 리롤해 아무무·비에고·브라이어를 3성까지 모아요.",
+        "카밀·케인·요네·야스오·가렌으로 학살자 6을 켜요."
+      ],
+      buildup: {
+        image: "초보자덱/학살자 빌드업.jpg",
+        title: "학살자 빌드업",
+        note: "초반 프론트맨 + 학살자",
+        units: [
+          { id: "katarina", cell: 1, star: 1 },
+          { id: "sett", cell: 2, star: 1 },
+          { id: "kayn", cell: 7, star: 1 },
+          { id: "elise", cell: 8, star: 1 },
+          { id: "ezreal", cell: 21, star: 1 }
+        ]
+      },
+      final: { image: "초보자덱/학살자 비에고 브라이어 덱.jpg", title: "학살자 7렙 리롤", note: "아무무 · 비에고 · 브라이어 3성" },
+      units: [
+        { id: "amumu", cell: 4, star: 3, items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_Crownguard", "TFT_Item_WarmogsArmor"] },
+        { id: "garen", cell: 19, star: 1, items: ["TFT_Item_SpectralGauntlet", "TFT_Item_UnstableConcoction"] }, // 2번째(정의의 손길)는 확실하지 않음
+        { id: "camille", cell: 21, star: 1, items: [] },
+        { id: "kayn", cell: 22, star: 1, items: [] },
+        { id: "yone", cell: 23, star: 1, items: [] },
+        { id: "yasuo", cell: 24, star: 1, items: [] },
+        { id: "briar", cell: 26, star: 3, items: ["TFT_Item_TitansResolve", "TFT_Item_Bloodthirster", "TFT_Item_SteraksGage"] },
+        { id: "viego", cell: 27, star: 3, items: ["TFT_Item_InfinityEdge", "TFT_Item_UnstableConcoction", "TFT_Item_GuardianAngel"] } // 3번째(밤의 끝자락)는 확실하지 않음
+      ]
+    },
+    // ===== 아래는 화면을 보여주려고 넣은 예시 덱 (메이트 추천 덱) =====
     {
       id: "kda-ahri",
       name: "K/DA 아리",
       tier: "S",
-      course: ["beginner", "mate"],
+      course: ["mate"],
       difficulty: "쉬움",
       style: "8레벨 리롤 (4코스트)",
       carry: "ahri",
@@ -44,13 +240,25 @@ window.METTY_DECKS = {
         { id: "lulu", cell: 26, star: 2, items: [] },
         { id: "ahri", cell: 27, star: 2, items: ["TFT_Item_BlueBuff", "TFT_Item_JeweledGauntlet", "TFT_Item_RabadonsDeathcap"] }
       ],
+      levels: [
+        { level: 4, units: ["lillia", "neeko", "gragas", "kennen"] },
+        { level: 5, units: ["lillia", "neeko", "gragas", "kennen", "lulu"] },
+        { level: 6, units: ["lillia", "neeko", "gragas", "lulu", "evelynn", "kaisa"] },
+        { level: 7, units: ["lillia", "neeko", "gragas", "lulu", "evelynn", "kaisa", "leona"] },
+        { level: 8, units: ["leona", "gragas", "lillia", "evelynn", "kaisa", "neeko", "lulu", "ahri"] }
+      ],
+      levelUp: [
+        { level: 4, round: "2-1" }, { level: 5, round: "2-5" }, { level: 6, round: "3-2" },
+        { level: 7, round: "3-5" }, { level: 8, round: "4-2" }, { level: 9, round: "5-1" }
+      ],
+      itemPriority: ["TFT_Item_BlueBuff", "TFT_Item_JeweledGauntlet", "TFT_Item_GargoyleStoneplate", "TFT_Item_RabadonsDeathcap", "TFT_Item_WarmogsArmor", "TFT_Item_DragonsClaw"],
       example: true
     },
     {
       id: "pentakill-karthus",
       name: "펜타킬 카서스",
       tier: "A",
-      course: ["beginner"],
+      course: ["mate"],
       difficulty: "쉬움",
       style: "6레벨 리롤 · 50골드 유지",
       carry: "karthus",
@@ -68,6 +276,17 @@ window.METTY_DECKS = {
         { id: "swain", cell: 23, star: 2, items: [] },
         { id: "karthus", cell: 25, star: 3, items: ["TFT_Item_JeweledGauntlet", "TFT_Item_SpearOfShojin", "TFT_Item_RabadonsDeathcap"] }
       ],
+      levels: [
+        { level: 4, units: ["gnar", "olaf", "karthus", "taric"] },
+        { level: 5, units: ["gnar", "olaf", "karthus", "taric", "annie"] },
+        { level: 6, units: ["gnar", "olaf", "karthus", "galio", "viego", "swain"] },
+        { level: 7, units: ["gnar", "olaf", "karthus", "galio", "viego", "swain", "yorick"] }
+      ],
+      levelUp: [
+        { level: 4, round: "2-1" }, { level: 5, round: "2-5" }, { level: 6, round: "3-1" },
+        { level: 7, round: "4-1" }, { level: 8, round: "4-5" }
+      ],
+      itemPriority: ["TFT_Item_JeweledGauntlet", "TFT_Item_SpearOfShojin", "TFT_Item_GargoyleStoneplate", "TFT_Item_RabadonsDeathcap", "TFT_Item_WarmogsArmor", "TFT_Item_Redemption"],
       example: true
     },
     {
@@ -94,6 +313,18 @@ window.METTY_DECKS = {
         { id: "taliyah", cell: 26, star: 1, items: [] },
         { id: "graves", cell: 27, star: 2, items: ["TFT_Item_InfinityEdge", "TFT_Item_Bloodthirster", "TFT_Item_LastWhisper"] }
       ],
+      levels: [
+        { level: 4, units: ["taric", "zoe", "renekton", "ashe"] },
+        { level: 5, units: ["taric", "zoe", "renekton", "ashe", "jax"] },
+        { level: 6, units: ["taric", "zoe", "renekton", "ashe", "syndra", "galio"] },
+        { level: 7, units: ["taric", "zoe", "renekton", "ashe", "syndra", "zac", "graves"] },
+        { level: 8, units: ["zac", "renekton", "taric", "syndra", "zoe", "ashe", "graves", "galio"] }
+      ],
+      levelUp: [
+        { level: 4, round: "2-1" }, { level: 5, round: "2-5" }, { level: 6, round: "3-2" },
+        { level: 7, round: "3-5" }, { level: 8, round: "4-2" }, { level: 9, round: "5-1" }
+      ],
+      itemPriority: ["TFT_Item_InfinityEdge", "TFT_Item_GargoyleStoneplate", "TFT_Item_Bloodthirster", "TFT_Item_WarmogsArmor", "TFT_Item_LastWhisper", "TFT_Item_DragonsClaw"],
       example: true
     },
     {
@@ -120,6 +351,18 @@ window.METTY_DECKS = {
         { id: "aurora", cell: 25, star: 2, items: [] },
         { id: "jinx", cell: 27, star: 2, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_InfinityEdge", "TFT_Item_LastWhisper"] }
       ],
+      levels: [
+        { level: 4, units: ["elise", "yunara", "lux", "annie"] },
+        { level: 5, units: ["elise", "yunara", "lux", "annie", "kennen"] },
+        { level: 6, units: ["elise", "yunara", "lux", "annie", "briar", "tibbers"] },
+        { level: 7, units: ["elise", "lux", "annie", "briar", "tibbers", "aurora", "shyvana"] },
+        { level: 8, units: ["shyvana", "elise", "tibbers", "briar", "lux", "annie", "aurora", "jinx"] }
+      ],
+      levelUp: [
+        { level: 4, round: "2-1" }, { level: 5, round: "2-5" }, { level: 6, round: "3-2" },
+        { level: 7, round: "3-5" }, { level: 8, round: "4-2" }, { level: 9, round: "5-1" }
+      ],
+      itemPriority: ["TFT_Item_GuinsoosRageblade", "TFT_Item_WarmogsArmor", "TFT_Item_InfinityEdge", "TFT_Item_GargoyleStoneplate", "TFT_Item_LastWhisper", "TFT_Item_Redemption"],
       example: true
     }
   ]
