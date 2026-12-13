@@ -312,7 +312,8 @@
       box.appendChild(must);
     }
     box.classList.toggle("is-single", stages.length === 1);
-    box.classList.toggle("has-images", stages.some(function (s) { return s.image; }));
+    // 이미지가 있거나 팁·필수 상자가 있으면 위(빌드업) → 아래(완성)로 쌓아서 보여줘요
+    box.classList.toggle("has-images", !!(d.tip || d.must) || stages.some(function (s) { return s.image; }));
 
     stages.forEach(function (s, i) {
       if (i > 0) {
@@ -396,6 +397,17 @@
           if (c.unlock) hex.appendChild(G.lockBadge("hex-lock"));
           if (u.star > 1) hex.appendChild(el("span", "hex-stars star-" + u.star, "★".repeat(u.star)));
           hex.appendChild(el("span", "hex-name", c.name));
+          // 챔피언이 든 아이템 (칸 아래쪽에 작게)
+          const its = (u.items || []).filter(function (id) { return itemById[id]; });
+          if (its.length) {
+            const box = el("span", "hex-items");
+            its.forEach(function (id) {
+              const slot = el("span", "hex-item");
+              slot.appendChild(itemImg(itemById[id]));
+              box.appendChild(slot);
+            });
+            hex.appendChild(box);
+          }
         }
         rowEl.appendChild(hex);
       }

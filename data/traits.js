@@ -15,7 +15,12 @@ window.METTY_TRAITS = {
     "앙코르": "image/시너지/encore.png",
     "재주꾼": "image/시너지/trickshot.png",
     "디스코": "image/시너지/disco.png",
-    "8비트": "image/시너지/8bit.png"
+    "8비트": "image/시너지/8bit.png",
+    "인디": "image/시너지/indie.png",
+    "고풍": "image/시너지/classic-style.png",
+    "콜라보": "image/시너지/collab.png",
+    "보이 밴드": "image/시너지/boyband.png",
+    "프로듀서": "image/시너지/producer.png"
   },
   breakpoints: {
     "프론트맨": [],
