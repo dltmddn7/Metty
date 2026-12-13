@@ -12,6 +12,8 @@
   ((window.METTY_ITEMS && window.METTY_ITEMS.items) || []).forEach(function (item) {
     if (/ 상징$/.test(item.name) && item.icon) traitIcon[item.name.replace(/ 상징$/, "")] = item.icon;
   });
+  // data/traits.js 에 직접 넣은 시너지 아이콘 (검은/흰 선 그림 → 화면에서는 흰색으로 맞춰요)
+  const glyphIcon = (window.METTY_TRAITS && window.METTY_TRAITS.icons) || {};
   const root = document.body.dataset.root || "";
 
   // 챔피언 id 배열 → 시너지 목록 (켜진 것 먼저). 추천 덱 머리줄의 시너지 칩도 이걸 써요.
@@ -44,7 +46,13 @@
   function iconEl(traitName) {
     const icon = document.createElement("span");
     icon.className = "trait-icon";
-    if (traitIcon[traitName]) {
+    if (glyphIcon[traitName]) {
+      const img = document.createElement("img");
+      img.src = root + encodeURI(glyphIcon[traitName]);
+      img.alt = "";
+      icon.classList.add("is-glyph");
+      icon.appendChild(img);
+    } else if (traitIcon[traitName]) {
       const img = document.createElement("img");
       img.src = /^(https?:|data:|\/)/.test(traitIcon[traitName]) ? traitIcon[traitName] : root + traitIcon[traitName];
       img.alt = "";

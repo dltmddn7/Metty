@@ -4,6 +4,16 @@
 // 숫자를 채우면 배치툴 시너지 패널에 "3 / 5 / 7"처럼 단계가 나오고, 켜진 시너지가 위로 올라가요.
 window.METTY_TRAITS = {
   setNumber: 19,
+  // 시너지 아이콘 그림 (image/시너지/). 여기 없는 시너지는 "○○ 상징" 아이템 그림을 써요 (상징 아이템 목록에는 안 들어가요)
+  icons: {
+    "EDM": "image/시너지/edm.png",
+    "R&B": "image/시너지/rnb.png",
+    "탱고": "image/시너지/tango.png",
+    "비트의 대가": "image/시너지/beat-master.png",
+    "프리스타일": "image/시너지/freestyle.png",
+    "신스웨이브": "image/시너지/synthwave.png",
+    "앙코르": "image/시너지/encore.png"
+  },
   breakpoints: {
     "프론트맨": [],
     "Ionic Spark": [],
