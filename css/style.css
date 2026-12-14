@@ -143,13 +143,14 @@ a { color: inherit; text-decoration: none; }
 .nav-group,
 .nav-drop { display: contents; }
 @media (hover: hover) and (min-width: 1024px) {
-  .nav { overflow: visible; }
+  /* 넓은 화면: 메뉴를 헤더 오른쪽 끝에 붙여요 */
+  .nav { overflow: visible; justify-content: flex-end; }
   .nav-group { flex: none; display: flex; position: relative; }
   .nav-drop {
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
+    right: 0; /* 오른쪽 끝 메뉴라 목록이 화면 밖으로 나가지 않게 오른쪽에 맞춰요 */
     z-index: 20;
     flex-direction: column;
     min-width: 160px;
