@@ -17,31 +17,25 @@
       <div class="header-row">
         <a href="../../index.html" class="logo"><img src="../../image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"><span class="set-badge">SET 19</span></a>
       </div>
-      <nav class="nav">
-        <a href="../../index.html">홈</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="사이트 메뉴">
         <div class="nav-group">
-          <a href="../beginner/beginner.html">초보 가이드</a>
+          <a href="../decks/decks.html?course=beginner" class="on">초보 가이드</a>
           <div class="nav-drop">
-            <a href="../decks/decks.html?course=beginner">초보자 추천 덱</a>
+            <a href="../decks/decks.html?course=beginner" class="on">초보자 추천 덱</a>
             <a href="../reroll/reroll.html">리롤 확률</a>
             <a href="../items/items.html">아이템 조합표</a>
             <a href="../champions/champions.html">챔피언</a>
           </div>
         </div>
-        <a href="../mate/mate.html">메이트 공략</a>
-        <a href="../decks/decks.html" class="on">추천 덱</a>
         <a href="../builder/builder.html">배치툴</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap decks-page">
-    <!-- 초보자 / 메이트 추천 덱 고르기 (주소: decks.html?course=beginner 또는 ?course=mate) -->
-    <div class="course-tabs" role="tablist">
-      <a class="course-tab" data-course="beginner" href="decks.html?course=beginner">초보자 추천 덱</a>
-      <a class="course-tab" data-course="mate" href="decks.html?course=mate">메이트 추천 덱</a>
-    </div>
-
     <div class="decks-head">
       <div>
         <span class="patch" id="decks-patch">19시즌</span>
@@ -156,5 +150,6 @@
   <script src="../../js/champion-grid.js"></script>
   <script src="../../js/trait-panel.js"></script>
   <script src="../../js/decks.js"></script>
+  <script src="../../js/site-menu.js"></script>
 </body>
 </html>

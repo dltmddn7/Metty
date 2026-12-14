@@ -6,7 +6,7 @@
 //   id         주소에 쓰는 이름 (영어·숫자·- 만)
 //   name       덱 이름
 //   tier       "S" | "A" | "B" | "C"
-//   course     어느 쪽 추천 덱에 나올지: "beginner"(초보자) / "mate"(메이트 공략). 둘 다 넣어도 돼요.
+//   course     추천 덱 목록에 나오게 하려면 ["beginner"] 를 넣어요.
 //   difficulty "쉬움" | "보통" | "어려움"
 //   style      운영 방식 한 줄 (예: "6레벨 리롤 · 50골드 유지")
 //   carry      덱 대표 챔피언 id (목록에서 육각형으로 보여줘요)
@@ -21,6 +21,8 @@
 //   buildup    초반 빌드업 배치: { image, title, note, units: [{ id, cell, star }] }  → 완성 배치와 나란히 보여줘요
 //              image 를 넣으면 보드 대신 그 이미지를 그대로 보여줘요 (Metty 폴더 기준 경로)
 //   final      완성 배치: { image, title, note }  (완성 배치 챔피언은 units 를 써요)
+//              buildup 과 final 에 level(예: 7, 9)을 넣으면 → 오른쪽에 4~10렙 버튼이 달린 보드 하나로 보여줘요
+//              (이때는 image 대신 units 로 보드를 직접 그려요)
 //   tip        빌드업과 완성 사이에 보여줄 팁 한 줄 (예: "9레벨이 되면 아래 배치로 바꾸면 더 강해져요")
 //   must       꼭 해야 하는 일 한 줄 (빨간 "필수" 상자로 배치 맨 위와 덱 머리줄에 보여줘요)
 //   example    true 면 "예시" 표시
@@ -115,8 +117,9 @@ window.METTY_DECKS = {
         "나서스·잭스는 앞줄 왼쪽에서 버티고, 세라핀은 뒷줄 왼쪽 끝에 두세요.",
         "9레벨이 되면 바이·제리를 넣고, 릴리아를 둘째 줄 오른쪽 끝으로 옮겨요."
       ],
-      tip: "7레벨에서는 위 배치로 버티고, 9레벨이 되면 아래 배치로 바꾸면 덱이 훨씬 더 강해져요!",
+      tip: "7레벨에서는 7렙 배치로 버티고, 9레벨이 되면 9렙 배치로 바꾸면 덱이 훨씬 더 강해져요!",
       buildup: {
+        level: 7, // 레벨 버튼 보드: 7렙을 누르면 이 배치
         image: "초보자덱/7레벨 6경호대 덱 .png",
         title: "7레벨 배치",
         note: "6경호대 · 나서스 · 잭스 · 세라핀 3성",
@@ -130,7 +133,7 @@ window.METTY_DECKS = {
           { id: "seraphine", cell: 21, star: 3 }
         ]
       },
-      final: { image: "초보자덱/9레벨 경호대 덱 .png", title: "9레벨 배치", note: "바이 · 제리 추가" },
+      final: { level: 9, image: "초보자덱/9레벨 경호대 덱 .png", title: "9레벨 배치", note: "바이 · 제리 추가" },
       units: [
         { id: "nasus", cell: 1, star: 3, items: ["TFT_Item_Redemption", "TFT_Item_WarmogsArmor", "TFT_Item_Crownguard"] },
         { id: "ksante", cell: 3, star: 2, items: [] },
@@ -255,78 +258,7 @@ window.METTY_DECKS = {
         { id: "kayn", cell: 26, star: 2, items: [] },
         { id: "viego", cell: 27, star: 3, items: ["TFT_Item_InfinityEdge", "TFT_Item_GuardianAngel", "TFT_Item_UnstableConcoction"] }
       ]
-    },
-
-    // ===== 메이트 추천 덱 (2026-12-14) =====
-    // 예전 예시 덱 4개는 git 기록 v1.20 에 남아 있어요.
-    {
-      id: "kayle",
-      name: "케일 덱",
-      tier: "A",
-      course: ["mate"],
-      difficulty: "보통",
-      style: "9레벨 · 신속타격대",
-      carry: "kayle",
-      summary: "케일에게 마법 아이템을 몰아주고, 신속타격대 챔피언 5명(케일·바드·제리·직스·로크)을 함께 쓰는 덱이에요.",
-      steps: [
-        "케일은 해금해야 나오는 챔피언이에요. 먼저 케일을 해금하세요.",
-        "요릭은 맨 앞줄 가운데, 올라프·로크·스웨인·갈리오는 둘째 줄에 나란히 두세요.",
-        "케일은 뒷줄 왼쪽 끝, 바드·제리·직스는 뒷줄에 한 칸씩 띄워 두세요.",
-        "9레벨이 되면 9명을 모두 2성으로 채워요."
-      ],
-      tip: "8레벨에서는 멜 대신 1코스트 직스를 넣어 신속타격대 4를 켜고, 9레벨로 빨리 올라가세요!",
-      final: { image: "메이트덱/케일 덱.png", title: "9레벨 완성 배치", note: "케일 · 바드 · 요릭 아이템 집중" },
-      units: [
-        { id: "yorick", cell: 3, star: 2, items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_Redemption", "TFT_Item_WarmogsArmor"] },
-        { id: "olaf", cell: 8, star: 2, items: [] },
-        { id: "locke", cell: 9, star: 2, items: [] },
-        { id: "swain", cell: 10, star: 2, items: [] },
-        { id: "galio", cell: 11, star: 2, items: [] },
-        { id: "kayle", cell: 21, star: 2, items: ["TFT_Item_JeweledGauntlet", "TFT_Item_RabadonsDeathcap", "TFT_Item_PowerGauntlet"] },
-        { id: "bard", cell: 23, star: 2, items: ["TFT_Item_SpearOfShojin", "TFT_Item_StatikkShiv", "TFT_Item_Morellonomicon"] },
-        { id: "zeri", cell: 25, star: 2, items: ["TFT_Item_SpearOfShojin"] },
-        { id: "ziggs", cell: 27, star: 2, items: [] }
-      ]
-    },
-    {
-      id: "classic-jhin",
-      name: "클래식 진",
-      tier: "A",
-      course: ["mate"],
-      difficulty: "보통",
-      style: "클래식 빌드업 → 8레벨",
-      carry: "jhin",
-      summary: "초반에는 나서스·사미라 등 클래식 챔피언으로 버티고, 8레벨에서 진과 블라디미르를 중심으로 덱을 완성해요.",
-      steps: [
-        "초반에는 나서스·카타리나·크산테·레나타 글라스크·사미라로 버텨요.",
-        "나서스에게 탱커 아이템, 사미라에게 공격 아이템을 먼저 넣어요. (사미라 아이템은 나중에 진에게 옮겨요)",
-        "8레벨에서 진·블라디미르·쓰레쉬·갈리오·루시안·멜을 넣어요.",
-        "갈리오·크산테·나서스·쓰레쉬는 맨 앞줄, 블라디미르는 셋째 줄 가운데, 진은 뒷줄 오른쪽 끝에 두세요."
-      ],
-      tip: "초반에는 위 배치로 버티고, 8레벨이 되면 아래 배치로 바꾸세요. 나서스·사미라의 아이템은 쓰레쉬·진에게 옮겨 주세요!",
-      buildup: {
-        image: "메이트덱/클래식 진 빌드업.png",
-        title: "초반 빌드업",
-        note: "나서스 · 사미라 아이템 집중",
-        units: [
-          { id: "nasus", cell: 4, star: 2, items: ["TFT_Item_Redemption", "TFT_Item_Crownguard", "TFT_Item_GargoyleStoneplate"] },
-          { id: "katarina", cell: 19, star: 2 },
-          { id: "ksante", cell: 20, star: 2 },
-          { id: "renata", cell: 26, star: 2 },
-          { id: "samira", cell: 27, star: 2, items: ["TFT_Item_InfinityEdge", "TFT_Item_LastWhisper", "TFT_Item_Deathblade"] }
-        ]
-      },
-      final: { image: "메이트덱/클래식 진 8레벨.png", title: "8레벨 배치", note: "진 · 블라디미르 · 쓰레쉬 아이템 집중" },
-      units: [
-        { id: "galio", cell: 1, star: 2, items: [] },
-        { id: "ksante", cell: 2, star: 2, items: ["TFT_Item_ThiefsGloves"] },
-        { id: "nasus", cell: 3, star: 2, items: [] },
-        { id: "thresh", cell: 4, star: 2, items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_Redemption", "TFT_Item_Crownguard"] },
-        { id: "vladimir", cell: 17, star: 2, items: ["TFT_Item_BlueBuff", "TFT_Item_Morellonomicon", "TFT_Item_AdaptiveHelm"] },
-        { id: "lucian", cell: 21, star: 2, items: [] },
-        { id: "mel", cell: 25, star: 2, items: [] },
-        { id: "jhin", cell: 27, star: 2, items: ["TFT_Item_InfinityEdge", "TFT_Item_LastWhisper", "TFT_Item_Deathblade"] }
-      ]
     }
+    // 메이트 추천 덱(케일 덱, 클래식 진)은 사이트를 초보자용으로 바꾸면서 지웠어요. git 기록 v1.23 에 남아 있어요.
   ]
 };

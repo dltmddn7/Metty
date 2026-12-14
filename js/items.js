@@ -102,6 +102,17 @@
     });
   }
 
+  // 능력치 이름 → 색 종류 (css/items.css 의 .stat-ad 등)
+  function statKind(name) {
+    if (/주문력/.test(name)) return "ap";
+    if (/공격 속도/.test(name)) return "as";
+    if (/공격력|치명타|피해량/.test(name)) return "ad";
+    if (/체력/.test(name)) return "hp";
+    if (/방어력|마법 저항력/.test(name)) return "def";
+    if (/마나/.test(name)) return "mana";
+    return "etc";
+  }
+
   // 2. 아이템 설명
   function showDetail(item) {
     detailEl.innerHTML = "";
@@ -113,11 +124,27 @@
     h3.textContent = item.name;
     title.appendChild(h3);
     if (item.from) {
+      // 재료: [그림] 이름 + [그림] 이름
       const from = document.createElement("p");
-      from.className = "detail-from";
-      from.textContent = item.from.map(function (id) {
-        return componentById[id] ? componentById[id].name : id;
-      }).join(" + ");
+      from.className = "detail-from detail-recipe";
+      item.from.forEach(function (id, i) {
+        if (i > 0) {
+          const plus = document.createElement("span");
+          plus.className = "recipe-plus";
+          plus.textContent = "+";
+          from.appendChild(plus);
+        }
+        const c = componentById[id];
+        const part = document.createElement("span");
+        part.className = "recipe-part";
+        if (c) {
+          const img = icon(c);
+          img.classList.add("recipe-icon");
+          part.appendChild(img);
+        }
+        part.appendChild(document.createTextNode(c ? c.name : id));
+        from.appendChild(part);
+      });
       title.appendChild(from);
     } else if (/Emblem/.test(item.id)) {
       const from = document.createElement("p");
@@ -131,9 +158,22 @@
     if (item.stats && item.stats.length) {
       const stats = document.createElement("ul");
       stats.className = "detail-stats";
+      // "마법 저항력 +20" → 이름(작게) + 숫자(크게·색), 능력치 종류마다 색이 달라요
       item.stats.forEach(function (text) {
+        const m = text.match(/^(.*?)\s*([+\-−][\d.]+%?)$/);
+        const name = m ? m[1] : text;
         const li = document.createElement("li");
-        li.textContent = text;
+        li.className = "stat stat-" + statKind(name);
+        const n = document.createElement("span");
+        n.className = "stat-name";
+        n.textContent = name;
+        li.appendChild(n);
+        if (m) {
+          const v = document.createElement("b");
+          v.className = "stat-value";
+          v.textContent = m[2];
+          li.appendChild(v);
+        }
         stats.appendChild(li);
       });
       detailEl.appendChild(stats);

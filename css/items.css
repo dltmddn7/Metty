@@ -173,23 +173,58 @@
 .detail-top img { width: 48px; height: 48px; flex: none; }
 .detail-top h3 { margin: 0; font-size: 18px; }
 .detail-from { margin: 2px 0 0; color: var(--text-soft); font-size: 14px; }
-.detail-stats {
-  list-style: none;
+/* 재료 그림 + 이름 (예: [B.F. 대검] + [연습용 장갑]) */
+.detail-recipe {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+}
+.recipe-part { display: inline-flex; align-items: center; gap: 6px; }
+.detail-top .recipe-icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--btn-slate-line);
+  border-radius: 4px;
+}
+.recipe-plus { font-weight: 700; color: var(--text-soft); }
+/* 능력치: 한 줄에 하나씩, 왼쪽 색 막대 + 이름(작게) + 숫자(크게·굵게) */
+.detail-stats {
+  list-style: none;
+  display: grid;
+  gap: 4px;
   margin: 12px 0 0;
   padding: 0;
 }
-.detail-stats li {
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--primary-soft);
-  color: var(--primary);
+.stat {
+  --stat: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--stat);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--stat) 8%, transparent);
 }
+.stat-name { font-size: 14px; font-weight: 500; color: var(--text-soft); }
+.stat-value {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--stat);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+/* 능력치 종류별 색 */
+.stat-ad   { --stat: var(--cost-7); }  /* 공격력 · 치명타 · 피해량 */
+.stat-ap   { --stat: var(--cost-4); }  /* 주문력 */
+.stat-as   { --stat: var(--tier-s); }  /* 공격 속도 */
+.stat-hp   { --stat: var(--tier-a); }  /* 체력 */
+.stat-def  { --stat: var(--home-text-soft); }  /* 방어력 · 마법 저항력 (은회색) */
+.stat-mana { --stat: var(--cost-3); }  /* 마나 회복 (파랑) */
 .detail-desc {
   margin: 12px 0 0;
   font-size: 15px;
@@ -201,6 +236,31 @@
   margin-top: 20px;
   color: var(--primary);
   font-weight: 700;
+}
+
+/* ---------- 넓은 화면: 왼쪽 조합표 | 오른쪽 설명 ----------
+   설명 칸은 스크롤해도 화면 위쪽에 붙어 있어서, 표를 보면서 설명을 읽을 수 있어요. */
+@media (min-width: 960px) {
+  /* 설명 글은 위에 가로로 길게, 그 아래 조합표와 설명 칸이 같은 높이에서 시작해요 */
+  .items-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 680px) minmax(280px, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  .items-main,
+  .items-layout .panel:not([hidden]) { display: contents; }
+  .items-layout .panel .section-desc { grid-column: 1 / -1; grid-row: 1; }
+  .items-layout .matrix-board,
+  .items-layout .catalog { grid-column: 1; grid-row: 2; }
+  .items-layout .detail {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: 80px; /* 위 메뉴(64px) 아래 */
+    margin-top: 0;
+    max-width: 420px;
+  }
 }
 
 @media (min-width: 640px) {

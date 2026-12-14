@@ -92,6 +92,7 @@ window.MettyChampionGrid = (function () {
 
       const row = document.createElement("div");
       row.className = "pool-row cost-" + cost;
+      row.dataset.cost = cost;
       row.innerHTML =
         '<h3 class="pool-title" title="' + cost + '골드로 사는 챔피언">' +
         '<span class="coin" aria-hidden="true"></span>' + cost + "코스트" +
@@ -106,14 +107,19 @@ window.MettyChampionGrid = (function () {
   }
 
   // 이름 검색 + 종류(전체 / 기본 / 해금) 고르기
+  // costChips 를 넘기면 코스트 버튼도 써요: 누른 코스트 줄만 보여요 (이름을 검색하는 동안은 모든 코스트에서 찾아요)
   function bindFilter(els) {
     let kind = "all";
     const chips = Array.prototype.slice.call(els.chips || []);
+    const costChips = Array.prototype.slice.call(els.costChips || []);
+    const pressedCost = costChips.find(function (c) { return c.getAttribute("aria-pressed") === "true"; });
+    let cost = pressedCost ? pressedCost.dataset.cost : "all";
 
     function apply() {
       const q = els.search ? els.search.value.replace(/\s/g, "") : "";
       let shown = 0;
       els.pool.querySelectorAll(".pool-row").forEach(function (row) {
+        if (!q && cost !== "all" && row.dataset.cost !== cost) { row.hidden = true; return; }
         let rowShown = 0;
         row.querySelectorAll(".champ").forEach(function (el) {
           const isUnlock = el.dataset.unlock === "1";
@@ -138,7 +144,15 @@ window.MettyChampionGrid = (function () {
         apply();
       });
     });
+    costChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        cost = chip.dataset.cost;
+        costChips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+        apply();
+      });
+    });
     if (els.search) els.search.addEventListener("input", apply);
+    apply(); // 처음 고른 코스트로 바로 보여줘요
   }
 
   return { data: data, iconSrc: iconSrc, label: label, portrait: portrait, lockBadge: lockBadge, addLock: addLock, render: render, bindFilter: bindFilter };

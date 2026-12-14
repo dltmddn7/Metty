@@ -346,4 +346,3 @@
 .hex-star:focus-visible { outline: 2px solid var(--cta-gold); outline-offset: 2px; border-radius: 12px; }
 
 /* 페이지 설명 밑 별(성) 안내 */
-.builder-tip { margin: -8px 0 16px; font-size: 14px; color: var(--text-soft); }

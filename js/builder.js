@@ -88,6 +88,7 @@
     pool: poolEl,
     search: document.getElementById("pool-search"),
     chips: document.querySelectorAll(".pool-filter .chip"),
+    costChips: document.querySelectorAll(".cost-filter .cost-chip"),
     empty: document.getElementById("pool-empty")
   });
 

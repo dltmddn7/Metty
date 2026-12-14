@@ -1,8 +1,7 @@
 // 추천 덱 페이지
 // 덱 데이터: data/decks.js (window.METTY_DECKS)
 //
-// - 주소 뒤 ?course=beginner 는 초보자 추천 덱, ?course=mate 는 메이트 추천 덱을 보여줘요.
-//   (홈의 초보자 가이드 · 메이트 공략에서 각자 다른 주소로 들어와요)
+// - 초보자 추천 덱(course 에 "beginner" 가 들어간 덱)을 보여줘요.
 // - S·A·B·C 버튼을 누르면 그 티어 덱만 보여요.
 // - 덱을 누르면 아래에 머리줄(시너지·완성 챔피언) + 탭 3개(빠른 시작 / 유닛 & 아이템 / 시너지 & 설명)가 나와요.
 (function () {
@@ -13,15 +12,10 @@
   if (!deckData || !champData || !rowsEl) return;
 
   const TIERS = ["S", "A", "B", "C"];
-  const COURSES = {
-    beginner: {
-      title: "초보자 추천 덱",
-      desc: "롤체가 처음이거나 19시즌이 낯선 분께 추천하는 덱이에요. 덱을 누르면 빌드업과 완성 배치가 나와요."
-    },
-    mate: {
-      title: "메이트 추천 덱",
-      desc: "게임은 알고, 이번 시즌 강한 덱이 궁금한 분을 위한 덱 목록이에요. 덱을 누르면 빌드업과 완성 배치가 나와요."
-    }
+  const COURSE = {
+    id: "beginner",
+    title: "초보자 추천 덱",
+    desc: "롤체가 처음이거나 19시즌이 낯선 분께 추천하는 덱이에요. 덱을 누르면 빌드업과 완성 배치가 나와요."
   };
 
   const byId = {};
@@ -30,23 +24,17 @@
   const itemsData = window.METTY_ITEMS || {};
   (itemsData.items || []).concat(itemsData.components || []).forEach(function (it) { itemById[it.id] = it; });
 
-  // ---------- 주소에서 코스 읽기 ----------
-  const params = new URLSearchParams(location.search);
-  const course = COURSES[params.get("course")] ? params.get("course") : "beginner";
+  // ---------- 초보자 추천 덱만 고르기 ----------
+  const course = COURSE.id;
   const decks = deckData.decks.filter(function (d) {
     return d.course.indexOf(course) !== -1 && byId[d.carry];
   });
 
-  document.title = COURSES[course].title + " - Metty";
-  document.getElementById("decks-title").textContent = COURSES[course].title;
-  document.getElementById("decks-desc").textContent = COURSES[course].desc;
+  document.title = COURSE.title + " - Metty";
+  document.getElementById("decks-title").textContent = COURSE.title;
+  document.getElementById("decks-desc").textContent = COURSE.desc;
   document.getElementById("decks-patch").textContent = "19시즌 · 패치 " + deckData.patch;
   document.getElementById("decks-example").hidden = !decks.some(function (d) { return d.example; });
-  document.querySelectorAll(".course-tab").forEach(function (tab) {
-    const on = tab.dataset.course === course;
-    tab.classList.toggle("on", on);
-    tab.setAttribute("aria-current", on ? "page" : "false");
-  });
 
   // ---------- 네모 챔피언 얼굴 (챔피언 페이지와 같은 모양) ----------
   // 그림 아래쪽 이름 글자는 이름 띠가 가려요. 해금 챔피언 자물쇠는 그림에 들어 있어요.
@@ -60,6 +48,20 @@
     name.textContent = c.name;
     face.appendChild(name);
     return face;
+  }
+
+  // ---------- 육각형 챔피언 얼굴 (티어 줄의 덱 칸) ----------
+  // 바깥 육각형(코스트 색) 안에 그림 육각형을 겹쳐서 얇은 테두리처럼 보여요.
+  // 해금 자물쇠는 육각형 밖에 달아야 잘리지 않아요.
+  function hexFace(c) {
+    const wrap = document.createElement("span");
+    wrap.className = "deck-hex cost-" + c.cost;
+    const frame = document.createElement("span");
+    frame.className = "deck-hex-frame";
+    frame.appendChild(G.portrait(c));
+    wrap.appendChild(frame);
+    G.addLock(wrap, c);
+    return wrap;
   }
 
   // ---------- 티어별 덱 줄 ----------
@@ -92,8 +94,8 @@
       btn.type = "button";
       btn.className = "deck-tile";
       btn.dataset.id = d.id;
-      btn.title = d.name + " · " + d.difficulty + " · " + d.style;
-      btn.appendChild(squareFace(c));
+      btn.title = d.name + " (" + c.name + ") · " + d.difficulty + " · " + d.style;
+      btn.appendChild(hexFace(c));
       const name = document.createElement("span");
       name.className = "deck-tile-name";
       name.textContent = d.name;
@@ -102,7 +104,11 @@
       diff.className = "diff diff-" + diffKey(d.difficulty);
       diff.textContent = d.difficulty;
       btn.appendChild(diff);
-      btn.addEventListener("click", function () { select(d.id, true); });
+      // 같은 덱을 다시 누르면 설명이 닫혀요
+      btn.addEventListener("click", function () {
+        if (selectedId === d.id) closeDetail();
+        else select(d.id, true);
+      });
       ul.appendChild(btn);
     });
 
@@ -120,11 +126,14 @@
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
       chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      // 티어를 바꾸면 열려 있던 덱 설명은 닫아요 (숨은 줄 밑에 설명만 남지 않게)
+      if (selectedId) closeDetail();
       const t = chip.dataset.tier;
       let shown = 0;
+      // 고른 티어만 선명하게, 나머지 티어 줄은 지우지 않고 흐리게 보여줘요
       rowsEl.querySelectorAll(".tier-row").forEach(function (row) {
         const on = t === "all" || row.dataset.tier === t;
-        row.hidden = !on;
+        row.classList.toggle("is-dim", !on);
         if (on) shown++;
       });
       emptyEl.hidden = shown > 0;
@@ -164,14 +173,32 @@
     return box;
   }
 
-  function select(id, scroll) {
-    const d = decks.find(function (x) { return x.id === id; });
-    if (!d) return;
+  let selectedId = null; // 지금 설명이 열려 있는 덱 (없으면 null)
+
+  function markTiles(id) {
     rowsEl.querySelectorAll(".deck-tile").forEach(function (b) {
       b.classList.toggle("is-on", b.dataset.id === id);
       b.setAttribute("aria-pressed", String(b.dataset.id === id));
     });
+  }
+
+  // 설명 닫기: 덱 표시를 지우고 주소 끝 #덱이름 도 지워요
+  function closeDetail() {
+    selectedId = null;
+    markTiles(null);
+    detailEl.hidden = true;
+    history.replaceState(null, "", "?course=" + course);
+  }
+
+  function select(id, scroll) {
+    const d = decks.find(function (x) { return x.id === id; });
+    if (!d) return;
+    selectedId = id;
+    markTiles(id);
     history.replaceState(null, "", "?course=" + course + "#" + id);
+    // 설명을 누른 덱이 있는 티어 줄 바로 밑으로 옮겨요
+    const row = rowsEl.querySelector('.tier-row[data-tier="' + d.tier + '"]');
+    if (row) row.after(detailEl);
     detailEl.hidden = false;
 
     drawHead(d);
@@ -196,7 +223,8 @@
     stepsEl.replaceChildren();
     d.steps.forEach(function (s) { stepsEl.appendChild(el("li", "", s)); });
 
-    if (scroll) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    // 누른 티어 줄이 화면 맨 위에 오게 해서, 덱 줄과 설명이 같이 보여요
+    if (scroll) (row || detailEl).scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // ---------- 머리줄: 티어 · 이름 · 태그 · 시너지 칩 · 완성 챔피언 ----------
@@ -289,9 +317,102 @@
 
   // ---------- 탭 1: 빌드업 → 완성 배치 (짝으로 나란히) ----------
   // 빌드업이 없는 덱은 완성 배치만 보여줘요.
+  // 배치에서 켜지는 시너지 칩 (숫자를 아는 시너지는 켜진 것만, 모르면 2명 이상)
+  function traitChips(units) {
+    const chips = el("ul", "trait-chips");
+    TP.compute(units.map(function (u) { return u.id; }))
+      .filter(function (r) { return r.bp.length ? r.tier > 0 : r.count >= 2; })
+      .forEach(function (r) {
+        const li = el("li", "trait-chip");
+        li.title = r.name + " " + r.count + " · " + r.members.join(", ");
+        li.append(TP.iconEl(r.name), el("span", "trait-chip-name", r.name), el("b", "", r.count));
+        chips.appendChild(li);
+      });
+    return chips;
+  }
+
+  // 빌드업과 완성에 레벨(level)이 적혀 있으면 → 레벨 버튼이 달린 보드 하나로 보여줘요
+  function hasLevelBoard(d) {
+    return !!(d.buildup && d.buildup.level && d.buildup.units && d.buildup.units.length && d.final && d.final.level);
+  }
+
+  function drawLevelBoard(box, d) {
+    const stages = [
+      { level: d.buildup.level, title: d.buildup.title, note: d.buildup.note, units: d.buildup.units },
+      { level: d.final.level, title: d.final.title, note: d.final.note, units: d.units }
+    ];
+    box.classList.add("is-single", "has-images");
+
+    if (d.must) {
+      const must = el("p", "pair-must");
+      must.appendChild(el("strong", "pair-must-label", "필수"));
+      must.appendChild(document.createTextNode(" " + d.must));
+      box.appendChild(must);
+    }
+
+    const card = el("section", "pair-card level-card");
+    const head = el("div", "pair-head");
+    const label = el("span", "pair-label");
+    const titles = el("div", "pair-titles");
+    const title = el("h3", "pair-title");
+    const note = el("p", "pair-note");
+    titles.append(title, note);
+    head.append(label, titles);
+
+    const body = el("div", "level-body");
+    const main = el("div", "level-main");
+    const chipsSlot = el("div", "level-chips");
+    const board = el("div", "board deck-board");
+    main.append(chipsSlot, board);
+
+    // 오른쪽 레벨 버튼 4~10렙: 배치가 있는 레벨만 누를 수 있어요
+    const btns = el("div", "level-btns");
+    btns.setAttribute("role", "group");
+    btns.setAttribute("aria-label", "레벨별 배치");
+    const byLevel = {};
+    stages.forEach(function (s) { byLevel[s.level] = s; });
+    for (let lv = 4; lv <= 10; lv++) {
+      const b = el("button", "level-btn", lv + "렙");
+      b.type = "button";
+      b.dataset.level = lv;
+      if (!byLevel[lv]) { b.disabled = true; b.title = "이 레벨 배치는 따로 없어요"; }
+      b.addEventListener("click", function () { show(lv); });
+      btns.appendChild(b);
+    }
+    body.append(main, btns);
+    card.append(head, body);
+    box.appendChild(card);
+
+    if (d.tip) {
+      const tip = el("p", "pair-tip");
+      tip.appendChild(el("strong", "pair-tip-label", "TIP"));
+      tip.appendChild(document.createTextNode(" " + d.tip));
+      box.appendChild(tip);
+    }
+
+    function show(lv) {
+      const s = byLevel[lv];
+      if (!s) return;
+      const isFinal = s === stages[stages.length - 1];
+      card.classList.toggle("is-final", isFinal);
+      label.textContent = isFinal ? "완성" : "빌드업";
+      title.textContent = s.title || lv + "레벨 배치";
+      note.textContent = s.note || "";
+      note.hidden = !s.note;
+      chipsSlot.replaceChildren(traitChips(s.units));
+      drawBoard(board, s.units);
+      btns.querySelectorAll(".level-btn").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(+b.dataset.level === lv));
+      });
+    }
+    show(stages[0].level);
+  }
+
   function drawPair(d) {
     const box = document.getElementById("build-pair");
     box.replaceChildren();
+    box.classList.remove("is-single", "has-images");
+    if (hasLevelBoard(d)) { drawLevelBoard(box, d); return; }
     const stages = [];
     if (d.buildup && d.buildup.units && d.buildup.units.length) {
       stages.push({ label: "빌드업", title: d.buildup.title, note: d.buildup.note, image: d.buildup.image, units: d.buildup.units, cls: "is-buildup" });
@@ -364,16 +485,7 @@
       card.appendChild(head);
 
       // 이 배치에서 2명 이상 모인 시너지 (숫자를 아는 시너지는 켜진 것만)
-      const chips = el("ul", "trait-chips");
-      TP.compute(s.units.map(function (u) { return u.id; }))
-        .filter(function (r) { return r.bp.length ? r.tier > 0 : r.count >= 2; })
-        .forEach(function (r) {
-          const li = el("li", "trait-chip");
-          li.title = r.name + " " + r.count + " · " + r.members.join(", ");
-          li.append(TP.iconEl(r.name), el("span", "trait-chip-name", r.name), el("b", "", r.count));
-          chips.appendChild(li);
-        });
-      card.appendChild(chips);
+      card.appendChild(traitChips(s.units));
 
       const board = el("div", "board deck-board");
       drawBoard(board, s.units);
@@ -503,9 +615,8 @@
     });
   });
 
-  // 주소에 #덱이름 이 있으면 그 덱을, 없으면 맨 위 덱을 먼저 보여줘요
-  const first = TIERS.map(function (t) { return decks.find(function (d) { return d.tier === t; }); }).filter(Boolean)[0];
+  // 주소에 #덱이름 이 있으면(홈에서 덱을 눌러 들어오면) 그 덱 설명을 열어요.
+  // 그냥 들어오면 설명은 닫아 두고 티어표만 보여줘요.
   const fromHash = decodeURIComponent(location.hash.slice(1));
   if (decks.some(function (d) { return d.id === fromHash; })) select(fromHash, true);
-  else if (first) select(first.id, false);
 })();

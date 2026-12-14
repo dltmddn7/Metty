@@ -7,29 +7,6 @@
 .decks-page { padding-top: 24px; padding-bottom: 48px; }
 .decks-page .section-title { font-size: 28px; margin-top: 8px; }
 
-/* ---------- 초보자 / 메이트 탭 ---------- */
-.course-tabs {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  margin-bottom: 16px;
-}
-.course-tab {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 16px;
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-soft);
-}
-.course-tab:hover { color: var(--text); }
-.course-tab.on[data-course="beginner"] { background: var(--course-teal); color: var(--home-bg-bottom); }
-.course-tab.on[data-course="mate"] { background: var(--course-purple); color: var(--home-bg-bottom); }
 
 .decks-head {
   display: flex;
@@ -80,6 +57,11 @@
   background: color-mix(in srgb, var(--tier) 12%, var(--surface));
 }
 .tier-row[hidden] { display: none; }
+/* S·A·B·C 버튼으로 다른 티어를 고르면 흐리게 (마우스를 올리면 조금 더 보여요) */
+.tier-row { transition: opacity 0.15s; }
+.tier-row.is-dim { opacity: 0.3; }
+.tier-row.is-dim:hover { opacity: 0.6; }
+.tier-row { scroll-margin-top: 80px; } /* 위 메뉴에 가리지 않게 */
 /* 왼쪽 위 티어 글자 (육각형) */
 .tier-mark {
   flex: none;
@@ -105,9 +87,10 @@
 .deck-tile {
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 4px;
   width: 104px;
-  padding: 4px 0 8px;
+  padding: 8px 0;
   border: 1px solid transparent;
   border-radius: 8px;
   background: none;
@@ -125,6 +108,36 @@
   word-break: keep-all;
 }
 
+/* 육각형 얼굴: 바깥(코스트 색) 2px 안쪽에 그림 육각형을 겹쳐 테두리처럼 보여요 */
+.deck-hex {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 80px;
+}
+.deck-hex-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  background: var(--cost);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.deck-hex-frame img,
+.deck-hex-frame .portrait-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--bg);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.deck-tile:hover .deck-hex-frame,
+.deck-tile.is-on .deck-hex-frame { padding: 3px; }
+/* 해금 자물쇠: 육각형 아래 가운데 */
+.deck-hex .champ-lock { top: auto; right: auto; bottom: 0; left: calc(50% - 9px); }
+
 /* 난이도 표시 */
 .diff {
   display: inline-block;
@@ -139,8 +152,9 @@
 .diff-hard { background: color-mix(in srgb, var(--cost-7) 20%, transparent); color: var(--cost-7); }
 
 /* ---------- 덱 상세 ---------- */
+/* 누른 덱의 티어 줄 바로 밑에 붙어서 열려요 */
 .deck-detail {
-  margin-top: 24px;
+  margin-top: 0;
   padding: 0;
   scroll-margin-top: 80px;
 }
@@ -599,3 +613,36 @@
   border: 1px solid #000; border-radius: 3px; background: #000; overflow: hidden;
 }
 .deck-board .hex-item img { width: 100%; height: 100%; display: block; }
+
+/* ---------- 레벨 버튼 보드 (빌드업·완성을 한 칸에서 레벨로 바꿔 보기) ---------- */
+.level-body { display: flex; align-items: flex-start; gap: 12px; }
+.level-main { flex: 1; min-width: 0; }
+.level-chips { min-height: 26px; margin-bottom: 12px; }
+.level-chips .trait-chips { margin: 0; }
+.build-pair .level-card .deck-board { --hex: min(76px, calc((100vw - 220px) / 7.5)); }
+.level-btns { flex: none; display: grid; gap: 4px; }
+.level-btn {
+  min-width: 56px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.level-btn:hover:not(:disabled) { color: var(--text); border-color: var(--text-soft); }
+.level-btn[aria-pressed="true"] { border-color: var(--cta-gold); background: var(--cta-gold-soft); color: var(--text); }
+.level-btn:disabled { opacity: 0.35; cursor: default; }
+
+/* 좁은 화면: 레벨 버튼을 보드 위 한 줄로 */
+@media (max-width: 640px) {
+  .level-body { flex-direction: column-reverse; }
+  .level-btns { display: flex; flex-wrap: wrap; }
+  .level-btn { min-width: 48px; }
+  .build-pair .level-card .deck-board { --hex: min(76px, calc((100vw - 100px) / 7.5)); }
+}

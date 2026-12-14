@@ -8,7 +8,6 @@
 (function () {
   const G = window.MettyChampionGrid;
   const pool = document.getElementById("pool");
-  setupMenu();
   if (!G || !G.data || !pool) {
     const err = document.getElementById("champions-error");
     if (err) err.hidden = false;
@@ -110,23 +109,4 @@
     });
   }
 
-  // ---------- 768px 이하 ☰ 메뉴 ----------
-  function setupMenu() {
-    const btn = document.getElementById("menu-toggle");
-    const nav = document.getElementById("site-nav");
-    if (!btn || !nav) return;
-    function set(open) {
-      btn.setAttribute("aria-expanded", String(open));
-      btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
-      document.body.classList.toggle("menu-open", open);
-    }
-    btn.addEventListener("click", function () {
-      set(btn.getAttribute("aria-expanded") !== "true");
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); }
-    });
-    // 넓은 화면으로 돌아가면 닫아 둬요
-    window.matchMedia("(min-width: 769px)").addEventListener("change", function (m) { if (m.matches) set(false); });
-  }
 })();

@@ -16,10 +16,12 @@
       <div class="header-row">
         <a href="index.html" class="logo"><img src="image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"><span class="set-badge">SET 19</span></a>
       </div>
-      <nav class="nav">
-        <a href="index.html" class="on">홈</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="사이트 메뉴">
         <div class="nav-group">
-          <a href="pages/beginner/beginner.html">초보 가이드</a>
+          <a href="pages/decks/decks.html?course=beginner">초보 가이드</a>
           <div class="nav-drop">
             <a href="pages/decks/decks.html?course=beginner">초보자 추천 덱</a>
             <a href="pages/reroll/reroll.html">리롤 확률</a>
@@ -27,8 +29,6 @@
             <a href="pages/champions/champions.html">챔피언</a>
           </div>
         </div>
-        <a href="pages/mate/mate.html">메이트 공략</a>
-        <a href="pages/decks/decks.html">추천 덱</a>
         <a href="pages/builder/builder.html">배치툴</a>
       </nav>
     </div>
@@ -43,21 +43,46 @@
 
         <!-- 코스 고르기: 실력에 맞는 쪽을 눌러요 -->
         <div class="course-grid">
-          <a class="course course-beginner" href="pages/beginner/beginner.html" data-course="beginner">
-            <span class="course-last" hidden>지난번에 고른 코스</span>
+          <a class="course course-beginner" href="pages/decks/decks.html?course=beginner">
             <span class="course-art"><img src="image/공략%20아이콘/beginner-badge.png" alt="" width="640" height="656"></span>
             <h2 class="course-name">초보자 가이드</h2>
             <p class="course-desc">롤체 입문 · 기초 운영 · 아이템 조합식 · 단골 질문</p>
             <span class="course-btn">바로가기 ▶</span>
           </a>
-          <a class="course course-mate" href="pages/mate/mate.html" data-course="mate">
-            <span class="course-last" hidden>지난번에 고른 코스</span>
-            <span class="course-art"><img src="image/공략%20아이콘/mate-badge.png" alt="" width="640" height="656"></span>
-            <h2 class="course-name">메이트 공략</h2>
-            <p class="course-desc">시즌 19 1티어 덱 · 랭커 운영법 · 고수 빌드 · 듀오 매칭</p>
-            <span class="course-btn">바로가기 ▶</span>
-          </a>
         </div>
+
+        <!-- 초보자 추천 덱 미리보기 (덱 목록은 data/decks.js 에서 자동으로 불러와요) -->
+        <section class="home-decks" aria-labelledby="home-decks-title">
+          <div class="home-decks-head">
+            <h2 class="home-decks-title" id="home-decks-title">초보자 추천 덱</h2>
+            <a class="home-decks-more" href="pages/decks/decks.html?course=beginner">전체 보기 →</a>
+          </div>
+          <div class="home-decks-list" id="home-decks"></div>
+        </section>
+
+        <!-- 바로가기: 그림 부분(home-tool-art)은 js/home-links.js 가 데이터로 채워요 -->
+        <nav class="home-tools" aria-label="초보자 도구 바로가기">
+          <a class="home-tool" href="pages/items/items.html">
+            <span class="home-tool-art" id="tool-art-items"></span>
+            <span class="home-tool-name">아이템 조합표</span>
+            <span class="home-tool-desc">재료를 누르면 만들 수 있는 아이템이 보여요</span>
+          </a>
+          <a class="home-tool" href="pages/champions/champions.html">
+            <span class="home-tool-art" id="tool-art-champions"></span>
+            <span class="home-tool-name">챔피언</span>
+            <span class="home-tool-desc">코스트별 챔피언 얼굴과 이름을 익혀요</span>
+          </a>
+          <a class="home-tool" href="pages/reroll/reroll.html">
+            <span class="home-tool-art" id="tool-art-reroll"></span>
+            <span class="home-tool-name">리롤 확률</span>
+            <span class="home-tool-desc">내 덱은 몇 레벨에서 리롤하는지 알려줘요</span>
+          </a>
+          <a class="home-tool" href="pages/builder/builder.html">
+            <span class="home-tool-art" id="tool-art-builder"></span>
+            <span class="home-tool-name">배치툴</span>
+            <span class="home-tool-desc">챔피언을 끌어다 놓으며 배치를 연습해요</span>
+          </a>
+        </nav>
       </div>
     </section>
   </main>
@@ -70,7 +95,13 @@
     </div>
   </footer>
 
-  <script src="js/storage.js"></script>
-  <script src="js/home.js"></script>
+  <script src="data/champions.js"></script>
+  <script src="data/decks.js"></script>
+  <script src="data/items.js"></script>
+  <script src="data/reroll.js"></script>
+  <script src="js/champion-grid.js"></script>
+  <script src="js/home-decks.js"></script>
+  <script src="js/home-links.js"></script>
+  <script src="js/site-menu.js"></script>
 </body>
 </html>

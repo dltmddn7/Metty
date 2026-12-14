@@ -15,10 +15,12 @@
       <div class="header-row">
         <a href="../../index.html" class="logo"><img src="../../image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"><span class="set-badge">SET 19</span></a>
       </div>
-      <nav class="nav">
-        <a href="../../index.html">홈</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="사이트 메뉴">
         <div class="nav-group">
-          <a href="../beginner/beginner.html" class="on">초보 가이드</a>
+          <a href="../decks/decks.html?course=beginner" class="on">초보 가이드</a>
           <div class="nav-drop">
             <a href="../decks/decks.html?course=beginner">초보자 추천 덱</a>
             <a href="../reroll/reroll.html">리롤 확률</a>
@@ -26,8 +28,6 @@
             <a href="../champions/champions.html">챔피언</a>
           </div>
         </div>
-        <a href="../mate/mate.html">메이트 공략</a>
-        <a href="../decks/decks.html">추천 덱</a>
         <a href="../builder/builder.html">배치툴</a>
       </nav>
     </div>
@@ -46,31 +46,36 @@
         <button type="button" class="tab" role="tab" id="tab-radiant" data-tab="radiant" aria-controls="panel-radiant" aria-selected="false" tabindex="-1">찬란한</button>
       </div>
 
-      <!-- 아이템 조합표 -->
-      <div class="panel" role="tabpanel" id="panel-normal" aria-labelledby="tab-normal">
-        <p class="section-desc">맨 윗줄과 맨 왼쪽 줄이 재료예요. 두 재료가 만나는 칸이 완성 아이템이에요. 재료를 누르면 그 재료로 만드는 아이템만 밝게 보이고, 가운데 아이템을 누르면 설명이 나와요.</p>
-        <div class="matrix-board">
-          <div class="matrix" id="matrix"></div>
+      <!-- 왼쪽: 조합표·목록 | 오른쪽: 고른 아이템 설명 (좁은 화면은 위아래) -->
+      <div class="items-layout">
+        <div class="items-main">
+          <!-- 아이템 조합표 -->
+          <div class="panel" role="tabpanel" id="panel-normal" aria-labelledby="tab-normal">
+            <p class="section-desc">맨 윗줄과 맨 왼쪽 줄이 재료예요. 두 재료가 만나는 칸이 완성 아이템이에요. 재료를 누르면 그 재료로 만드는 아이템만 밝게 보이고, 가운데 아이템을 누르면 설명이 나와요.</p>
+            <div class="matrix-board">
+              <div class="matrix" id="matrix"></div>
+            </div>
+          </div>
+
+          <!-- 상징 · 유물 · 찬란한: 아이콘 목록 -->
+          <div class="panel" role="tabpanel" id="panel-emblem" aria-labelledby="tab-emblem" hidden>
+            <p class="section-desc"><b>뒤집개</b>나 <b>프라이팬</b>에 다른 재료를 합치면 상징이 돼요. 상징을 든 기물은 그 시너지를 하나 더 가진 것으로 쳐요. 시너지 단계를 한 칸 올리고 싶을 때 써요.</p>
+            <div class="catalog" id="catalog-emblem"></div>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-artifact" aria-labelledby="tab-artifact" hidden>
+            <p class="section-desc">재료로는 만들 수 없고, 게임 중 특별한 보상으로만 얻는 강한 아이템이에요. 받았다면 설명을 읽고 잘 맞는 기물에게 주세요.</p>
+            <div class="catalog" id="catalog-artifact"></div>
+          </div>
+          <div class="panel" role="tabpanel" id="panel-radiant" aria-labelledby="tab-radiant" hidden>
+            <p class="section-desc">일반 완성 아이템을 훨씬 강하게 만든 버전이에요. 재료로는 만들 수 없고, 특별한 보상으로만 얻어요. 원래 아이템과 같은 기물에게 주면 돼요.</p>
+            <div class="catalog" id="catalog-radiant"></div>
+          </div>
         </div>
-      </div>
 
-      <!-- 상징 · 유물 · 찬란한: 아이콘 목록 -->
-      <div class="panel" role="tabpanel" id="panel-emblem" aria-labelledby="tab-emblem" hidden>
-        <p class="section-desc"><b>뒤집개</b>나 <b>프라이팬</b>에 다른 재료를 합치면 상징이 돼요. 상징을 든 기물은 그 시너지를 하나 더 가진 것으로 쳐요. 시너지 단계를 한 칸 올리고 싶을 때 써요.</p>
-        <div class="catalog" id="catalog-emblem"></div>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-artifact" aria-labelledby="tab-artifact" hidden>
-        <p class="section-desc">재료로는 만들 수 없고, 게임 중 특별한 보상으로만 얻는 강한 아이템이에요. 받았다면 설명을 읽고 잘 맞는 기물에게 주세요.</p>
-        <div class="catalog" id="catalog-artifact"></div>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-radiant" aria-labelledby="tab-radiant" hidden>
-        <p class="section-desc">일반 완성 아이템을 훨씬 강하게 만든 버전이에요. 재료로는 만들 수 없고, 특별한 보상으로만 얻어요. 원래 아이템과 같은 기물에게 주면 돼요.</p>
-        <div class="catalog" id="catalog-radiant"></div>
-      </div>
-
-      <!-- 고른 아이템 설명 -->
-      <div class="detail" id="detail" aria-live="polite">
-        <p class="detail-empty">아이템을 누르면 여기에 설명이 나와요.</p>
+        <!-- 고른 아이템 설명 -->
+        <div class="detail" id="detail" aria-live="polite">
+          <p class="detail-empty">아이템을 누르면 여기에 설명이 나와요.</p>
+        </div>
       </div>
 
       <p class="items-error" id="items-error" hidden>조합표 데이터를 불러오지 못했어요. data/items.js 파일이 있는지 확인해 주세요.</p>
@@ -89,5 +94,6 @@
   <!-- 데이터(자동 생성) → 표 그리기 -->
   <script src="../../data/items.js"></script>
   <script src="../../js/items.js"></script>
+  <script src="../../js/site-menu.js"></script>
 </body>
 </html>

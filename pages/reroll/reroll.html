@@ -15,10 +15,12 @@
       <div class="header-row">
         <a href="../../index.html" class="logo"><img src="../../image/METTY%20로고/metty-header-logo.png" alt="Metty.gg" width="846" height="200"><span class="set-badge">SET 19</span></a>
       </div>
-      <nav class="nav">
-        <a href="../../index.html">홈</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="사이트 메뉴">
         <div class="nav-group">
-          <a href="../beginner/beginner.html" class="on">초보 가이드</a>
+          <a href="../decks/decks.html?course=beginner" class="on">초보 가이드</a>
           <div class="nav-drop">
             <a href="../decks/decks.html?course=beginner">초보자 추천 덱</a>
             <a href="../reroll/reroll.html" class="on">리롤 확률</a>
@@ -26,8 +28,6 @@
             <a href="../champions/champions.html">챔피언</a>
           </div>
         </div>
-        <a href="../mate/mate.html">메이트 공략</a>
-        <a href="../decks/decks.html">추천 덱</a>
         <a href="../builder/builder.html">배치툴</a>
       </nav>
     </div>
@@ -70,5 +70,6 @@
   <!-- 데이터 → 표 그리기 -->
   <script src="../../data/reroll.js"></script>
   <script src="../../js/reroll.js"></script>
+  <script src="../../js/site-menu.js"></script>
 </body>
 </html>

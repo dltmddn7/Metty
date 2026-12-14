@@ -216,66 +216,8 @@
   color: var(--text-soft);
 }
 
-/* ---------- ☰ 메뉴 버튼 (768px 이하에서만 보여요) ---------- */
-.page-champions .menu-toggle { display: none; }
-
+/* ---------- 768px 이하 ---------- */
 @media (max-width: 768px) {
-  .page-champions .header .wrap { justify-content: space-between; gap: 12px; }
-  .page-champions .menu-toggle {
-    order: 2;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--home-line);
-    border-radius: 6px;
-    background: none;
-    color: var(--home-text);
-    cursor: pointer;
-  }
-  /* ☰ 세 줄 → 열리면 × */
-  .page-champions .menu-icon,
-  .page-champions .menu-icon::before,
-  .page-champions .menu-icon::after {
-    display: block;
-    width: 18px;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
-    transition: transform 0.15s;
-  }
-  .page-champions .menu-icon { position: relative; }
-  .page-champions .menu-icon::before,
-  .page-champions .menu-icon::after { content: ""; position: absolute; left: 0; }
-  .page-champions .menu-icon::before { top: -6px; }
-  .page-champions .menu-icon::after { top: 6px; }
-  .page-champions.menu-open .menu-icon { background: transparent; }
-  .page-champions.menu-open .menu-icon::before { transform: translateY(6px) rotate(45deg); }
-  .page-champions.menu-open .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
-
-  /* 펼침 메뉴: 헤더 바로 아래 세로 목록 */
-  .page-champions .nav {
-    display: none;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 0;
-    overflow: visible;
-    background: var(--home-bg-bottom);
-    border-bottom: 1px solid var(--home-line);
-  }
-  .page-champions.menu-open .nav { display: flex; }
-  .page-champions .nav a {
-    padding: 12px 20px;
-    min-height: 44px;
-    box-shadow: none;
-    border-left: 3px solid transparent;
-  }
-  .page-champions .nav a.on { border-left-color: var(--home-gold); background: var(--home-gold-soft); }
-
   /* 제목 아래로 검색창 한 줄 전체 */
   .page-champions .pool-head { flex-wrap: wrap; }
   .page-champions .pool-search { width: 100%; }

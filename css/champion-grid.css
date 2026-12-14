@@ -45,6 +45,22 @@
 .pool-search:focus { outline: none; border-color: var(--primary); }
 .pool-hint { margin: 0 0 8px; font-size: 14px; color: var(--text-soft); }
 
+/* 1·2·3·4·5·7코스트 버튼 (배치툴): 고른 코스트는 그 코스트 색으로 */
+.cost-7 { --cost: var(--cost-7); }
+.cost-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0;
+}
+.cost-chip { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cost-chip:hover { color: var(--text); border-color: var(--cost); }
+.cost-chip[aria-pressed="true"] {
+  border-color: var(--cost);
+  background: color-mix(in srgb, var(--cost) 22%, transparent);
+  color: var(--text);
+}
+
 /* 전체 / 기본 / 해금 고르기 */
 .pool-filter {
   display: flex;

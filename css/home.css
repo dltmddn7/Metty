@@ -55,12 +55,11 @@
   color: var(--home-text-soft);
 }
 
-/* ---------- 코스 카드 두 장 (같은 크기로 나란히) ---------- */
+/* ---------- 초보자 가이드 카드 (가운데 한 장) ---------- */
 .course-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  max-width: 1040px;
+  grid-template-columns: 1fr;
+  max-width: 504px;
   margin: 0 auto;
 }
 .course {
@@ -78,10 +77,6 @@
     rgba(10, 14, 30, 0.7);
   color: var(--home-text);
   transition: transform 0.15s, box-shadow 0.15s;
-}
-.course-mate {
-  --accent: var(--course-purple);
-  --card-bg: var(--course-purple-bg);
 }
 .course:hover,
 .course:focus-visible {
@@ -128,20 +123,172 @@
   font-weight: 700;
 }
 .course:hover .course-btn { background: var(--accent); color: var(--home-bg-bottom); }
-/* 지난번에 고른 코스 표시 */
-.course-last {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--home-bg-bottom);
-  font-size: 12px;
-  font-weight: 700;
-}
-.course-last[hidden] { display: none; }
 
 .home-hero { padding: 56px 0 72px; }
 .home-title { font-size: 40px; }
 .home-sub { font-size: 17px; margin-bottom: 40px; }
+
+/* ---------- 초보자 추천 덱 미리보기 (가이드 카드 아래 한 줄) ---------- */
+.home-decks {
+  max-width: 760px;
+  margin: 32px auto 0;
+  padding: 16px;
+  border: 1px solid var(--btn-slate-line);
+  border-radius: 8px;
+  background: rgba(10, 14, 30, 0.7);
+  text-align: left;
+}
+.home-decks[hidden] { display: none; }
+.home-decks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.home-decks-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--home-text);
+}
+.home-decks-more {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--home-gold);
+}
+.home-decks-more:hover { text-decoration: underline; }
+
+/* 덱 칸: 넓은 화면은 한 줄, 좁은 화면은 칸에 맞게 줄바꿈 */
+.home-decks-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.home-deck {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--home-text);
+  text-align: center;
+}
+.home-deck:hover,
+.home-deck:focus-visible {
+  border-color: var(--btn-slate-line);
+  background: var(--btn-slate);
+  outline: none;
+}
+.home-deck:hover .champ-face { box-shadow: 0 0 0 2px var(--cost); }
+.home-deck.tier-s { --tier: var(--tier-s); }
+.home-deck.tier-a { --tier: var(--tier-a); }
+.home-deck.tier-b { --tier: var(--tier-b); }
+.home-deck.tier-c { --tier: var(--tier-c); }
+/* 티어 배지: 얼굴 왼쪽 위에 작게 */
+.home-deck-tier {
+  position: absolute;
+  top: 4px;
+  left: calc(50% - 44px);
+  min-width: 22px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--tier);
+  color: var(--home-bg-bottom);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+}
+.home-deck-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+/* ---------- 바로가기 4칸 (덱 미리보기 아래) ---------- */
+.home-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 760px;
+  margin: 8px auto 0;
+  text-align: left;
+}
+.home-tool {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 36px;
+  padding: 12px;
+  border: 1px solid var(--btn-slate-line);
+  border-radius: 8px;
+  background: rgba(10, 14, 30, 0.7);
+  color: var(--home-text);
+}
+.home-tool:hover,
+.home-tool:focus-visible {
+  border-color: var(--home-gold);
+  outline: none;
+}
+.home-tool:hover .home-tool-name { color: var(--home-gold); }
+/* 그림 부분: 높이를 맞춰서 네 칸 글자 줄이 나란히 오게 */
+.home-tool-art {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  margin-bottom: 4px;
+}
+.home-tool-name { font-size: 15px; font-weight: 600; }
+.home-tool-desc {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--home-text-soft);
+}
+
+/* 아이템 아이콘 + 기호 */
+.home-tool-item {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--btn-slate-line);
+  border-radius: 4px;
+  display: block;
+}
+.home-tool-op { font-size: 14px; font-weight: 700; color: var(--home-text-soft); }
+
+/* 챔피언 얼굴 (작게) */
+.home-tool-art .champ-face.home-tool-face {
+  width: 36px;
+  height: 36px;
+  border-width: 1.5px;
+  border-radius: 4px;
+}
+
+/* 리롤 확률 숫자 */
+.home-tool-odds-label { font-size: 13px; font-weight: 600; color: var(--home-text-soft); }
+.home-tool-odds {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--cost);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 배치툴 육각형 칸 */
+.home-tool-hex {
+  width: 34px;
+  height: 38px;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.home-tool-art .champ-face.home-tool-hex {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (min-width: 720px) {
+  .home-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
