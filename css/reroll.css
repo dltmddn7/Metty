@@ -4,21 +4,24 @@
    ========================================= */
 
 .reroll-page { padding-top: 32px; }
-.reroll-page .section-title { font-size: 28px; }
+.reroll-page .section-title { font-size: 34px; }
+/* 공통 스타일에서 오는 글자도 이 페이지에서는 20% 크게 */
+.reroll-page .section-desc { font-size: 20px; }
+.reroll-page .patch { font-size: 16px; }
 
 .reroll-sub {
-  font-size: 19px;
+  font-size: 23px;
   margin: 40px 0 4px;
   letter-spacing: -0.3px;
 }
 .reroll-hint {
   margin: 0 0 16px;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--text-soft);
 }
 .reroll-note {
   margin: 12px 0 0;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-soft);
 }
 
@@ -32,11 +35,11 @@
 /* ---------- 덱 카드 ---------- */
 .plans {
   display: grid;
-  gap: 8px;
+  gap: 24px; /* 6·7·8레벨 카드 사이를 넉넉하게 */
 }
 .plan {
   display: grid;
-  gap: 4px;
+  gap: 8px;
   text-align: left;
   padding: 16px;
   border: 1px solid var(--line);
@@ -53,22 +56,22 @@
   background: var(--primary-soft);
 }
 .plan-name {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--cost);
 }
-.plan-level { font-size: 20px; letter-spacing: -0.3px; }
+.plan-level { font-size: 24px; letter-spacing: -0.3px; }
 .plan-level b { font-weight: 800; }
-.plan-how { font-size: 15px; font-weight: 600; }
+.plan-how { font-size: 18px; font-weight: 600; }
 .plan-odds {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-soft);
   font-variant-numeric: tabular-nums;
 }
 .plan-odds b { color: var(--cost); }
 .plan-why {
   margin-top: 4px;
-  font-size: 14px;
+  font-size: 17px;
   line-height: 1.55;
   color: var(--text-soft);
 }
@@ -84,7 +87,7 @@
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  font-size: 15px;
+  font-size: 18px;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -102,19 +105,19 @@
   background: var(--bg);
 }
 .odds thead th {
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.35;
   background: var(--bg);
 }
 .cost-name {
   display: block;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--cost);
 }
 .cost-pool {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--text-soft);
 }
@@ -132,23 +135,65 @@
 .odds.has-focus tbody tr.in-row > * { background: var(--primary-soft); }
 .odds.has-focus tbody tr.in-row .lv { color: var(--text); }
 .odds td.is-target {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 800;
   box-shadow: inset 0 0 0 2px var(--cost);
 }
 
-/* ---------- 이자 설명 ---------- */
-.interest {
-  margin: 0;
-  padding: 16px;
-  border: 1px solid var(--line);
+/* ---------- TIP 상자 (추천 덱 페이지 TIP과 같은 모양) ---------- */
+.reroll-tip {
+  margin: 40px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--cta-gold);
   border-radius: 8px;
-  background: var(--surface);
-  font-size: 15px;
+  background: var(--cta-gold-soft);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.55;
 }
-.interest p { margin: 0 0 8px; }
-.interest p:last-child { margin: 0; }
-.interest b { font-variant-numeric: tabular-nums; }
+.reroll-tip-label {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--cta-gold);
+  color: var(--home-bg-bottom);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 금색 굵은 단어: 마우스를 올리면(휴대폰은 누르면) 위에 설명 말풍선이 떠요 */
+.gold-term {
+  position: relative;
+  color: var(--home-gold);
+  font-weight: 700;
+  cursor: help;
+}
+.gold-term::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  z-index: 5;
+  width: max-content;
+  max-width: min(400px, 80vw);
+  padding: 8px 12px;
+  border: 1px solid var(--btn-slate-line);
+  border-radius: 6px;
+  background: var(--home-bg-bottom);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.gold-term:hover::after,
+.gold-term:focus::after { opacity: 1; visibility: visible; }
+.gold-term:focus { outline: none; }
 
 @media (min-width: 640px) {
   .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }

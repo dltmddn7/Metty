@@ -311,6 +311,14 @@
       must.appendChild(document.createTextNode(" " + d.must));
       box.appendChild(must);
     }
+    function tipBox() {
+      const tip = el("p", "pair-tip");
+      tip.appendChild(el("strong", "pair-tip-label", "TIP"));
+      tip.appendChild(document.createTextNode(" " + d.tip));
+      return tip;
+    }
+    // 배치가 하나뿐인 덱은 팁을 배치 위에 보여줘요
+    if (d.tip && stages.length === 1) box.appendChild(tipBox());
     box.classList.toggle("is-single", stages.length === 1);
     // 이미지가 있거나 팁·필수 상자가 있으면 위(빌드업) → 아래(완성)로 쌓아서 보여줘요
     box.classList.toggle("has-images", !!(d.tip || d.must) || stages.some(function (s) { return s.image; }));
@@ -319,10 +327,7 @@
       if (i > 0) {
         // 빌드업 → 완성 사이에 팁이 있으면 화살표 대신 팁 상자를 보여줘요
         if (d.tip) {
-          const tip = el("p", "pair-tip");
-          tip.appendChild(el("strong", "pair-tip-label", "TIP"));
-          tip.appendChild(document.createTextNode(" " + d.tip));
-          box.appendChild(tip);
+          box.appendChild(tipBox());
         } else {
           const arrow = el("span", "pair-arrow", "→");
           arrow.setAttribute("aria-hidden", "true");

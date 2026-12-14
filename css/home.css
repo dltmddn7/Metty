@@ -10,6 +10,10 @@
   padding: 48px 0 56px;
   text-align: center;
   overflow: hidden;
+  /* 배경 이미지: 화면을 꽉 채우고, 위에 어두운 막을 덮어 글자가 잘 보이게 해요 */
+  background:
+    linear-gradient(var(--home-hero-dim-top), var(--home-hero-dim-bottom)),
+    url("../image/홈%20화면%20배경이미지.png") center / cover no-repeat;
 }
 /* 뒤쪽 회로 무늬 (아주 옅게) */
 .home-hero::before {

@@ -36,6 +36,9 @@
   --home-gold-soft: rgba(232, 194, 107, 0.14);
   --home-text: #F3F4F6;
   --home-text-soft: #B9BED3;
+  /* 홈 배경 이미지 위에 덮는 어두운 막 (글자가 잘 보이게) */
+  --home-hero-dim-top: rgba(14, 17, 36, 0.55);
+  --home-hero-dim-bottom: rgba(14, 17, 36, 0.92);
   --course-teal: #2DD4BF;
   --course-teal-bg: rgba(20, 90, 100, 0.55);
   --course-purple: #A78BFA;
@@ -133,6 +136,40 @@ a { color: inherit; text-decoration: none; }
 .nav a.on {
   color: var(--home-gold);
   box-shadow: inset 0 -2px 0 var(--home-gold);
+}
+
+/* "초보 가이드"에 마우스를 올리면 바로 밑에 작은 메뉴가 열려요.
+   작은 화면(휴대폰)은 마우스 올리기가 없으니, 그 메뉴들을 상단 메뉴에 그냥 나란히 보여줘요. */
+.nav-group,
+.nav-drop { display: contents; }
+@media (hover: hover) and (min-width: 1024px) {
+  .nav { overflow: visible; }
+  .nav-group { flex: none; display: flex; position: relative; }
+  .nav-drop {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    flex-direction: column;
+    min-width: 160px;
+    padding: 4px;
+    background: var(--home-bg-bottom);
+    border: 1px solid var(--btn-slate-line);
+    border-radius: 8px;
+  }
+  .nav-group:hover .nav-drop,
+  .nav-group:focus-within .nav-drop { display: flex; }
+  .nav-group:hover > a { color: var(--home-text); }
+  .nav-drop a {
+    padding: 8px 12px;
+    min-height: 36px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    box-shadow: none;
+  }
+  .nav-drop a:hover { background: var(--btn-slate-hover); color: var(--home-text); }
 }
 
 /* ---------- 공통 구역 ---------- */

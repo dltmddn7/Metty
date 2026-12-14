@@ -28,7 +28,8 @@
       '<span class="plan-level"><b>' + plan.level + "레벨</b>에서 리롤</span>" +
       '<span class="plan-how">' + plan.how + "</span>" +
       '<span class="plan-odds">' + plan.cost + "코스트 확률 <b>" + odds + "%</b></span>" +
-      '<span class="plan-why">' + plan.why + "</span>";
+      // 문장이 마침표로 끝나면 다음 문장은 새 줄에서 시작해요
+      '<span class="plan-why">' + plan.why.replace(/\. /g, ".<br>") + "</span>";
     btn.addEventListener("click", function () {
       select(selected === plan ? null : plan);
     });

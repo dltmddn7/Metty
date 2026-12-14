@@ -71,7 +71,7 @@ window.METTY_DECKS = {
         "3성이 다 되면 레벨을 올려 9레벨까지 가요.",
         "9레벨에서는 애니·나르를 빼고 바이·베인·트위스티드 페이트를 넣어요."
       ],
-      tip: "7레벨에서는 위 배치로 버티고, 9레벨이 되면 아래 배치로 바꾸면 덱이 훨씬 더 강해져요!",
+      tip: "9레벨이 되면 5코스트 챔피언을 추가해서 아래 배치로 맞춰 주세요!",
       buildup: {
         image: "초보자덱/카이사 드레이븐 7렙.png",
         title: "7레벨 배치",
@@ -227,8 +227,106 @@ window.METTY_DECKS = {
         { id: "bard", cell: 27, star: 3, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_JeweledGauntlet", "TFT_Item_PowerGauntlet"] }
       ]
     },
+    {
+      id: "slayer-viego-briar",
+      name: "6학살자 비에고 브라이어",
+      tier: "A",
+      course: ["beginner"],
+      difficulty: "보통",
+      style: "3코스트 리롤 · 학살자 6 · 8레벨",
+      carry: "viego",
+      summary: "학살자 6명(비에고·브라이어·카밀·케인·야스오·요네)을 모으고, 비에고·브라이어·아무무를 3성으로 만드는 덱이에요.",
+      must: "초반 크립 라운드에서 비에고로 시작할 때 이 덱을 가세요.",
+      steps: [
+        "【필수】 초반 크립 라운드에서 비에고로 시작할 때 이 덱을 골라요.",
+        "케인·카밀·비에고·브라이어로 학살자를 먼저 모아요.",
+        "3코스트를 리롤해 비에고·브라이어·아무무를 3성으로 만들어요.",
+        "아무무는 맨 앞줄, 브라이어는 셋째 줄 오른쪽 끝, 비에고는 뒷줄 오른쪽 끝에 두세요.",
+        "8레벨에서 야스오·요네·가렌을 넣어 학살자 6을 켜요."
+      ],
+      final: { image: "초보자덱/6학살자 비에고 브라이어.png", title: "8레벨 완성 배치", note: "학살자 6 · 비에고 · 브라이어 · 아무무 3성" },
+      units: [
+        { id: "amumu", cell: 4, star: 3, items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_RedBuff", "TFT_Item_SpectralGauntlet"] },
+        { id: "briar", cell: 20, star: 3, items: ["TFT_Item_Bloodthirster", "TFT_Item_SteraksGage", "TFT_Item_TitansResolve"] },
+        { id: "garen", cell: 21, star: 2, items: [] },
+        { id: "camille", cell: 23, star: 2, items: [] },
+        { id: "yasuo", cell: 24, star: 2, items: [] },
+        { id: "yone", cell: 25, star: 2, items: [] },
+        { id: "kayn", cell: 26, star: 2, items: [] },
+        { id: "viego", cell: 27, star: 3, items: ["TFT_Item_InfinityEdge", "TFT_Item_GuardianAngel", "TFT_Item_UnstableConcoction"] }
+      ]
+    },
 
-    // ===== 메이트 추천 덱 (비어 있음 · 2026-12-14) =====
+    // ===== 메이트 추천 덱 (2026-12-14) =====
     // 예전 예시 덱 4개는 git 기록 v1.20 에 남아 있어요.
+    {
+      id: "kayle",
+      name: "케일 덱",
+      tier: "A",
+      course: ["mate"],
+      difficulty: "보통",
+      style: "9레벨 · 신속타격대",
+      carry: "kayle",
+      summary: "케일에게 마법 아이템을 몰아주고, 신속타격대 챔피언 5명(케일·바드·제리·직스·로크)을 함께 쓰는 덱이에요.",
+      steps: [
+        "케일은 해금해야 나오는 챔피언이에요. 먼저 케일을 해금하세요.",
+        "요릭은 맨 앞줄 가운데, 올라프·로크·스웨인·갈리오는 둘째 줄에 나란히 두세요.",
+        "케일은 뒷줄 왼쪽 끝, 바드·제리·직스는 뒷줄에 한 칸씩 띄워 두세요.",
+        "9레벨이 되면 9명을 모두 2성으로 채워요."
+      ],
+      tip: "8레벨에서는 멜 대신 1코스트 직스를 넣어 신속타격대 4를 켜고, 9레벨로 빨리 올라가세요!",
+      final: { image: "메이트덱/케일 덱.png", title: "9레벨 완성 배치", note: "케일 · 바드 · 요릭 아이템 집중" },
+      units: [
+        { id: "yorick", cell: 3, star: 2, items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_Redemption", "TFT_Item_WarmogsArmor"] },
+        { id: "olaf", cell: 8, star: 2, items: [] },
+        { id: "locke", cell: 9, star: 2, items: [] },
+        { id: "swain", cell: 10, star: 2, items: [] },
+        { id: "galio", cell: 11, star: 2, items: [] },
+        { id: "kayle", cell: 21, star: 2, items: ["TFT_Item_JeweledGauntlet", "TFT_Item_RabadonsDeathcap", "TFT_Item_PowerGauntlet"] },
+        { id: "bard", cell: 23, star: 2, items: ["TFT_Item_SpearOfShojin", "TFT_Item_StatikkShiv", "TFT_Item_Morellonomicon"] },
+        { id: "zeri", cell: 25, star: 2, items: ["TFT_Item_SpearOfShojin"] },
+        { id: "ziggs", cell: 27, star: 2, items: [] }
+      ]
+    },
+    {
+      id: "classic-jhin",
+      name: "클래식 진",
+      tier: "A",
+      course: ["mate"],
+      difficulty: "보통",
+      style: "클래식 빌드업 → 8레벨",
+      carry: "jhin",
+      summary: "초반에는 나서스·사미라 등 클래식 챔피언으로 버티고, 8레벨에서 진과 블라디미르를 중심으로 덱을 완성해요.",
+      steps: [
+        "초반에는 나서스·카타리나·크산테·레나타 글라스크·사미라로 버텨요.",
+        "나서스에게 탱커 아이템, 사미라에게 공격 아이템을 먼저 넣어요. (사미라 아이템은 나중에 진에게 옮겨요)",
+        "8레벨에서 진·블라디미르·쓰레쉬·갈리오·루시안·멜을 넣어요.",
+        "갈리오·크산테·나서스·쓰레쉬는 맨 앞줄, 블라디미르는 셋째 줄 가운데, 진은 뒷줄 오른쪽 끝에 두세요."
+      ],
+      tip: "초반에는 위 배치로 버티고, 8레벨이 되면 아래 배치로 바꾸세요. 나서스·사미라의 아이템은 쓰레쉬·진에게 옮겨 주세요!",
+      buildup: {
+        image: "메이트덱/클래식 진 빌드업.png",
+        title: "초반 빌드업",
+        note: "나서스 · 사미라 아이템 집중",
+        units: [
+          { id: "nasus", cell: 4, star: 2, items: ["TFT_Item_Redemption", "TFT_Item_Crownguard", "TFT_Item_GargoyleStoneplate"] },
+          { id: "katarina", cell: 19, star: 2 },
+          { id: "ksante", cell: 20, star: 2 },
+          { id: "renata", cell: 26, star: 2 },
+          { id: "samira", cell: 27, star: 2, items: ["TFT_Item_InfinityEdge", "TFT_Item_LastWhisper", "TFT_Item_Deathblade"] }
+        ]
+      },
+      final: { image: "메이트덱/클래식 진 8레벨.png", title: "8레벨 배치", note: "진 · 블라디미르 · 쓰레쉬 아이템 집중" },
+      units: [
+        { id: "galio", cell: 1, star: 2, items: [] },
+        { id: "ksante", cell: 2, star: 2, items: ["TFT_Item_ThiefsGloves"] },
+        { id: "nasus", cell: 3, star: 2, items: [] },
+        { id: "thresh", cell: 4, star: 2, items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_Redemption", "TFT_Item_Crownguard"] },
+        { id: "vladimir", cell: 17, star: 2, items: ["TFT_Item_BlueBuff", "TFT_Item_Morellonomicon", "TFT_Item_AdaptiveHelm"] },
+        { id: "lucian", cell: 21, star: 2, items: [] },
+        { id: "mel", cell: 25, star: 2, items: [] },
+        { id: "jhin", cell: 27, star: 2, items: ["TFT_Item_InfinityEdge", "TFT_Item_LastWhisper", "TFT_Item_Deathblade"] }
+      ]
+    }
   ]
 };
